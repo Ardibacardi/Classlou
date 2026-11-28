@@ -90,8 +90,8 @@ const CitoPage: React.FC = () => {
     }
   };
 
-  /* Aanmelding opslaan en direct door naar de aparte betaalpagina.
-     Het versturen naar ons gebeurt daar, zodat de bezoeker hier niet wacht. */
+  /* Aanmelding opslaan en direct door naar de aparte betaalpagina. Versturen
+     naar ons gebeurt daar pas nadat de bezoeker meldt dat hij heeft betaald. */
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
@@ -435,7 +435,7 @@ const CitoPage: React.FC = () => {
               </button>
 
               <p className="text-center text-sm text-gray-500">
-                U gaat direct door naar de betaalpagina met het overzicht van uw keuze. Uw aanmelding komt daar bij ons binnen.
+                U gaat direct door naar de betaalpagina met het overzicht van uw keuze. Daar betaalt u, en als u daarna meldt dat u heeft betaald, komt uw aanmelding bij ons binnen.
               </p>
             </form>
           </div>

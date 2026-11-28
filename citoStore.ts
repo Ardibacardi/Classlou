@@ -133,6 +133,13 @@ export const buildMailto = (state: CitoState) => {
 export const saveState = (state: CitoState) => {
   try {
     sessionStorage.setItem(STATE_KEY, JSON.stringify(state));
+    /* reservekopie: de bezoeker betaalt eerst en kan het tabblad tussendoor
+       sluiten. In sessionStorage zouden de gegevens dan weg zijn. */
+    try {
+      localStorage.setItem(STATE_KEY, JSON.stringify(state));
+    } catch (err) {
+      /* opslag vol of geblokkeerd: sessieopslag hierboven is dan de enige */
+    }
   } catch (err) {
     /* opslaan lukt niet: de pagina werkt dan zonder onthouden state */
   }
@@ -140,7 +147,12 @@ export const saveState = (state: CitoState) => {
 
 export const loadState = (): CitoState | null => {
   try {
-    const raw = sessionStorage.getItem(STATE_KEY);
+    let raw = sessionStorage.getItem(STATE_KEY);
+    if (!raw) {
+      /* tabblad tussendoor gesloten: terughalen uit de reservekopie */
+      raw = localStorage.getItem(STATE_KEY);
+      if (raw) sessionStorage.setItem(STATE_KEY, raw);
+    }
     if (!raw) return null;
     const parsed = JSON.parse(raw) as CitoState;
     if (!parsed || !parsed.form) return null;
@@ -188,30 +200,30 @@ const post = async (body: Record<string, unknown>) => {
   return response.ok;
 };
 
-export const sendRegistration = async (state: CitoState): Promise<boolean> => {
+/* De aanmelding gaat pas naar ons toe nadat de bezoeker heeft betaald en dat
+   heeft gemeld. Zonder die klik blijft het formulier in de browser staan en
+   ontvangen wij niets. */
+export const sendRegistration = async (state: CitoState, paymentReported = false): Promise<boolean> => {
   const { form } = state;
-  try {
-    return await post({
-      _subject: `CITO-aanmelding ${state.reference}: ${form.childFirstName.trim()} (${form.parentName.trim()})`,
-      _replyto: form.email.trim(),
-      _autoresponse:
-        `Beste ${form.parentName.trim()},\n\n` +
-        `Bedankt voor uw aanmelding voor de Cito-training van ${CITO_DURATION}. We hebben uw aanmelding ontvangen onder referentie ${state.reference}.\n\n` +
-        `Let op: uw aanmelding is ontvangen, maar de betaling is nog niet bevestigd. Uw plek is definitief gereserveerd zodra wij uw betaling hebben gecontroleerd; u ontvangt daarvan een aparte bevestiging per e-mail.\n\n` +
-        `Heeft u vragen? Antwoord gerust op deze e-mail.\n\nHartelijke groet,\nThe Classlou`,
-      ...buildPayload(state, { Status: 'Aanmelding ontvangen - betaling nog niet bevestigd' }),
-    });
-  } catch (err) {
-    return false;
-  }
-};
+  const status = paymentReported
+    ? 'Ouder meldt betaling gedaan - controle bij ING nodig'
+    : 'Aanmelding ontvangen - betaling nog niet bevestigd';
+  const autoreply = paymentReported
+    ? `Beste ${form.parentName.trim()},\n\n` +
+      `Bedankt voor uw aanmelding voor de Cito-training van ${CITO_DURATION}, onder referentie ${state.reference}.\n\n` +
+      `U heeft doorgegeven dat u heeft betaald. Wij controleren de betaling bij ING en sturen u daarna de definitieve bevestiging van uw plek per e-mail.\n\n` +
+      `Heeft u vragen? Antwoord gerust op deze e-mail.\n\nHartelijke groet,\nThe Classlou`
+    : `Beste ${form.parentName.trim()},\n\n` +
+      `Bedankt voor uw aanmelding voor de Cito-training van ${CITO_DURATION}, onder referentie ${state.reference}.\n\n` +
+      `Let op: uw aanmelding is ontvangen, maar de betaling is nog niet bevestigd. Uw plek is definitief gereserveerd zodra wij uw betaling hebben gecontroleerd; u ontvangt daarvan een aparte bevestiging per e-mail.\n\n` +
+      `Heeft u vragen? Antwoord gerust op deze e-mail.\n\nHartelijke groet,\nThe Classlou`;
 
-export const reportPayment = async (state: CitoState): Promise<boolean> => {
   try {
     return await post({
-      _subject: `CITO betaling gemeld ${state.reference}: ${state.form.childFirstName.trim()}`,
-      _replyto: state.form.email.trim(),
-      ...buildPayload(state, { Status: 'Ouder meldt betaling gedaan - controle nodig' }),
+      _subject: `CITO-aanmelding ${state.reference}: ${form.childFirstName.trim()} (${form.parentName.trim()})${paymentReported ? ' - betaling gemeld' : ''}`,
+      _replyto: form.email.trim(),
+      _autoresponse: autoreply,
+      ...buildPayload(state, { Status: status }),
     });
   } catch (err) {
     return false;

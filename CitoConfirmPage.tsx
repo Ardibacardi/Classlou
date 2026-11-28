@@ -44,6 +44,7 @@ const CitoConfirmPage: React.FC = () => {
   const slot = findSlot(state.form.slotId);
   const mailto = buildMailto(state);
   const sendFailed = state.sendState === 'failed';
+  const sent = state.sendState === 'sent';
   const label = statusLabelFor(state);
 
   return (
@@ -51,14 +52,41 @@ const CitoConfirmPage: React.FC = () => {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-10">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-green-100 text-green-700 mb-4">
-              <CheckCircle2 size={30} />
+            <div
+              className={`inline-flex items-center justify-center w-14 h-14 rounded-full mb-4 ${
+                sent ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'
+              }`}
+            >
+              {sent ? <CheckCircle2 size={30} /> : <Clock size={30} />}
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">Uw aanmelding is ontvangen</h1>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+              {sent ? 'Uw aanmelding is ontvangen' : 'Uw aanmelding is nog niet bij ons'}
+            </h1>
             <p className="mt-2 text-gray-600">
-              Bedankt voor uw aanmelding voor de Cito-training. Hieronder ziet u wat u van ons kunt verwachten.
+              {sent
+                ? 'Bedankt voor uw aanmelding voor de Cito-training. Hieronder ziet u wat u van ons kunt verwachten.'
+                : 'Uw gegevens staan nog in deze browser en zijn nog niet naar ons verstuurd. Meld op de betaalpagina dat u heeft betaald, dan komt uw aanmelding bij ons binnen.'}
             </p>
           </div>
+
+          {!sent && !sendFailed && (
+            <div className="mb-6 flex items-start gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
+              <Clock size={20} className="mt-0.5 text-orange-700 shrink-0" />
+              <div className="text-orange-900 text-[15px]">
+                <p>
+                  <strong>Nog niets verstuurd.</strong> Uw aanmelding komt pas bij ons binnen als u op de betaalpagina meldt dat u heeft betaald.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  <a href={PAY_PAGE} className="px-4 py-2 rounded-lg bg-primary text-white font-semibold hover:bg-primaryHover">
+                    Naar de betaalpagina
+                  </a>
+                  <a href={mailto} className="px-4 py-2 rounded-lg bg-white border border-orange-200 text-orange-900 font-semibold">
+                    Liever mailen
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
 
           {sendFailed && (
             <div className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4">
@@ -110,7 +138,7 @@ const CitoConfirmPage: React.FC = () => {
             </dl>
           </div>
 
-          {!state.paymentReported && (
+          {sent && !state.paymentReported && (
             <div className="mt-6 rounded-xl border border-orange-200 bg-orange-50 p-5">
               <p className="flex items-center gap-2 font-semibold text-orange-900">
                 <Clock size={18} /> Uw betaling is nog niet bevestigd
@@ -188,7 +216,7 @@ const CitoConfirmPage: React.FC = () => {
           </div>
 
           <p className="mt-6 text-center text-sm text-gray-500 flex items-center justify-center gap-2">
-            <Mail size={14} /> Uw aanmelding en deze referentie komen per e-mail bij ons binnen.
+            <Mail size={14} /> {sent ? 'Uw aanmelding en deze referentie komen per e-mail bij ons binnen.' : 'Uw gegevens blijven in deze browser staan tot u meldt dat u heeft betaald.'}
           </p>
         </div>
       </div>
