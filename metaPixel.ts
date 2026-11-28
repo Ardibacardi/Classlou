@@ -8,10 +8,13 @@
 //  Events:
 //  - Lead              aanmelding is verstuurd (bezoeker staat op de betaalpagina)
 //  - InitiateCheckout  bezoeker klikt door naar het ING-betaalverzoek
+//  - Purchase          bezoeker meldt "Ik heb betaald" en die melding is
+//                      succesvol verstuurd (handleReportPayment)
 //
-//  Er wordt bewust GEEN Purchase afgevuurd: de betaling loopt via een ING-
-//  betaalverzoek buiten deze site, dus een Purchase hier zou omzet meetellen
-//  die niet bevestigd is. Zet die pas aan als er een echte betaalbevestiging is.
+//  Let op: de Purchase hangt aan de melding van de bezoeker, niet aan een
+//  bevestiging van ING. Wie de knop indrukt zonder te betalen telt mee. De
+//  echte controle blijft handmatig bij ING; voor exacte omzet is de ING-
+//  afschriftlevering de bron, niet dit event.
 // ============================================================================
 
 import { CITO_PRICE } from './citoConfig';
@@ -56,7 +59,12 @@ export function trackMeta(event: MetaEvent, params?: Record<string, unknown>, ev
  * Vuur een event maximaal één keer per sessie (of per opgegeven sleutel).
  * Beschermt tegen dubbel tellen bij een reload of een remount van de pagina.
  */
-export function trackMetaOnce(event: MetaEvent, key: string, params?: Record<string, unknown>) {
+export function trackMetaOnce(
+  event: MetaEvent,
+  key: string,
+  params?: Record<string, unknown>,
+  eventId?: string
+) {
   const storageKey = `cito_meta_${event}_${key}`;
   try {
     if (sessionStorage.getItem(storageKey)) return;
@@ -64,5 +72,5 @@ export function trackMetaOnce(event: MetaEvent, key: string, params?: Record<str
   } catch {
     /* private mode: dan maar zonder dedupe */
   }
-  trackMeta(event, params);
+  trackMeta(event, params, eventId);
 }

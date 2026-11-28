@@ -67,6 +67,9 @@ const CitoPayPage: React.FC = () => {
     if (ok) {
       persist({ ...state, paymentReported: true });
       setReportStatus('idle');
+      // bezoeker meldt dat hij heeft betaald: dit is het enige betaalsignaal
+      // dat de site zelf krijgt, dus hier hangt de Purchase aan
+      trackMetaOnce('Purchase', state.reference, CITO_CONTENT, `cito-purchase-${state.reference}`);
     } else {
       setReportStatus('failed');
     }
