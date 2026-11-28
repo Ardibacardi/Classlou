@@ -13,6 +13,23 @@
 export const ING_PAYMENT_LINK = "https://www.ing.nl/payreq/m/Zca11HZGkwgSSzWyr1xvPFU5UMeyG3SQ";
 
 // ---------------------------------------------------------------------------
+// 1b. MOLLIE-BETAALSERVICE
+//     De service draait op de VPS en houdt de Mollie API key server-side. De
+//     site vraagt daar een betaling aan en stuurt de bezoeker naar Mollie.
+//     Zet dit op een leeg lijntje om terug te vallen op alleen de ING-link.
+// ---------------------------------------------------------------------------
+export const PAY_API_BASE =
+  typeof window !== "undefined" && /^(127\.0\.0\.1|localhost)$/.test(window.location.hostname)
+    ? "http://127.0.0.1:8484"
+    : "https://pay.theclasslou.nl";
+
+export const MOLLIE_METHODS: Array<{ id: string; label: string; note: string }> = [
+  { id: "ideal", label: "iDEAL", note: "Betaal direct met uw bank" },
+  { id: "creditcard", label: "Creditcard", note: "Visa of Mastercard" },
+  { id: "bancontact", label: "Bancontact", note: "Met uw Bancontact-app" },
+];
+
+// ---------------------------------------------------------------------------
 // 2. PRIJS EN DUUR
 // ---------------------------------------------------------------------------
 export const CITO_PRICE = "€150";

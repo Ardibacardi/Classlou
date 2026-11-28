@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Clock, CreditCard, Loader2, Mail, ShieldCheck } from 'lucide-react';
-import { CITO_DURATION, CITO_PRICE, ING_PAYMENT_LINK, CONTACT_EMAIL } from './citoConfig';
+import { CITO_DURATION, CITO_PRICE, ING_PAYMENT_LINK, CONTACT_EMAIL, PAY_API_BASE, MOLLIE_METHODS } from './citoConfig';
 import CitoShell, { StickyBar } from './CitoShell';
 import { CITO_CONTENT, trackMeta, trackMetaOnce } from './metaPixel';
 import {
   CONFIRM_PAGE,
   LANDING_PAGE,
   buildMailto,
+  createMolliePayment,
   findSlot,
   loadState,
   saveState,
@@ -18,6 +19,15 @@ const CitoPayPage: React.FC = () => {
   const [state, setState] = useState<CitoState | null>(null);
   const [ready, setReady] = useState(false);
   const [slowSend, setSlowSend] = useState(false);
+  const [payBusy, setPayBusy] = useState<string | null>(null);
+  const [payFailed, setPayFailed] = useState(false);
+  /* null = nog niet gecontroleerd; false = service antwoordt niet, dus dan
+     tonen we meteen de ING-route in plaats van een knop die nergens heen gaat */
+  const [payAvailable, setPayAvailable] = useState<boolean | null>(PAY_API_BASE ? null : false);
+
+  /* Handmatige route (ING-link of storing bij de betaalservice): dan moet de
+     bezoeker zelf melden dat hij betaald heeft. Met Mollie doet de webhook dat. */
+  const manualFallback = payFailed || !PAY_API_BASE || payAvailable === false;
 
   const persist = (next: CitoState) => {
     setState(next);
@@ -50,6 +60,42 @@ const CitoPayPage: React.FC = () => {
         void runSend(current, true);
       }, 4000);
     }
+  };
+
+  useEffect(() => {
+    if (!PAY_API_BASE) return;
+    let cancelled = false;
+    fetch(`${PAY_API_BASE}/health`, { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((data: { configured?: boolean }) => {
+        if (!cancelled) setPayAvailable(!!data.configured);
+      })
+      .catch(() => {
+        if (!cancelled) setPayAvailable(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const goToPay = () => {
+    const el = document.getElementById('betalen');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  /* Mollie-checkout aanvragen bij de betaalservice en de bezoeker doorsturen. */
+  const startPayment = async (method: string) => {
+    if (!state || payBusy) return;
+    trackMeta('InitiateCheckout', CITO_CONTENT);
+    setPayFailed(false);
+    setPayBusy(method);
+    const url = await createMolliePayment(state, method);
+    if (url) {
+      window.location.href = url;
+      return;
+    }
+    setPayBusy(null);
+    setPayFailed(true);
   };
 
   useEffect(() => {
@@ -121,16 +167,14 @@ const CitoPayPage: React.FC = () => {
                 <p className="text-sm font-bold text-gray-900">{CITO_PRICE}</p>
                 <p className="text-xs text-gray-500">Cito-training {CITO_DURATION}</p>
               </div>
-              {ING_PAYMENT_LINK ? (
-                <a
-                  href={ING_PAYMENT_LINK}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => trackMeta('InitiateCheckout', CITO_CONTENT)}
+              {ING_PAYMENT_LINK || (PAY_API_BASE && payAvailable !== false) ? (
+                <button
+                  type="button"
+                  onClick={goToPay}
                   className="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-white font-bold px-5 py-3 rounded-xl shadow-lg"
                 >
-                  <CreditCard size={18} /> Betalen via ING
-                </a>
+                  <CreditCard size={18} /> Betaal {CITO_PRICE}
+                </button>
               ) : (
                 <span className="flex-1 text-center text-sm text-gray-600">Betaalverzoek volgt per e-mail</span>
               )}
@@ -173,7 +217,9 @@ const CitoPayPage: React.FC = () => {
                   ? 'Wij controleren uw betaling bij ING en bevestigen uw plek per e-mail.'
                   : sending
                     ? 'Een moment geduld, wij sturen uw aanmelding naar ons toe.'
-                    : 'Rond eerst de betaling af. Daarna meldt u hieronder dat u heeft betaald, en pas dan sturen wij uw aanmelding naar ons door.'}
+                    : manualFallback
+                      ? 'Rond eerst de betaling af. Daarna meldt u hieronder dat u heeft betaald, en pas dan sturen wij uw aanmelding naar ons door.'
+                      : 'Rond hieronder de betaling af. Zodra Mollie de betaling bevestigt, sturen wij uw aanmelding automatisch door.'}
             </p>
           </div>
 
@@ -219,7 +265,10 @@ const CitoPayPage: React.FC = () => {
               <div className="flex items-start gap-3 rounded-xl border border-gray-200 bg-gray-50 p-4">
                 <CreditCard size={20} className="mt-0.5 text-gray-500 shrink-0" />
                 <p className="text-gray-700 text-[15px]">
-                  <strong>Nog niets verstuurd.</strong> Uw gegevens staan klaar in deze browser. Betaal hieronder en meld het, dan sturen wij uw aanmelding direct naar ons door.
+                  <strong>Nog niets verstuurd.</strong> Uw gegevens staan klaar in deze browser.{' '}
+                  {manualFallback
+                    ? 'Betaal hieronder en meld het, dan sturen wij uw aanmelding direct naar ons door.'
+                    : 'Betaal hieronder, dan komt uw aanmelding automatisch bij ons binnen.'}
                 </p>
               </div>
             )}
@@ -280,28 +329,81 @@ const CitoPayPage: React.FC = () => {
             </p>
           )}
 
-          {ING_PAYMENT_LINK ? (
-            <a
-              href={ING_PAYMENT_LINK}
-              target="_blank"
-              rel="noreferrer"
-              onClick={() => trackMeta('InitiateCheckout', CITO_CONTENT)}
-              className="mt-6 w-full flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg"
-            >
-              <CreditCard size={20} /> Betalen via ING
-            </a>
-          ) : (
-            <div className="mt-6 rounded-xl border border-gray-200 bg-white p-5 text-center">
-              <p className="font-semibold text-gray-900">Uw betaalverzoek volgt per e-mail</p>
-              <p className="mt-1 text-gray-600 text-sm">
-                Wij sturen u het betaalverzoek van ING naar {state.form.email || 'uw e-mailadres'}, samen met de bevestiging van uw aanmelding.
+          <div id="betalen" className="mt-6 rounded-2xl border border-gray-200 bg-white p-5 scroll-mt-24">
+            <p className="font-semibold text-gray-900">Betaal {CITO_PRICE}</p>
+            {PAY_API_BASE && payAvailable !== false ? (
+              <>
+                <p className="mt-1 text-gray-600 text-sm">
+                  Kies hieronder hoe u wilt betalen. U gaat naar de beveiligde betaalpagina van Mollie. Zodra de betaling binnen is, komt uw aanmelding
+                  automatisch bij ons binnen en sturen wij u de bevestiging.
+                </p>
+                <div className="mt-4 grid gap-3">
+                  {MOLLIE_METHODS.map((m) => (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => void startPayment(m.id)}
+                      disabled={!!payBusy || payAvailable === null}
+                      className="w-full flex items-center justify-between gap-3 px-6 py-4 rounded-xl border border-primary/30 bg-white text-left hover:border-primary hover:bg-indigo-50 disabled:opacity-60"
+                    >
+                      <span className="font-bold text-gray-900">{payBusy === m.id ? 'Bezig...' : `Betalen met ${m.label}`}</span>
+                      <span className="text-sm text-gray-500">{m.note}</span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : ING_PAYMENT_LINK ? (
+              <>
+                {PAY_API_BASE && (
+                  <p className="mt-1 text-gray-600 text-sm">
+                    Online betalen met iDEAL is op dit moment niet beschikbaar. U kunt hieronder betalen via het betaalverzoek van ING. Uw aanmelding komt bij ons
+                    binnen zodra u meldt dat u heeft betaald.
+                  </p>
+                )}
+                <a
+                  href={ING_PAYMENT_LINK}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => trackMeta('InitiateCheckout', CITO_CONTENT)}
+                  className="mt-4 w-full flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg"
+                >
+                  <CreditCard size={20} /> Betalen via ING
+                </a>
+              </>
+            ) : (
+              <p className="mt-2 rounded-xl border border-gray-200 bg-gray-50 p-4 text-gray-700 text-[15px]">
+                Uw betaalverzoek volgt per e-mail. Wij sturen het naar {state.form.email || 'uw e-mailadres'}.
               </p>
-            </div>
-          )}
+            )}
 
-          {/* ------------------------------- betaling melden = versturen */}
+            {payFailed && (
+              <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-red-900 text-[15px]">
+                <p>
+                  <strong>De betaalpagina openen lukte niet.</strong> Probeer het nog eens
+                  {ING_PAYMENT_LINK ? ', of gebruik de ING-knop hieronder' : ''}. Lukt het niet? Mail ons op {CONTACT_EMAIL}.
+                </p>
+                {ING_PAYMENT_LINK && (
+                  <a
+                    href={ING_PAYMENT_LINK}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => trackMeta('InitiateCheckout', CITO_CONTENT)}
+                    className="mt-3 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-white font-bold hover:bg-primaryHover"
+                  >
+                    <CreditCard size={18} /> Betalen via ING
+                  </a>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* ------------------------------- betaling melden = versturen
+               Alleen bij de handmatige route (ING-link of storing bij Mollie):
+               met Mollie bevestigt de webhook de betaling en gaat de aanmelding
+               automatisch de deur uit. */}
+          {manualFallback ? (
           <div className="mt-5 rounded-xl border border-primary/30 bg-indigo-50/60 p-5">
-            <p className="font-semibold text-gray-900">Betaald? Meld het hier</p>
+            <p className="font-semibold text-gray-900">Al betaald?</p>
             <p className="mt-1 text-gray-600 text-sm">
               Dit is de stap waarmee uw aanmelding bij ons binnenkomt. Zodra u hier klikt, controleren wij uw betaling bij ING en bevestigen wij uw plek per e-mail.
             </p>
@@ -328,6 +430,12 @@ const CitoPayPage: React.FC = () => {
               </>
             )}
           </div>
+          ) : (
+            <p className="mt-5 rounded-xl border border-indigo-100 bg-indigo-50 p-4 text-indigo-900 text-[15px]">
+              <strong>Al betaald?</strong> Dan hoeft u niets te doen. Zodra Mollie de betaling bevestigt, komt uw aanmelding automatisch bij ons binnen en
+              sturen wij u de bevestiging per e-mail.
+            </p>
+          )}
 
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
             {sent && (
@@ -355,7 +463,10 @@ const CitoPayPage: React.FC = () => {
           </div>
 
           <p className="mt-6 text-center text-sm text-gray-500 flex items-center justify-center gap-2">
-          <Mail size={14} /> Uw aanmelding gaat pas naar ons toe nadat u hierboven meldt dat u heeft betaald.
+          <Mail size={14} />{' '}
+          {manualFallback
+            ? 'Uw aanmelding gaat pas naar ons toe nadat u hierboven meldt dat u heeft betaald.'
+            : 'Uw aanmelding komt bij ons binnen zodra de betaling via Mollie is bevestigd.'}
           </p>
         </div>
       </div>

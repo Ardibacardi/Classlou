@@ -1,18 +1,106 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Clock, CreditCard, Mail, ShieldCheck } from 'lucide-react';
-import { CITO_DURATION, CITO_PRICE, ING_PAYMENT_LINK, CONTACT_EMAIL } from './citoConfig';
+import { CITO_DURATION, CITO_PRICE, ING_PAYMENT_LINK, CONTACT_EMAIL, PAY_API_BASE } from './citoConfig';
 import CitoShell from './CitoShell';
-import { CITO_CONTENT, trackMeta } from './metaPixel';
-import { LANDING_PAGE, PAY_PAGE, buildMailto, findSlot, loadState, statusLabelFor, type CitoState } from './citoStore';
+import { CITO_CONTENT, trackMeta, trackMetaOnce } from './metaPixel';
+import {
+  LANDING_PAGE,
+  PAY_PAGE,
+  buildMailto,
+  fetchPaymentStatus,
+  findSlot,
+  loadState,
+  statusLabelFor,
+  type CitoState,
+  type PaymentStatus,
+} from './citoStore';
 
 const CitoConfirmPage: React.FC = () => {
   const [state, setState] = useState<CitoState | null>(null);
   const [ready, setReady] = useState(false);
+  const [payment, setPayment] = useState<PaymentStatus | null>(null);
+  const [payChecked, setPayChecked] = useState(false);
+  const urlRef = useMemo(
+    () => (typeof window === 'undefined' ? '' : new URLSearchParams(window.location.search).get('ref') || ''),
+    [],
+  );
 
   useEffect(() => {
     setState(loadState());
     setReady(true);
   }, []);
+
+  /* Mollie stuurt de bezoeker hier terug met ?ref=... Wij vragen de
+     betaalservice een paar keer naar de status. Zodra de betaling binnen is,
+     is de aanmelding door de service verstuurd en meten we de Purchase. */
+  useEffect(() => {
+    const reference = urlRef || (loadState()?.reference ?? '');
+    if (!PAY_API_BASE || !reference) {
+      setPayChecked(true);
+      return;
+    }
+    let cancelled = false;
+    let tries = 0;
+    const tick = async () => {
+      const status = await fetchPaymentStatus(reference);
+      if (cancelled) return;
+      if (status) setPayment(status);
+      tries += 1;
+      if (status?.paid) {
+        trackMetaOnce('Purchase', reference, CITO_CONTENT, `cito-purchase-${reference}`);
+        setPayChecked(true);
+        return;
+      }
+      if (tries >= 15) {
+        setPayChecked(true);
+        return;
+      }
+      window.setTimeout(() => void tick(), 2000);
+    };
+    void tick();
+    return () => {
+      cancelled = true;
+    };
+  }, [urlRef]);
+
+  if (ready && !state && urlRef && PAY_API_BASE) {
+    /* Geen gegevens in deze browser, maar wel een referentie: laat de status zien. */
+    const paid = !!payment?.paid;
+    return (
+      <CitoShell activeStep={2}>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-10 text-center">
+            <div
+              className={`inline-flex items-center justify-center w-14 h-14 rounded-full mb-4 ${paid ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'}`}
+            >
+              {paid ? <CheckCircle2 size={30} /> : <Clock size={30} />}
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+              {paid ? 'Uw betaling is binnen' : 'Wij controleren uw betaling'}
+            </h1>
+            <p className="mt-2 text-gray-600">
+              Referentie <strong>{urlRef}</strong>.{' '}
+              {paid
+                ? `Wij hebben uw aanmelding voor de Cito-training ontvangen en sturen de bevestiging naar uw e-mailadres.`
+                : 'Zodra Mollie de betaling bevestigt, krijgt u van ons de bevestiging per e-mail. U hoeft niets te doen.'}
+            </p>
+            <p className="mt-4 text-gray-600 text-sm">
+              Kloppen er gegevens niet, of heeft u een vraag? Mail ons op{' '}
+              <a className="font-semibold underline" href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Cito-aanmelding ${urlRef}`)}`}>
+                {CONTACT_EMAIL}
+              </a>{' '}
+              en noem uw referentie.
+            </p>
+            {!paid && payChecked && (
+              <a href={PAY_PAGE} className="mt-8 inline-flex items-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg">
+                Opnieuw proberen te betalen <ArrowRight size={20} />
+              </a>
+            )}
+          </div>
+        </div>
+      </CitoShell>
+    );
+  }
 
   if (ready && !state) {
     return (
@@ -45,7 +133,12 @@ const CitoConfirmPage: React.FC = () => {
   const mailto = buildMailto(state);
   const sendFailed = state.sendState === 'failed';
   const sent = state.sendState === 'sent';
-  const label = statusLabelFor(state);
+  const paidOnline = !!payment?.paid;
+  /* registered = wij hebben de aanmelding echt binnen (handmatige melding of Mollie) */
+  const registered = sent || paidOnline;
+  const paymentFailed = !!payment && ['failed', 'expired', 'canceled', 'cancelled'].includes(payment.status);
+  const paymentPending = !!payment && !payment.paid && !paymentFailed;
+  const label = paidOnline ? 'Betaald via Mollie' : statusLabelFor(state);
 
   return (
     <CitoShell activeStep={2}>
@@ -54,22 +147,67 @@ const CitoConfirmPage: React.FC = () => {
           <div className="text-center mb-8">
             <div
               className={`inline-flex items-center justify-center w-14 h-14 rounded-full mb-4 ${
-                sent ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'
+                registered ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'
               }`}
             >
-              {sent ? <CheckCircle2 size={30} /> : <Clock size={30} />}
+              {registered ? <CheckCircle2 size={30} /> : <Clock size={30} />}
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
-              {sent ? 'Uw aanmelding is ontvangen' : 'Uw aanmelding is nog niet bij ons'}
+              {registered ? 'Uw aanmelding is ontvangen' : 'Uw aanmelding is nog niet bij ons'}
             </h1>
             <p className="mt-2 text-gray-600">
-              {sent
-                ? 'Bedankt voor uw aanmelding voor de Cito-training. Hieronder ziet u wat u van ons kunt verwachten.'
-                : 'Uw gegevens staan nog in deze browser en zijn nog niet naar ons verstuurd. Meld op de betaalpagina dat u heeft betaald, dan komt uw aanmelding bij ons binnen.'}
+              {registered
+                ? paidOnline
+                  ? 'Uw betaling is binnen. Bedankt voor uw aanmelding voor de Cito-training; hieronder ziet u wat u van ons kunt verwachten.'
+                  : 'Bedankt voor uw aanmelding voor de Cito-training. Hieronder ziet u wat u van ons kunt verwachten.'
+                : paymentFailed
+                  ? 'De betaling is niet doorgegaan. U kunt het hieronder opnieuw proberen.'
+                  : 'Uw gegevens staan nog in deze browser en zijn nog niet naar ons verstuurd.'}
             </p>
           </div>
 
-          {!sent && !sendFailed && (
+          {/* ---------------------------------------- betaling via Mollie */}
+          {payment && (
+            <div className="mb-6 grid gap-3">
+              {paidOnline ? (
+                <div className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4">
+                  <CheckCircle2 size={20} className="mt-0.5 text-green-700 shrink-0" />
+                  <p className="text-green-900 text-[15px]">
+                    <strong>Betaling ontvangen{payment.method ? ` via ${payment.method}` : ''}{payment.amount ? ` (${payment.amount})` : ''}.</strong> Wij hebben uw
+                    aanmelding automatisch doorgestuurd gekregen. De bevestiging gaat naar {state.form.email || 'uw e-mailadres'}.
+                  </p>
+                </div>
+              ) : paymentFailed ? (
+                <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4">
+                  <AlertCircle size={20} className="mt-0.5 text-red-700 shrink-0" />
+                  <div className="text-red-900 text-[15px]">
+                    <p>
+                      <strong>De betaling is niet afgerond.</strong> Uw aanmelding staat nog klaar. Probeer het opnieuw, of mail ons zodat wij het samen regelen.
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-3">
+                      <a href={PAY_PAGE} className="px-4 py-2 rounded-lg bg-primary text-white font-semibold hover:bg-primaryHover">
+                        Opnieuw betalen
+                      </a>
+                      <a href={mailto} className="px-4 py-2 rounded-lg bg-white border border-red-200 text-red-700 font-semibold">
+                        Liever mailen
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-start gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
+                  <Clock size={20} className="mt-0.5 text-secondary shrink-0" />
+                  <p className="text-orange-900 text-[15px]">
+                    <strong>Wij controleren uw betaling.</strong> Mollie heeft de betaling nog niet bevestigd. Dat duurt normaal een paar seconden. U hoeft niets
+                    te doen: zodra de betaling binnen is, komt uw aanmelding automatisch bij ons en sturen wij de bevestiging.
+                    {payChecked && paymentPending ? ' Duurt het langer? Mail ons gerust.' : ''}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {!registered && !sendFailed && !payment && (
             <div className="mb-6 flex items-start gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
               <Clock size={20} className="mt-0.5 text-orange-700 shrink-0" />
               <div className="text-orange-900 text-[15px]">
@@ -133,12 +271,12 @@ const CitoConfirmPage: React.FC = () => {
               </div>
               <div className="flex justify-between gap-4 border-t border-gray-200 pt-3">
                 <dt className="font-bold text-gray-900">Status betaling</dt>
-                <dd className={`font-bold text-right ${state.paymentReported ? 'text-green-700' : 'text-orange-600'}`}>{label}</dd>
+                <dd className={`font-bold text-right ${registered ? 'text-green-700' : paymentFailed ? 'text-red-600' : 'text-orange-600'}`}>{label}</dd>
               </div>
             </dl>
           </div>
 
-          {sent && !state.paymentReported && (
+          {registered && !paidOnline && !state.paymentReported && (
             <div className="mt-6 rounded-xl border border-orange-200 bg-orange-50 p-5">
               <p className="flex items-center gap-2 font-semibold text-orange-900">
                 <Clock size={18} /> Uw betaling is nog niet bevestigd
@@ -216,7 +354,10 @@ const CitoConfirmPage: React.FC = () => {
           </div>
 
           <p className="mt-6 text-center text-sm text-gray-500 flex items-center justify-center gap-2">
-            <Mail size={14} /> {sent ? 'Uw aanmelding en deze referentie komen per e-mail bij ons binnen.' : 'Uw gegevens blijven in deze browser staan tot u meldt dat u heeft betaald.'}
+            <Mail size={14} />{' '}
+            {registered
+              ? 'Uw aanmelding en deze referentie komen per e-mail bij ons binnen.'
+              : 'Uw gegevens blijven in deze browser staan tot de betaling is afgerond.'}
           </p>
         </div>
       </div>

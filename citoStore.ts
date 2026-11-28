@@ -3,7 +3,7 @@
 //  De drie pagina's lezen en schrijven hun gegevens hier, zodat de bezoeker
 //  na het formulier direct naar de aparte betaalpagina gaat.
 // ============================================================================
-import { CITO_DURATION, CITO_PRICE, CITO_TRAINING_SLOTS, CONTACT_EMAIL, FORM_ENDPOINT, type TrainingSlot } from './citoConfig';
+import { CITO_DURATION, CITO_PRICE, CITO_TRAINING_SLOTS, CONTACT_EMAIL, FORM_ENDPOINT, PAY_API_BASE, type TrainingSlot } from './citoConfig';
 
 /* ------------------------------------------------------------------ paden */
 
@@ -126,6 +126,53 @@ export const buildMailto = (state: CitoState) => {
       slot ? `${slot.day}, ${slot.time} (${slot.location})` : ''
     }\nInvestering: ${CITO_PRICE}\nOpmerkingen: ${form.comments}`,
   )}`;
+};
+
+/* ------------------------------------------------ betalen via Mollie */
+
+export interface PaymentStatus {
+  reference: string;
+  status: string;
+  paid: boolean;
+  mailed: boolean;
+  method: string;
+  amount: string;
+}
+
+/** Vraagt de betaalservice om een Mollie-betaling. Geeft de checkout-URL terug. */
+export const createMolliePayment = async (state: CitoState, method: string): Promise<string | null> => {
+  if (!PAY_API_BASE) return null;
+  const slot = findSlot(state.form.slotId);
+  try {
+    const response = await fetch(`${PAY_API_BASE}/api/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        reference: state.reference,
+        method,
+        form: state.form,
+        slotText: slot ? `${slot.day}, ${slot.time}` : '',
+        slotLocation: slot ? slot.location : '',
+      }),
+    });
+    if (!response.ok) return null;
+    const data = (await response.json()) as { checkoutUrl?: string };
+    return data.checkoutUrl || null;
+  } catch (err) {
+    return null;
+  }
+};
+
+/** Status van de betaling, voor de bevestigingspagina. */
+export const fetchPaymentStatus = async (reference: string): Promise<PaymentStatus | null> => {
+  if (!PAY_API_BASE || !reference) return null;
+  try {
+    const response = await fetch(`${PAY_API_BASE}/api/status?ref=${encodeURIComponent(reference)}`);
+    if (!response.ok) return null;
+    return (await response.json()) as PaymentStatus;
+  } catch (err) {
+    return null;
+  }
 };
 
 /* ------------------------------------------------------- opslag (sessie) */
