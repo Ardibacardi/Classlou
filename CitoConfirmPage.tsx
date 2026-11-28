@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Clock, CreditCard, Mail, ShieldCheck } from 'lucide-react';
 import { CITO_DURATION, CITO_PRICE, ING_PAYMENT_LINK, CONTACT_EMAIL } from './citoConfig';
 import CitoShell from './CitoShell';
+import { CITO_CONTENT, trackMeta } from './metaPixel';
 import { LANDING_PAGE, PAY_PAGE, buildMailto, findSlot, loadState, statusLabelFor, type CitoState } from './citoStore';
 
 const CitoConfirmPage: React.FC = () => {
@@ -123,6 +124,7 @@ const CitoConfirmPage: React.FC = () => {
                     href={ING_PAYMENT_LINK}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackMeta('InitiateCheckout', CITO_CONTENT)}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-primary text-white font-bold hover:bg-primaryHover"
                   >
                     <CreditCard size={18} /> Betalen via ING

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AlertCircle, ArrowRight, CheckCircle2, Clock, CreditCard, Loader2, Mail, ShieldCheck } from 'lucide-react';
 import { CITO_DURATION, CITO_PRICE, ING_PAYMENT_LINK, CONTACT_EMAIL } from './citoConfig';
 import CitoShell, { StickyBar } from './CitoShell';
+import { CITO_CONTENT, trackMeta, trackMetaOnce } from './metaPixel';
 import {
   CONFIRM_PAGE,
   LANDING_PAGE,
@@ -50,6 +51,10 @@ const CitoPayPage: React.FC = () => {
     const saved = loadState();
     setState(saved);
     setReady(true);
+    if (saved) {
+      // aanmelding is binnen: één Lead per aanmelding, ook na een reload
+      trackMetaOnce('Lead', saved.reference, CITO_CONTENT);
+    }
     if (!saved || saved.sendState === 'sent' || startedRef.current) return;
     startedRef.current = true;
     void runSend(saved);
@@ -126,6 +131,7 @@ const CitoPayPage: React.FC = () => {
                   href={ING_PAYMENT_LINK}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackMeta('InitiateCheckout', CITO_CONTENT)}
                   className="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-white font-bold px-5 py-3 rounded-xl shadow-lg"
                 >
                   <CreditCard size={18} /> Betalen via ING
@@ -259,6 +265,7 @@ const CitoPayPage: React.FC = () => {
               href={ING_PAYMENT_LINK}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackMeta('InitiateCheckout', CITO_CONTENT)}
               className="mt-6 w-full flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg"
             >
               <CreditCard size={20} /> Betalen via ING
