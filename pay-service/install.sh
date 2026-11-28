@@ -129,9 +129,28 @@ say "6/7 TLS"
 PUBIP="$(curl -4 -s --max-time 8 https://api.ipify.org || true)"
 RESOLVED="$(getent ahostsv4 "$DOMAIN" | awk '{print $1}' | head -n1 || true)"
 echo "server-ip: ${PUBIP:-onbekend} | $DOMAIN wijst naar: ${RESOLVED:-nog niets}"
+
+# Staat er al een ander blok dat deze naam claimt? Dan wint het eerste blok en
+# komt de bezoeker op die andere app uit in plaats van op de betaalservice.
+CLAIMS="$(nginx -T 2>/dev/null | grep -c "server_name .*\b$DOMAIN\b" || true)"
+[ "${CLAIMS:-0}" -gt 1 ] && echo "Let op: $DOMAIN staat in $CLAIMS nginx-blokken. Verwijder het blok dat deze naam niet hoort te hebben."
+
 if [ -n "$RESOLVED" ] && [ "$RESOLVED" = "$PUBIP" ]; then
-  certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos -m "$MAIL" --redirect --keep-until-expiring || \
-    echo "certbot lukte niet; draai dit script opnieuw als de DNS net is aangepast."
+  for poging in 1 2; do
+    if certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos -m "$MAIL" --redirect --keep-until-expiring; then
+      break
+    fi
+    echo "certbot lukte niet (poging $poging); 10 seconden wachten en nog een keer."
+    sleep 10
+  done
+  if curl -fsS --max-time 10 "https://$DOMAIN/health"; then
+    echo
+    echo "TLS staat: https://$DOMAIN/health antwoordt."
+  else
+    echo "Let op: https://$DOMAIN/health antwoordt nog niet."
+    echo "Draai los:  certbot --nginx -d $DOMAIN --redirect"
+    echo "En controleer:  nginx -T | grep -n \"server_name\""
+  fi
 else
   echo "Overgeslagen: $DOMAIN wijst nog niet naar deze server."
   echo "Zet eerst een A-record: $DOMAIN -> ${PUBIP:-<server-ip>} (DNS only, niet via een proxy),"

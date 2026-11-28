@@ -67,6 +67,27 @@ met TLS. CORS staat alleen open voor de eigen domeinen. `/admin` vraagt Basic
 auth. `/api/checkout` is begrensd op 12 aanvragen per minuut per IP, en de prijs
 komt uit de serverconfig, niet uit de browser.
 
+## Als een andere app op het adres antwoordt
+
+Staat er al een andere site op de server die op poort 443 als default staat
+(hier: `adfactory.konohagakure.tech`), dan landt elke hostnaam zonder eigen
+TLS-blok bij die app. Je ziet dan de login van die app, met een
+certificaatwaarschuwing, ook al draait deze service al netjes op poort 80.
+
+Oorzaak: het TLS-blok voor `pay.theclasslou.nl` bestaat nog niet, meestal omdat
+certbot bij de eerste installatie nog niet kon (DNS wees toen nog niet naar de
+server). Oplossing:
+
+```bash
+certbot --nginx -d pay.theclasslou.nl --redirect
+curl -s https://pay.theclasslou.nl/health
+```
+
+Of gewoon `install.sh` nog een keer draaien; die probeert certbot opnieuw en
+controleert daarna zelf of `https://pay.theclasslou.nl/health` antwoordt. Krijg
+je de melding dat de naam in meerdere nginx-blokken staat, verwijder dan het
+blok dat deze hostnaam niet hoort te hebben.
+
 ## Lokaal testen
 
 ```bash
