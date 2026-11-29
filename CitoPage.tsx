@@ -197,9 +197,9 @@ const CitoPage: React.FC = () => {
       </section>
 
       <section aria-labelledby="begeleider" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
-        <div className="grid md:grid-cols-[240px_1fr] gap-6 sm:gap-10 items-center rounded-3xl bg-white border border-indigo-100 p-6 sm:p-8 shadow-sm">
-          <img src={loainaFoto} alt="Loaina van The Classlou" width="480" height="600" loading="lazy" className="w-36 h-44 md:w-full md:h-64 object-cover object-top rounded-2xl mx-auto" />
-          <div>
+        <div className="grid sm:grid-cols-5 gap-6 sm:gap-8 lg:gap-12 items-center rounded-3xl bg-white border border-indigo-100 p-6 sm:p-8 shadow-sm">
+          <img src={loainaFoto} alt="Loaina van The Classlou" width="955" height="1188" loading="lazy" className="sm:col-span-2 w-full max-w-sm h-auto rounded-2xl" />
+          <div className="sm:col-span-3 min-w-0">
             <p className="text-sm font-bold uppercase tracking-wider text-secondary">Maak kennis met The Classlou</p>
             <h2 id="begeleider" className="mt-2 text-2xl sm:text-3xl font-extrabold text-gray-900">Hoi, ik ben Loaina</h2>
             <p className="mt-3 text-gray-600 leading-relaxed">Ik heb een vwo-achtergrond met een bèta-dubbelprofiel en geef sinds de derde klas bijles. Bij The Classlou staat begrijpelijke uitleg centraal: stap voor stap oefenen en ruimte om vragen te stellen.</p>
