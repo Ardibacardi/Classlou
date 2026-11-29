@@ -33,7 +33,7 @@ export const MOLLIE_METHODS: Array<{ id: string; label: string; note: string }> 
 // 2. PRIJS EN DUUR
 // ---------------------------------------------------------------------------
 export const CITO_PRICE = "€150";
-export const CITO_PRICE_NOTE = "per training, inclusief beide boekjes";
+export const CITO_PRICE_NOTE = "per training, inclusief beide boekjes, een hapje en een drankje";
 export const CITO_DURATION = "3 uur";
 
 // ---------------------------------------------------------------------------
