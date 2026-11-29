@@ -17,7 +17,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import {
@@ -30,7 +29,6 @@ import {
   CITO_TARGET_GROUP,
   CITO_TRAINING_SLOTS,
   CONTACT_EMAIL,
-  HERO_INTRO,
   HERO_TITLE,
   WHATSAPP_LINK,
 } from './citoConfig';
@@ -63,6 +61,8 @@ const CitoPage: React.FC = () => {
   const [showValidation, setShowValidation] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formInView, setFormInView] = useState(false);
+  const [heroInView, setHeroInView] = useState(true);
+  const heroRef = useRef<HTMLElement | null>(null);
   const [benefitsPaused, setBenefitsPaused] = useState(false);
 
   const formSectionRef = useRef<HTMLDivElement | null>(null);
@@ -77,6 +77,14 @@ const CitoPage: React.FC = () => {
     const obs = new IntersectionObserver((entries) => setFormInView(entries[0].isIntersecting), { threshold: 0.15 });
     obs.observe(el);
     return () => obs.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   const goToForm = () => {
@@ -126,17 +134,9 @@ const CitoPage: React.FC = () => {
     <CitoShell
       activeStep={0}
       showSteps={false}
-      headerRight={
-        <button
-          type="button"
-          onClick={goToDates}
-          className="inline-flex items-center gap-2 bg-secondary text-white font-bold px-5 py-2.5 rounded-full shadow-md hover:bg-orange-500 transition-colors"
-        >
-          Bekijk data <ArrowRight size={18} />
-        </button>
-      }
+      headerRight={<span className="text-xs sm:text-sm text-gray-500">Bijles met aandacht</span>}
       stickyBar={
-        !formInView ? (
+        !formInView && !heroInView ? (
           <StickyBar>
             <div className="flex items-center gap-3">
               <div className="leading-tight">
@@ -156,53 +156,16 @@ const CitoPage: React.FC = () => {
       }
     >
       {/* ------------------------------------------------ hero */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 border border-indigo-100 text-primary text-sm font-semibold px-4 py-2">
-          <Sparkles size={16} /> {CITO_DURATION} training · inclusief twee boekjes
-        </span>
-        <h1 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">{HERO_TITLE}</h1>
-        <p className="mt-5 text-lg text-gray-600 leading-relaxed max-w-3xl">{HERO_INTRO}</p>
-        <p className="mt-5 inline-flex items-center gap-3 rounded-xl bg-indigo-50 border border-indigo-100 px-5 py-3 text-primary font-bold text-lg"><Users size={24} className="shrink-0" /> Maximaal 6 kinderen per klas</p>
-        <p className="mt-2 text-gray-600">Een kleine klas, met tijd voor persoonlijke uitleg en vragen van uw kind.</p>
-
-        <p className="mt-4 text-sm sm:text-base font-semibold text-primary">Groep 5–8 · OBA Mosveld, Amsterdam Noord · {CITO_PRICE}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <span className="text-gray-500"><span className="sr-only">Oorspronkelijke prijs: </span><del>€200</del></span>
-          <span className="text-3xl font-extrabold text-primary"><span className="sr-only">Nu: </span>{CITO_PRICE}</span>
-          <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-bold text-orange-800">€50 voordeel</span>
-        </div>
-        <p className="mt-2 text-sm text-gray-600">Per training van 3 uur, inclusief beide boekjes, een hapje en een drankje.</p>
-        <p className="mt-2 text-sm text-gray-600">13 of 20 december 2026 · 13:15–16:15</p>
-        <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
-          <button
-            type="button"
-            onClick={goToDates}
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg transition-all"
-          >
-            Bekijk de trainingsdata <ArrowRight size={20} />
-          </button>
-          <a
-            href="#leren"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-primary bg-white border border-indigo-100 hover:border-primary/40 shadow-sm transition-all"
-          >
-            Wat uw kind leert
-          </a>
-        </div>
-
-        <p className="mt-4 flex items-start gap-2 text-sm text-gray-600"><CheckCircle2 size={18} className="shrink-0 text-primary" />{CITO_CANCEL}</p>
-        <div className="mt-8 grid sm:grid-cols-3 gap-4">
-          {[
-            { icon: <Clock size={22} />, title: `${CITO_DURATION} training`, text: 'Samen oefenen: de vraag lezen, een aanpak kiezen en het antwoord controleren.' },
-            { icon: <BookOpenCheck size={22} />, title: 'Twee boekjes', text: 'Een opgavenboekje en een ezelsbruggetjesboekje, van uw kind.' },
-            { icon: <Users size={22} />, title: 'Maximaal 6 kinderen', text: 'Een kleine klas met ruimte voor vragen en persoonlijke uitleg bij de stappenplannen.' },
-          ].map((card) => (
-            <div key={card.title} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-              <div className="w-11 h-11 rounded-xl bg-indigo-50 text-primary flex items-center justify-center mb-4">{card.icon}</div>
-              <p className="font-bold text-gray-900">{card.title}</p>
-              <p className="mt-1 text-gray-600 leading-relaxed text-[15px]">{card.text}</p>
-            </div>
-          ))}
-        </div>
+      <section ref={heroRef} className="px-5 sm:px-8 max-w-4xl mx-auto pt-5 sm:pt-10 pb-8 sm:pb-12">
+        <p className="text-sm font-semibold text-primary">Cito-training · groep 5–8</p>
+        <h1 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight max-w-2xl">{HERO_TITLE}</h1>
+        <p className="mt-5 text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">Samen oefenen met duidelijke stappen en handige ezelsbruggetjes. In een kleine klas krijgt uw kind de tijd om te oefenen en vragen te stellen.</p>
+        <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-primary"><Users size={18} className="shrink-0" /> Maximaal 6 kinderen per klas</p>
+        <button type="button" onClick={goToDates} className="mt-7 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-sm transition-colors">
+          Bekijk de trainingsdata <ArrowRight size={18} />
+        </button>
+        <p className="mt-4 text-sm text-gray-600">OBA Mosveld, Amsterdam Noord · 13 of 20 december</p>
+        <p className="mt-2 text-sm text-gray-600"><del className="mr-2 text-gray-400">€200</del><strong className="text-gray-900">Nu {CITO_PRICE}</strong> · 3 uur, inclusief boekjes, hapje en drankje</p>
       </section>
 
       <section aria-label="Inbegrepen bij de training" className="mt-10 border-y border-indigo-100 bg-white py-5">
