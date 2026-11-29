@@ -139,7 +139,7 @@ const CitoPage: React.FC = () => {
           <StickyBar>
             <div className="flex items-center gap-3">
               <div className="leading-tight">
-                <p className="text-sm font-bold text-gray-900">{CITO_PRICE}</p>
+                <p className="text-sm font-bold text-gray-900"><del className="mr-2 font-normal text-gray-500">€200</del>{CITO_PRICE}</p>
                 <p className="text-xs text-gray-500">{CITO_DURATION} · incl. 2 boekjes</p>
               </div>
               <button
@@ -165,6 +165,12 @@ const CitoPage: React.FC = () => {
         <p className="mt-2 text-gray-600">Een kleine klas, met tijd voor persoonlijke uitleg en vragen van uw kind.</p>
 
         <p className="mt-4 text-sm sm:text-base font-semibold text-primary">Groep 5–8 · OBA Mosveld, Amsterdam Noord · {CITO_PRICE}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <span className="text-gray-500"><span className="sr-only">Oorspronkelijke prijs: </span><del>€200</del></span>
+          <span className="text-3xl font-extrabold text-primary"><span className="sr-only">Nu: </span>{CITO_PRICE}</span>
+          <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-bold text-orange-800">€50 voordeel</span>
+        </div>
+        <p className="mt-2 text-sm text-gray-600">Per training van 3 uur, inclusief beide boekjes.</p>
         <p className="mt-2 text-sm text-gray-600">13 of 20 december 2026 · 13:15–16:15</p>
         <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
           <button
@@ -320,7 +326,7 @@ const CitoPage: React.FC = () => {
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               { icon: <Clock size={20} />, label: 'Duur', value: CITO_DURATION },
-              { icon: <Euro size={20} />, label: 'Investering', value: `${CITO_PRICE} ${CITO_PRICE_NOTE}` },
+              { icon: <Euro size={20} />, label: 'Investering', value: <><del className="mr-2 text-gray-500">€200</del><strong>Nu {CITO_PRICE}</strong> {CITO_PRICE_NOTE} · €50 voordeel</> },
               { icon: <Users size={20} />, label: 'Vorm', value: CITO_FORMAT },
               { icon: <BookOpenCheck size={20} />, label: 'Doelgroep', value: CITO_TARGET_GROUP },
               { icon: <MapPin size={20} />, label: 'Locatie', value: CITO_LOCATIONS },
