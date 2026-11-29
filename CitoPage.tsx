@@ -209,50 +209,6 @@ const CitoPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ------------------------------------------------ wat uw kind leert */}
-      <section id="leren" className="mt-20 py-16 bg-white scroll-mt-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Wat uw kind leert"
-            title="Van een lastige vraag naar een duidelijk stappenplan"
-            intro={`In ${CITO_DURATION} oefenen we een vaste aanpak: begrijpen, oplossen en controleren. Uw kind past de uitleg direct toe op Cito-opgaven.`}
-          />
-
-          <div className="mt-10 grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'De vraag begrijpen',
-                text: 'Wat wordt er gevraagd? Uw kind oefent met rustig lezen en het herkennen van de informatie die nodig is om de vraag op te lossen.',
-              },
-              {
-                title: 'Een aanpak kiezen en oefenen',
-                text: 'Met uitleg, oefenopgaven en geheugensteuntjes past uw kind de stappen meteen toe. De aanpak wordt afgestemd op de groep en het niveau van uw kind.',
-              },
-              {
-                title: 'Het antwoord controleren',
-                text: 'Uw kind oefent met terugkijken: past het antwoord bij de vraag en zijn alle stappen gevolgd? Zo wordt controleren onderdeel van de aanpak.',
-              },
-            ].map((item, i) => (
-              <div key={item.title} className="bg-gray-50 rounded-2xl border border-gray-100 p-6">
-                <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-primary text-white font-bold mb-4">{i + 1}</span>
-                <p className="font-bold text-gray-900">{item.title}</p>
-                <p className="mt-2 text-gray-600 leading-relaxed text-[15px]">{item.text}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={goToForm}
-              className="inline-flex items-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg transition-all"
-            >
-              Kies je training <ArrowRight size={20} />
-            </button>
-          </div>
-        </div>
-      </section>
-
       {/* ------------------------------------------------ materialen */}
       <section id="materiaal" className="py-16 bg-gray-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -308,6 +264,50 @@ const CitoPage: React.FC = () => {
             </div>
           </div>
           <p className="mt-6 text-center text-gray-600">Beide boekjes zitten bij de prijs in. Uw kind neemt ze na de training mee naar huis.</p>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ wat uw kind leert */}
+      <section id="leren" className="mt-20 py-16 bg-white scroll-mt-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Wat uw kind leert"
+            title="Van een lastige vraag naar een duidelijk stappenplan"
+            intro={`In ${CITO_DURATION} oefenen we een vaste aanpak: begrijpen, oplossen en controleren. Uw kind past de uitleg direct toe op Cito-opgaven.`}
+          />
+
+          <div className="mt-10 grid md:grid-cols-3 gap-6">
+            {[
+              {
+                title: 'De vraag begrijpen',
+                text: 'Wat wordt er gevraagd? Uw kind oefent met rustig lezen en het herkennen van de informatie die nodig is om de vraag op te lossen.',
+              },
+              {
+                title: 'Een aanpak kiezen en oefenen',
+                text: 'Met uitleg, oefenopgaven en geheugensteuntjes past uw kind de stappen meteen toe. De aanpak wordt afgestemd op de groep en het niveau van uw kind.',
+              },
+              {
+                title: 'Het antwoord controleren',
+                text: 'Uw kind oefent met terugkijken: past het antwoord bij de vraag en zijn alle stappen gevolgd? Zo wordt controleren onderdeel van de aanpak.',
+              },
+            ].map((item, i) => (
+              <div key={item.title} className="bg-gray-50 rounded-2xl border border-gray-100 p-6">
+                <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-primary text-white font-bold mb-4">{i + 1}</span>
+                <p className="font-bold text-gray-900">{item.title}</p>
+                <p className="mt-2 text-gray-600 leading-relaxed text-[15px]">{item.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={goToForm}
+              className="inline-flex items-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg transition-all"
+            >
+              Kies je training <ArrowRight size={20} />
+            </button>
+          </div>
         </div>
       </section>
 
