@@ -290,7 +290,11 @@ const CitoPayPage: React.FC = () => {
             <dl className="mt-4 space-y-3 text-[15px]">
               <div className="flex justify-between gap-4">
                 <dt className="text-gray-600">Training</dt>
-                <dd className="font-semibold text-gray-900 text-right">Cito-training ({CITO_DURATION}, incl. beide boekjes)</dd>
+                <dd className="font-semibold text-gray-900 text-right">Cito-training ({CITO_DURATION})</dd>
+              </div>
+              <div className="flex justify-between gap-4">
+                <dt className="text-gray-600">Inbegrepen</dt>
+                <dd className="font-semibold text-gray-900 text-right">Opgavenboekje, ezelbruggetjesboekje, een hapje en een drankje</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-gray-600">Moment</dt>
