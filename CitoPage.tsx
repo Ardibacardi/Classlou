@@ -1,5 +1,7 @@
 import loainaFoto from './assets/loainafoto.jpeg';
 import boekjesFoto from './assets/classlou-boekjes-3d.png';
+import ezelVoorbeeld from './assets/ezelbruggetjes-begrijpend-lezen.jpg';
+import opgavenVoorbeeld from './assets/cito-opgaven-voorbeeld.jpg';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -263,10 +265,24 @@ const CitoPage: React.FC = () => {
             <img src={boekjesFoto} width="1536" height="1024" alt="3D-impressie van het The Classlou opgavenboekje en ezelbruggetjesboekje met de originele covers voor groep 7" loading="lazy" className="w-full h-auto rounded-2xl border border-indigo-100 shadow-md" />
             <figcaption className="mt-3 text-sm text-center text-gray-600">Het opgavenboekje en het ezelbruggetjesboekje · impressie groep 7 · beide inbegrepen</figcaption>
           </figure>
-          <details className="mt-6 max-w-2xl mx-auto rounded-xl bg-white border border-indigo-100 p-5">
-            <summary className="cursor-pointer font-semibold text-primary">Bekijk een voorbeeldpagina uit het ezelsbruggetjesboekje</summary>
-            <img src="/materialen/ezelbruggetjes-voorbeeld.jpg" width="778" height="1100" alt="Voorbeeldpagina: kies één onderwerp, leg het hardop uit, probeer het zelf, controleer en herhaal" loading="lazy" className="mt-4 w-full rounded-lg" />
-          </details>
+          <div className="mt-6 max-w-4xl mx-auto grid md:grid-cols-2 gap-4 items-start">
+            <details className="rounded-xl bg-white border border-indigo-100 p-5">
+              <summary className="cursor-pointer font-semibold text-primary">Bekijk het ezelsbruggetjesboekje van binnen</summary>
+              <p className="mt-3 text-sm text-gray-600">Begrijpend lezen: een geheugensteuntje, uitleg, voorbeeld, valkuil en een oefening om zelf te proberen. Voorbeeld uit groep 7.</p>
+              <a href={ezelVoorbeeld} target="_blank" rel="noreferrer" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">
+                <img src={ezelVoorbeeld} width="1273" height="1800" alt="Voorbeeldpagina Begrijpend lezen: bewijs woont in de tekst, met aanpak, voorbeeld en oefening" loading="lazy" className="mb-3 w-full h-auto rounded-lg border border-gray-100" />
+                Open de pagina op groot formaat
+              </a>
+            </details>
+            <details className="rounded-xl bg-white border border-indigo-100 p-5">
+              <summary className="cursor-pointer font-semibold text-primary">Bekijk een pagina met Cito-opgaven</summary>
+              <p className="mt-3 text-sm text-gray-600">Vijf meerkeuzevragen over spelling uit het opgavenboekje voor groep 7. Zo ziet het oefenen er in het boekje uit.</p>
+              <a href={opgavenVoorbeeld} target="_blank" rel="noreferrer" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">
+                <img src={opgavenVoorbeeld} width="1308" height="1800" alt="Voorbeeld Cito-opgaven groep 7: vijf spellingvragen met antwoordmogelijkheden A tot en met D" loading="lazy" className="mb-3 w-full h-auto rounded-lg border border-gray-100" />
+                Open de pagina op groot formaat
+              </a>
+            </details>
+          </div>
           <div className="mt-10 grid md:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-7">
               <div className="w-12 h-12 rounded-xl bg-indigo-50 text-primary flex items-center justify-center mb-4">
