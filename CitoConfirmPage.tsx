@@ -282,7 +282,7 @@ const CitoConfirmPage: React.FC = () => {
                 <Clock size={18} /> Uw betaling is nog niet bevestigd
               </p>
               <p className="mt-2 text-orange-900 text-[15px]">
-                Uw plek is gereserveerd. Zodra wij uw betaling van {CITO_PRICE} hebben gecontroleerd, sturen wij u de definitieve bevestiging per e-mail.
+                Uw plek is pas definitief nadat uw betaling van {CITO_PRICE} is bevestigd.
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 {ING_PAYMENT_LINK && (
@@ -306,8 +306,10 @@ const CitoConfirmPage: React.FC = () => {
           <ol className="mt-6 space-y-4">
             {[
               {
-                title: 'Wij controleren uw betaling',
-                text: state.paymentReported
+                title: paidOnline ? 'Betaling bevestigd via Mollie' : 'Betaalstatus controleren',
+                text: paidOnline
+                  ? 'Mollie heeft uw betaling bevestigd. U hoeft deze niet zelf aan ons te melden.'
+                  : state.paymentReported
                   ? 'U heeft doorgegeven dat u heeft betaald. Wij controleren dit bij ING en verwerken het zo snel mogelijk.'
                   : 'Zodra uw betaling bij ons binnen is, koppelen wij die aan uw referentie en controleren wij het bedrag.',
               },

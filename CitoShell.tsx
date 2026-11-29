@@ -87,7 +87,7 @@ const CitoShell: React.FC<{
         </div>
         <span>
           &copy; {new Date().getFullYear()} The Classlou ·{' '}
-          <a href="/" className="hover:text-white transition-colors">
+          <a href="/privacy.html" className="hover:text-white transition-colors">
             Privacyverklaring
           </a>
         </span>

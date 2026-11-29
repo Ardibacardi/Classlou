@@ -454,7 +454,7 @@ const CitoPayPage: React.FC = () => {
           <div className="mt-6 flex items-start gap-3 rounded-xl border border-indigo-100 bg-indigo-50 p-4">
             <ShieldCheck size={20} className="mt-0.5 text-primary shrink-0" />
             <p className="text-indigo-900 text-[15px]">
-              Uw plek is gereserveerd. Wij bevestigen definitief nadat de betaling is gecontroleerd. Vragen? Mail ons op{' '}
+              Uw plek is pas definitief na een bevestigde betaling. Vragen? Mail ons op{' '}
               <a className="font-semibold underline" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>

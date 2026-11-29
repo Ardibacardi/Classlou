@@ -1,3 +1,4 @@
+import loainaFoto from './assets/loainafoto.jpeg';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -79,6 +80,13 @@ const CitoPage: React.FC = () => {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const goToDates = () => document.getElementById('trainingsdata')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const chooseSlot = (slotId: string) => {
+    setForm((prev) => ({ ...prev, slotId }));
+    goToForm();
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -117,10 +125,10 @@ const CitoPage: React.FC = () => {
       headerRight={
         <button
           type="button"
-          onClick={goToForm}
+          onClick={goToDates}
           className="inline-flex items-center gap-2 bg-secondary text-white font-bold px-5 py-2.5 rounded-full shadow-md hover:bg-orange-500 transition-colors"
         >
-          Boek afspraak <ArrowRight size={18} />
+          Bekijk data <ArrowRight size={18} />
         </button>
       }
       stickyBar={
@@ -136,7 +144,7 @@ const CitoPage: React.FC = () => {
                 onClick={goToForm}
                 className="flex-1 inline-flex items-center justify-center gap-2 bg-primary text-white font-bold px-5 py-3 rounded-xl shadow-lg"
               >
-                Boek afspraak <ArrowRight size={18} />
+                Kies je training <ArrowRight size={18} />
               </button>
             </div>
           </StickyBar>
@@ -151,13 +159,15 @@ const CitoPage: React.FC = () => {
         <h1 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">{HERO_TITLE}</h1>
         <p className="mt-5 text-lg text-gray-600 leading-relaxed max-w-3xl">{HERO_INTRO}</p>
 
-        <div className="mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4">
+        <p className="mt-4 text-sm sm:text-base font-semibold text-primary">Groep 5–8 · OBA Mosveld, Amsterdam Noord · {CITO_PRICE}</p>
+        <p className="mt-2 text-sm text-gray-600">13 of 20 december 2026 · 13:15–16:15</p>
+        <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
           <button
             type="button"
-            onClick={goToForm}
+            onClick={goToDates}
             className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg transition-all"
           >
-            Boek afspraak <ArrowRight size={20} />
+            Bekijk de trainingsdata <ArrowRight size={20} />
           </button>
           <a
             href="#leren"
@@ -167,9 +177,10 @@ const CitoPage: React.FC = () => {
           </a>
         </div>
 
-        <div className="mt-10 grid sm:grid-cols-3 gap-4">
+        <p className="mt-4 flex items-start gap-2 text-sm text-gray-600"><CheckCircle2 size={18} className="shrink-0 text-primary" />{CITO_CANCEL}</p>
+        <div className="mt-8 grid sm:grid-cols-3 gap-4">
           {[
-            { icon: <Clock size={22} />, title: `${CITO_DURATION} training`, text: 'Een mix van alle benodigde strategieën, meteen toegepast op Cito-opgaven.' },
+            { icon: <Clock size={22} />, title: `${CITO_DURATION} training`, text: 'Samen oefenen: de vraag lezen, een aanpak kiezen en het antwoord controleren.' },
             { icon: <BookOpenCheck size={22} />, title: 'Twee boekjes', text: 'Een opgavenboekje en een ezelsbruggetjesboekje, van uw kind.' },
             { icon: <Lightbulb size={22} />, title: 'Stappenplan per vraag', text: 'Uw kind leert herkennen welke stappen iedere vraag nodig heeft.' },
           ].map((card) => (
@@ -182,28 +193,41 @@ const CitoPage: React.FC = () => {
         </div>
       </section>
 
+      <section aria-labelledby="begeleider" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
+        <div className="grid md:grid-cols-[240px_1fr] gap-6 sm:gap-10 items-center rounded-3xl bg-white border border-indigo-100 p-6 sm:p-8 shadow-sm">
+          <img src={loainaFoto} alt="Loaina van The Classlou" width="480" height="600" loading="lazy" className="w-36 h-44 md:w-full md:h-64 object-cover object-top rounded-2xl mx-auto" />
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wider text-secondary">Maak kennis met The Classlou</p>
+            <h2 id="begeleider" className="mt-2 text-2xl sm:text-3xl font-extrabold text-gray-900">Hoi, ik ben Loaina</h2>
+            <p className="mt-3 text-gray-600 leading-relaxed">Ik heb een vwo-achtergrond met een bèta-dubbelprofiel en geef sinds de derde klas bijles. Bij The Classlou staat begrijpelijke uitleg centraal: stap voor stap oefenen en ruimte om vragen te stellen.</p>
+            <p className="mt-3 text-gray-600 leading-relaxed">Twijfelt u of deze training past bij uw kind? Vertel ons in welke groep uw kind zit en waar het tegenaan loopt.</p>
+            <a href={`mailto:${CONTACT_EMAIL}?subject=Past%20de%20Cito-training%20bij%20mijn%20kind%3F`} className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4"><Mail size={18} /> Stel je vraag over de training</a>
+          </div>
+        </div>
+      </section>
+
       {/* ------------------------------------------------ wat uw kind leert */}
       <section id="leren" className="mt-20 py-16 bg-white scroll-mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Wat uw kind leert"
-            title="Van losse trucjes naar een aanpak die altijd werkt"
-            intro={`De training duurt ${CITO_DURATION}. Tijdens de training behandelen we een mix van alle benodigde strategieën en oefenen de kinderen hoe ze deze bij de opgaven kunnen toepassen.`}
+            title="Van een lastige vraag naar een duidelijk stappenplan"
+            intro={`In ${CITO_DURATION} oefenen we een vaste aanpak: begrijpen, oplossen en controleren. Uw kind past de uitleg direct toe op Cito-opgaven.`}
           />
 
           <div className="mt-10 grid md:grid-cols-3 gap-6">
             {[
               {
-                title: 'Alle strategieën in één training',
-                text: 'Van het lezen van de vraag tot het controleren van het antwoord: we behandelen een mix van alle strategieën die bij de Cito-toets nodig zijn, afgestemd op het niveau van uw kind.',
+                title: 'De vraag begrijpen',
+                text: 'Wat wordt er gevraagd? Uw kind oefent met rustig lezen en het herkennen van de informatie die nodig is om de vraag op te lossen.',
               },
               {
-                title: 'Direct oefenen met echte Cito-opgaven',
-                text: 'Uitleg alleen is niet genoeg. Uw kind past iedere strategie meteen toe op Cito-opgaven, zodat het niet alleen weet wat het moet doen, maar het ook kan.',
+                title: 'Een aanpak kiezen en oefenen',
+                text: 'Met uitleg, oefenopgaven en geheugensteuntjes past uw kind de stappen meteen toe. De aanpak wordt afgestemd op de groep en het niveau van uw kind.',
               },
               {
-                title: 'Herkennen welk stappenplan nodig is',
-                text: 'Iedere vraag heeft een stappenplan. Uw kind leert herkennen welke stappen nodig zijn en hoe die bij vergelijkbare vragen steeds opnieuw kunnen worden toegepast.',
+                title: 'Het antwoord controleren',
+                text: 'Uw kind oefent met terugkijken: past het antwoord bij de vraag en zijn alle stappen gevolgd? Zo wordt controleren onderdeel van de aanpak.',
               },
             ].map((item, i) => (
               <div key={item.title} className="bg-gray-50 rounded-2xl border border-gray-100 p-6">
@@ -220,7 +244,7 @@ const CitoPage: React.FC = () => {
               onClick={goToForm}
               className="inline-flex items-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg transition-all"
             >
-              Boek afspraak <ArrowRight size={20} />
+              Kies je training <ArrowRight size={20} />
             </button>
           </div>
         </div>
@@ -231,9 +255,17 @@ const CitoPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="De materialen"
-            title="Twee boekjes die uw kind houden"
+            title="Twee boekjes die uw kind mag houden"
             intro="Uw kind oefent tijdens de training én gaat verder met materiaal waarmee het thuis zelfstandig aan de slag kan."
           />
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-8 max-w-2xl mx-auto">
+            <figure><img src="/materialen/opgaven-cover.jpg" width="637" height="900" alt="The Classlou opgavenboekje voor groep 7" loading="lazy" className="w-full rounded-lg border border-indigo-100 shadow-md" /><figcaption className="mt-3 text-sm text-center text-gray-600">Opgavenboekje · voorbeeld groep 7</figcaption></figure>
+            <figure><img src="/materialen/ezelbruggetjes-cover.jpg" width="637" height="900" alt="The Classlou ezelsbruggetjesboekje voor groep 7" loading="lazy" className="w-full rounded-lg border border-indigo-100 shadow-md" /><figcaption className="mt-3 text-sm text-center text-gray-600">Ezelsbruggetjesboekje · voorbeeld groep 7</figcaption></figure>
+          </div>
+          <details className="mt-6 max-w-2xl mx-auto rounded-xl bg-white border border-indigo-100 p-5">
+            <summary className="cursor-pointer font-semibold text-primary">Bekijk een voorbeeldpagina uit het ezelsbruggetjesboekje</summary>
+            <img src="/materialen/ezelbruggetjes-voorbeeld.jpg" width="778" height="1100" alt="Voorbeeldpagina: kies één onderwerp, leg het hardop uit, probeer het zelf, controleer en herhaal" loading="lazy" className="mt-4 w-full rounded-lg" />
+          </details>
           <div className="mt-10 grid md:grid-cols-2 gap-6">
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-7">
               <div className="w-12 h-12 rounded-xl bg-indigo-50 text-primary flex items-center justify-center mb-4">
@@ -284,11 +316,11 @@ const CitoPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-12 bg-indigo-50 rounded-2xl border border-indigo-100 p-7">
+          <div id="trainingsdata" className="mt-12 bg-indigo-50 rounded-2xl border border-indigo-100 p-5 sm:p-7 scroll-mt-24">
             <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
               <CalendarCheck className="text-primary" size={22} /> Beschikbare trainingsmomenten
             </h3>
-            <p className="mt-2 text-gray-600">Kies bij het inschrijven het moment dat u past. Vol = vol, per moment is een beperkt aantal plekken.</p>
+            <p className="mt-2 text-gray-600">Kies één training van 3 uur. Beide momenten vinden plaats bij OBA Mosveld in Amsterdam Noord.</p>
             <ul className="mt-5 grid sm:grid-cols-2 gap-3">
               {CITO_TRAINING_SLOTS.map((s) => (
                 <li key={s.id} className="bg-white rounded-xl border border-indigo-100 px-4 py-3 flex items-start gap-3">
@@ -296,10 +328,12 @@ const CitoPage: React.FC = () => {
                   <span className="text-gray-800 text-[15px]">
                     <strong className="block">{s.day}</strong>
                     {s.time} · {s.location}
+                    <button type="button" onClick={() => chooseSlot(s.id)} className="mt-3 block rounded-lg bg-primary text-white font-bold px-4 py-2.5 hover:bg-primaryHover">Kies deze datum <span className="sr-only">{s.day}</span></button>
                   </span>
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-sm text-gray-700"><strong>Locatie:</strong> OBA Mosveld (OBA Van der Pek), Mosveld 82, 1031 CZ Amsterdam. <a href="https://www.google.com/maps/search/?api=1&query=OBA+Van+der+Pek+Mosveld+82+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Bekijk de route</a></p>
             {CITO_TRAINING_SLOTS.length === 0 && (
               <p className="mt-4 text-gray-600">Nieuwe momenten worden binnenkort geplaatst. Neem gerust contact op voor de mogelijkheden.</p>
             )}
@@ -325,7 +359,7 @@ const CitoPage: React.FC = () => {
             <div className="text-center mb-8">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">Boek een plek voor de Cito-training</h2>
               <p className="mt-2 text-gray-600">
-                Vul de gegevens hieronder in. Daarna gaat u direct door naar de betaalpagina, waar u het overzicht ziet en kunt betalen.
+                Kies een datum en vul uw gegevens in. Op de volgende pagina controleert u uw keuze en betaalt u veilig via Mollie.
               </p>
             </div>
 
@@ -435,7 +469,7 @@ const CitoPage: React.FC = () => {
               </button>
 
               <p className="text-center text-sm text-gray-500">
-                U gaat direct door naar de betaalpagina met het overzicht van uw keuze. Daar betaalt u, en als u daarna meldt dat u heeft betaald, komt uw aanmelding bij ons binnen.
+                Veilig betalen met iDEAL, creditcard of Bancontact via Mollie. Uw aanmelding wordt automatisch doorgestuurd zodra Mollie uw betaling bevestigt.
               </p>
             </form>
           </div>
@@ -450,7 +484,7 @@ const CitoPage: React.FC = () => {
             {[
               {
                 q: 'Hoe lang duurt de Cito-training?',
-                a: `De training duurt ${CITO_DURATION}. In die tijd behandelen we een mix van alle benodigde strategieën en oefenen de kinderen hoe ze deze bij de opgaven kunnen toepassen.`,
+                a: `De training duurt ${CITO_DURATION}. Uw kind oefent met het begrijpen van de vraag, het toepassen van een stappenplan en het controleren van het antwoord.`,
               },
               {
                 q: 'Wat krijgt mijn kind mee naar huis?',
@@ -458,7 +492,7 @@ const CitoPage: React.FC = () => {
               },
               {
                 q: 'Wat leert mijn kind precies?',
-                a: 'Dat iedere vraag een stappenplan heeft. Uw kind leert herkennen welke stappen nodig zijn en hoe die bij vergelijkbare vragen steeds opnieuw kunnen worden toegepast. De ezelsbruggetjes helpen om de aanpak te onthouden.',
+                a: 'Uw kind oefent met vragen zorgvuldig lezen, een aanpak kiezen en het antwoord controleren. We gebruiken stappenplannen en geheugensteuntjes om die aanpak te onthouden. De training biedt oefening en uitleg; we beloven geen bepaalde toetsscore.',
               },
               {
                 q: 'Voor welke kinderen is de training bedoeld?',
@@ -470,7 +504,7 @@ const CitoPage: React.FC = () => {
               },
               {
                 q: 'Hoe betaal ik?',
-                a: `De investering is ${CITO_PRICE} ${CITO_PRICE_NOTE}. Na uw aanmelding komt u op de betaalpagina met het betaalverzoek van ING. Uw plek is definitief gereserveerd zodra wij de betaling hebben gecontroleerd en bevestigd.`,
+                a: `De investering is ${CITO_PRICE} ${CITO_PRICE_NOTE}. Na het invullen van uw gegevens controleert u het overzicht en betaalt u via Mollie met iDEAL, creditcard of Bancontact. Uw aanmelding wordt automatisch doorgestuurd zodra Mollie de betaling bevestigt.`,
               },
               {
                 q: 'Kan ik kosteloos verzetten of annuleren?',
@@ -478,7 +512,7 @@ const CitoPage: React.FC = () => {
               },
               {
                 q: 'Hoe weet ik of mijn betaling is aangekomen?',
-                a: 'Wij controleren de betaling handmatig. Zodra die binnen is, ontvangt u van ons een bevestiging per e-mail. U kunt op de betaalpagina ook aangeven dat u heeft betaald, dan kijken wij het direct na.',
+                a: 'Na het betalen keert u terug naar de website. Daar ziet u de betaalstatus. Zodra Mollie de betaling bevestigt, wordt uw aanmelding automatisch doorgestuurd. Heeft u betaald maar blijft de status onduidelijk? Mail ons met uw referentie.',
               },
             ].map((faq, i) => (
               <div key={faq.q} className="border border-gray-200 rounded-xl overflow-hidden">
@@ -509,7 +543,7 @@ const CitoPage: React.FC = () => {
             onClick={goToForm}
             className="mt-8 inline-flex items-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-primary bg-white hover:bg-indigo-50 shadow-lg"
           >
-            Boek afspraak <ArrowRight size={20} />
+            Kies je training <ArrowRight size={20} />
           </button>
           <p className="mt-6 text-indigo-100 text-sm">
             Vragen? Mail ons op{' '}

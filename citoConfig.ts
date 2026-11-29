@@ -49,8 +49,8 @@ export interface TrainingSlot {
 }
 
 export const CITO_TRAINING_SLOTS: TrainingSlot[] = [
-  { id: "zo-13dec-1315", day: "Zondag 13 december 2026", time: "13:15 - 16:15", location: "Fysiek, Amsterdam Noord" },
-  { id: "zo-20dec-1315", day: "Zondag 20 december 2026", time: "13:15 - 16:15", location: "Fysiek, Amsterdam Noord" },
+  { id: "zo-13dec-1315", day: "Zondag 13 december 2026", time: "13:15 - 16:15", location: "OBA Mosveld, Amsterdam Noord" },
+  { id: "zo-20dec-1315", day: "Zondag 20 december 2026", time: "13:15 - 16:15", location: "OBA Mosveld, Amsterdam Noord" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -58,7 +58,7 @@ export const CITO_TRAINING_SLOTS: TrainingSlot[] = [
 // ---------------------------------------------------------------------------
 export const CITO_TARGET_GROUP = "Groep 5, 6, 7 en 8 van de basisschool";
 export const CITO_FORMAT = "In een klein groepje";
-export const CITO_LOCATIONS = "Fysiek in Amsterdam Noord of online via Teams of Zoom";
+export const CITO_LOCATIONS = "OBA Mosveld (OBA Van der Pek), Mosveld 82, 1031 CZ Amsterdam. Online op afspraak via Teams of Zoom";
 export const CITO_CANCEL = "Kosteloos verzetten of annuleren tot 72 uur voor de training";
 
 // ---------------------------------------------------------------------------
@@ -71,6 +71,6 @@ export const WHATSAPP_LINK = ""; // optioneel: vul een wa.me-link in voor een Wh
 // ---------------------------------------------------------------------------
 // 6. TEKSTEN DIE U SNEL WILT KUNNEN WIJZIGEN
 // ---------------------------------------------------------------------------
-export const HERO_TITLE = "Met een duidelijk stappenplan aan de slag met Cito-vragen";
+export const HERO_TITLE = "Meer vertrouwen bij Cito-vragen";
 export const HERO_INTRO =
-  "In één training van 3 uur leert uw kind hoe het iedere Cito-vraag stap voor stap aanpakt. We behandelen een mix van alle benodigde strategieën en oefenen meteen met de opgaven. Uw kind gaat naar huis met een opgavenboekje en een ezelsbruggetjesboekje, en met een aanpak die het bij elke vergelijkbare vraag opnieuw kan gebruiken.";
+  "In 3 uur oefent uw kind met duidelijke stappenplannen en handige ezelsbruggetjes. Inclusief twee boekjes om thuis verder te oefenen.";
