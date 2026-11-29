@@ -161,6 +161,8 @@ const CitoPage: React.FC = () => {
         </span>
         <h1 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">{HERO_TITLE}</h1>
         <p className="mt-5 text-lg text-gray-600 leading-relaxed max-w-3xl">{HERO_INTRO}</p>
+        <p className="mt-5 inline-flex items-center gap-3 rounded-xl bg-indigo-50 border border-indigo-100 px-5 py-3 text-primary font-bold text-lg"><Users size={24} className="shrink-0" /> Maximaal 6 kinderen per klas</p>
+        <p className="mt-2 text-gray-600">Een kleine klas, met tijd voor persoonlijke uitleg en vragen van uw kind.</p>
 
         <p className="mt-4 text-sm sm:text-base font-semibold text-primary">Groep 5–8 · OBA Mosveld, Amsterdam Noord · {CITO_PRICE}</p>
         <p className="mt-2 text-sm text-gray-600">13 of 20 december 2026 · 13:15–16:15</p>
@@ -185,7 +187,7 @@ const CitoPage: React.FC = () => {
           {[
             { icon: <Clock size={22} />, title: `${CITO_DURATION} training`, text: 'Samen oefenen: de vraag lezen, een aanpak kiezen en het antwoord controleren.' },
             { icon: <BookOpenCheck size={22} />, title: 'Twee boekjes', text: 'Een opgavenboekje en een ezelsbruggetjesboekje, van uw kind.' },
-            { icon: <Lightbulb size={22} />, title: 'Stappenplan per vraag', text: 'Uw kind leert herkennen welke stappen iedere vraag nodig heeft.' },
+            { icon: <Users size={22} />, title: 'Maximaal 6 kinderen', text: 'Een kleine klas met ruimte voor vragen en persoonlijke uitleg bij de stappenplannen.' },
           ].map((card) => (
             <div key={card.title} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
               <div className="w-11 h-11 rounded-xl bg-indigo-50 text-primary flex items-center justify-center mb-4">{card.icon}</div>
@@ -499,6 +501,10 @@ const CitoPage: React.FC = () => {
           <SectionHeading center eyebrow="Veelgestelde vragen" title="Vragen van ouders" />
           <div className="mt-8 space-y-3">
             {[
+              {
+                q: 'Hoe groot is de klas?',
+                a: 'Er zitten maximaal 6 kinderen in een klas. Zo is er tijdens het oefenen tijd voor persoonlijke uitleg en vragen van uw kind.',
+              },
               {
                 q: 'Hoe lang duurt de Cito-training?',
                 a: `De training duurt ${CITO_DURATION}. Uw kind oefent met het begrijpen van de vraag, het toepassen van een stappenplan en het controleren van het antwoord.`,
