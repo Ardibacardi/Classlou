@@ -1,4 +1,5 @@
 import loainaFoto from './assets/loainafoto.jpeg';
+import boekjesFoto from './assets/classlou-boekjes-3d.png';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -258,10 +259,10 @@ const CitoPage: React.FC = () => {
             title="Twee boekjes die uw kind mag houden"
             intro="Uw kind oefent tijdens de training én gaat verder met materiaal waarmee het thuis zelfstandig aan de slag kan."
           />
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-8 max-w-2xl mx-auto">
-            <figure><img src="/materialen/opgaven-cover.jpg" width="637" height="900" alt="The Classlou opgavenboekje voor groep 7" loading="lazy" className="w-full rounded-lg border border-indigo-100 shadow-md" /><figcaption className="mt-3 text-sm text-center text-gray-600">Opgavenboekje · voorbeeld groep 7</figcaption></figure>
-            <figure><img src="/materialen/ezelbruggetjes-cover.jpg" width="637" height="900" alt="The Classlou ezelsbruggetjesboekje voor groep 7" loading="lazy" className="w-full rounded-lg border border-indigo-100 shadow-md" /><figcaption className="mt-3 text-sm text-center text-gray-600">Ezelsbruggetjesboekje · voorbeeld groep 7</figcaption></figure>
-          </div>
+          <figure className="mt-8 max-w-4xl mx-auto">
+            <img src={boekjesFoto} width="1536" height="1024" alt="3D-impressie van het The Classlou opgavenboekje en ezelbruggetjesboekje met de originele covers voor groep 7" loading="lazy" className="w-full h-auto rounded-2xl border border-indigo-100 shadow-md" />
+            <figcaption className="mt-3 text-sm text-center text-gray-600">Het opgavenboekje en het ezelbruggetjesboekje · impressie groep 7 · beide inbegrepen</figcaption>
+          </figure>
           <details className="mt-6 max-w-2xl mx-auto rounded-xl bg-white border border-indigo-100 p-5">
             <summary className="cursor-pointer font-semibold text-primary">Bekijk een voorbeeldpagina uit het ezelsbruggetjesboekje</summary>
             <img src="/materialen/ezelbruggetjes-voorbeeld.jpg" width="778" height="1100" alt="Voorbeeldpagina: kies één onderwerp, leg het hardop uit, probeer het zelf, controleer en herhaal" loading="lazy" className="mt-4 w-full rounded-lg" />
