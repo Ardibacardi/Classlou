@@ -63,6 +63,7 @@ const CitoPage: React.FC = () => {
   const [showValidation, setShowValidation] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formInView, setFormInView] = useState(false);
+  const [benefitsPaused, setBenefitsPaused] = useState(false);
 
   const formSectionRef = useRef<HTMLDivElement | null>(null);
 
@@ -201,6 +202,38 @@ const CitoPage: React.FC = () => {
               <p className="mt-1 text-gray-600 leading-relaxed text-[15px]">{card.text}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section aria-label="Inbegrepen bij de training" className="mt-10 border-y border-indigo-100 bg-white py-5">
+        <style>{`
+          @keyframes classlou-benefits { to { transform: translateX(-50%); } }
+          .classlou-benefits-track { display: flex; width: max-content; animation: classlou-benefits 65s linear infinite; }
+          .classlou-benefits-group { display: flex; gap: 12px; padding-right: 12px; }
+          .classlou-benefits-window { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
+          .classlou-benefits-window:hover .classlou-benefits-track { animation-play-state: paused; }
+          @media (prefers-reduced-motion: reduce) {
+            .classlou-benefits-track { animation: none; width: 100%; }
+            .classlou-benefits-group { flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+            .classlou-benefits-group[aria-hidden="true"] { display: none; }
+            .classlou-benefits-window { mask-image: none; }
+            .classlou-benefits-toggle { display: none; }
+          }
+        `}</style>
+        <div className="mb-4 flex items-center justify-between gap-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold text-gray-600">Klein van opzet, met aandacht voor uw kind</p>
+          <button type="button" aria-pressed={benefitsPaused} onClick={() => setBenefitsPaused(!benefitsPaused)} className="classlou-benefits-toggle shrink-0 text-xs text-gray-500 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{benefitsPaused ? 'Beweging hervatten' : 'Beweging pauzeren'}</button>
+        </div>
+        <div className="classlou-benefits-window">
+          <div className="classlou-benefits-track" style={{ animationPlayState: benefitsPaused ? 'paused' : undefined }}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="classlou-benefits-group">
+                {['Maximaal 6 kinderen', 'Persoonlijke uitleg', 'Ruimte voor vragen', '3 uur samen oefenen', 'Twee boekjes mee naar huis', 'Handige ezelsbruggetjes', 'Inclusief hapje en drankje'].map((benefit) => (
+                  <li key={benefit} className="flex shrink-0 items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50 px-5 py-3 text-sm font-semibold text-gray-700"><CheckCircle2 size={16} className="text-primary" aria-hidden="true" />{benefit}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </div>
       </section>
 
