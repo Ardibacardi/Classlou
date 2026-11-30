@@ -398,7 +398,7 @@ const CitoPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-gray-700"><strong>Locatie:</strong> OBA Mosveld (OBA Van der Pek) of Antonius Huis, Amsterdam Noord. <a href="https://www.google.com/maps/search/?api=1&query=OBA+Van+der+Pek+Mosveld+82+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Route naar OBA Mosveld</a></p>
+            <p className="mt-5 text-sm text-gray-700"><strong>Locaties in Amsterdam Noord:</strong> OBA Mosveld (OBA Van der Pek), Mosveld 82, of Antonius Huis, Kamperfoelieweg 207, Amsterdam. <a href="https://www.google.com/maps/search/?api=1&query=OBA+Van+der+Pek+Mosveld+82+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Route naar OBA Mosveld</a> · <a href="https://www.google.com/maps/search/?api=1&query=Kamperfoelieweg+207+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Route naar Antonius Huis</a></p>
             {CITO_TRAINING_SLOTS.length === 0 && (
               <p className="mt-4 text-gray-600">Nieuwe momenten worden binnenkort geplaatst. Neem gerust contact op voor de mogelijkheden.</p>
             )}

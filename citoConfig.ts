@@ -59,7 +59,7 @@ export const CITO_TRAINING_SLOTS: TrainingSlot[] = [
 // ---------------------------------------------------------------------------
 export const CITO_TARGET_GROUP = "Groep 5, 6, 7 en 8 van de basisschool";
 export const CITO_FORMAT = "Een kleine klas van maximaal 6 kinderen";
-export const CITO_LOCATIONS = "OBA Mosveld (OBA Van der Pek) of Antonius Huis, Amsterdam Noord. Online op afspraak via Teams of Zoom";
+export const CITO_LOCATIONS = "OBA Mosveld (OBA Van der Pek), Mosveld 82, of Antonius Huis, Kamperfoelieweg 207, Amsterdam Noord. Online op afspraak via Teams of Zoom";
 export const CITO_CANCEL = "Kosteloos verzetten of annuleren tot 72 uur voor de training";
 
 // ---------------------------------------------------------------------------
