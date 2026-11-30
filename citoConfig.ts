@@ -50,8 +50,8 @@ export interface TrainingSlot {
 }
 
 export const CITO_TRAINING_SLOTS: TrainingSlot[] = [
-  { id: "zo-13dec-1315", day: "Zondag 13 december 2026", time: "13:15 - 16:15", location: "OBA Mosveld of Antonius Huis, Amsterdam Noord" },
-  { id: "zo-20dec-1315", full: true, day: "Zondag 20 december 2026", time: "13:15 - 16:15", location: "OBA Mosveld of Antonius Huis, Amsterdam Noord" },
+  { id: "zo-13dec-1315", day: "Zondag 13 december 2026", time: "13:45 - 16:45", location: "OBA Mosveld of Antonius Huis, Amsterdam Noord" },
+  { id: "zo-20dec-1315", full: true, day: "Zondag 20 december 2026", time: "13:45 - 16:45", location: "OBA Mosveld of Antonius Huis, Amsterdam Noord" },
 ];
 
 // ---------------------------------------------------------------------------

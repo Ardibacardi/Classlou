@@ -174,7 +174,7 @@ const CitoPage: React.FC = () => {
           <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-bold text-orange-800">€50 voordeel</span>
         </div>
         <p className="mt-2 text-sm text-gray-600">Per training van 3 uur, inclusief beide boekjes, een hapje en een drankje.</p>
-        <p className="mt-2 text-sm text-gray-600">13 of 20 december 2026 · 13:15–16:15</p>
+        <p className="mt-2 text-sm text-gray-600">13 of 20 december 2026 · 13:45–16:45</p>
         <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
           <button
             type="button"
