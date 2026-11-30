@@ -107,6 +107,7 @@ export const validateForm = (form: CitoFormState): CitoErrors => {
   if (!form.childGroup) e.childGroup = 'Kies de groep waarin uw kind zit.';
 
   if (!form.slotId) e.slotId = 'Kies een trainingsmoment.';
+  else if (!findSlot(form.slotId) || findSlot(form.slotId)?.full) e.slotId = 'Dit trainingsmoment is vol. Kies een beschikbaar moment of vraag een plek op de wachtlijst.';
 
   return e;
 };

@@ -87,6 +87,7 @@ const CitoPage: React.FC = () => {
   const goToDates = () => document.getElementById('trainingsdata')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   const chooseSlot = (slotId: string) => {
+    if (CITO_TRAINING_SLOTS.find((slot) => slot.id === slotId)?.full) return;
     setForm((prev) => ({ ...prev, slotId }));
     goToForm();
   };
@@ -386,7 +387,13 @@ const CitoPage: React.FC = () => {
                   <span className="text-gray-800 text-[15px]">
                     <strong className="block">{s.day}</strong>
                     {s.time} · {s.location}
-                    <button type="button" onClick={() => chooseSlot(s.id)} className="mt-3 block rounded-lg bg-primary text-white font-bold px-4 py-2.5 hover:bg-primaryHover">Kies deze datum <span className="sr-only">{s.day}</span></button>
+                    {s.full ? (
+                      <>
+                        <span className="mt-2 block text-sm font-bold text-orange-800">Vol · wachtlijst geopend</span>
+                        <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Wachtlijst Cito-training ${s.day}`)}&body=${encodeURIComponent('Beste The Classlou,\n\nMeld me wanneer er een plek vrijkomt voor de Cito-training op ' + s.day + '.\n\nNaam ouder/verzorger: \nGroep van mijn kind: \nTelefoonnummer (optioneel): ')}`} className="mt-3 block rounded-lg border border-indigo-200 bg-indigo-50 text-primary font-semibold px-4 py-2.5 hover:bg-indigo-100">Meld me wanneer er een plek vrijkomt</a>
+                        <span className="mt-2 block text-xs text-gray-500">Opent uw e-mail. Verstuur het bericht om een plek op de wachtlijst te vragen.</span>
+                      </>
+                    ) : <button type="button" onClick={() => chooseSlot(s.id)} className="mt-3 block rounded-lg bg-primary text-white font-bold px-4 py-2.5 hover:bg-primaryHover">Kies deze datum <span className="sr-only">{s.day}</span></button>}
                   </span>
                 </li>
               ))}
@@ -492,8 +499,8 @@ const CitoPage: React.FC = () => {
                 >
                   <option value="">Kies een moment</option>
                   {CITO_TRAINING_SLOTS.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.day} · {s.time} · {s.location}
+                    <option key={s.id} value={s.id} disabled={s.full}>
+                      {s.day}{s.full ? ' — Vol' : ''} · {s.time} · {s.location}
                     </option>
                   ))}
                 </select>
