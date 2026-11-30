@@ -163,6 +163,7 @@ const CitoPage: React.FC = () => {
         </span>
         <h1 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">{HERO_TITLE}</h1>
         <p className="mt-5 text-lg text-gray-600 leading-relaxed max-w-3xl">{HERO_INTRO}</p>
+        <p className="mt-3 text-base font-semibold text-primary">Ook ter voorbereiding op de doorstroomtoets.</p>
         <p className="mt-5 inline-flex items-center gap-3 rounded-xl bg-indigo-50 border border-indigo-100 px-5 py-3 text-primary font-bold text-lg"><Users size={24} className="shrink-0" /> Maximaal 6 kinderen per klas</p>
         <p className="mt-2 text-gray-600">Een kleine klas, met tijd voor persoonlijke uitleg en vragen van uw kind.</p>
 
@@ -547,6 +548,10 @@ const CitoPage: React.FC = () => {
           <SectionHeading center eyebrow="Veelgestelde vragen" title="Vragen van ouders" />
           <div className="mt-8 space-y-3">
             {[
+              {
+                q: 'Is de training ook bedoeld voor de doorstroomtoets?',
+                a: 'Ja, de training kan ook worden gevolgd als voorbereiding op de doorstroomtoets. Uw kind oefent met vragen begrijpen, een aanpak kiezen en antwoorden controleren.',
+              },
               {
                 q: 'Hoe groot is de klas?',
                 a: 'Er zitten maximaal 6 kinderen in een klas. Zo is er tijdens het oefenen tijd voor persoonlijke uitleg en vragen van uw kind.',
