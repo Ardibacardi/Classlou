@@ -63,7 +63,6 @@ const CitoPage: React.FC = () => {
   const [showValidation, setShowValidation] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formInView, setFormInView] = useState(false);
-  const [benefitsPaused, setBenefitsPaused] = useState(false);
 
   const formSectionRef = useRef<HTMLDivElement | null>(null);
 
@@ -171,12 +170,8 @@ const CitoPage: React.FC = () => {
             .classlou-benefits-toggle { display: none; }
           }
         `}</style>
-        <div className="mb-3 flex items-center justify-between gap-4 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-semibold text-gray-600">Klein van opzet, met aandacht voor uw kind</p>
-          <button type="button" aria-pressed={benefitsPaused} onClick={() => setBenefitsPaused(!benefitsPaused)} className="classlou-benefits-toggle shrink-0 text-xs text-gray-500 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{benefitsPaused ? 'Beweging hervatten' : 'Beweging pauzeren'}</button>
-        </div>
         <div className="classlou-benefits-window">
-          <div className="classlou-benefits-track" style={{ animationPlayState: benefitsPaused ? 'paused' : undefined }}>
+          <div className="classlou-benefits-track">
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="classlou-benefits-group">
                 {['Nu afgeprijsd met 25% korting', 'Maximaal 6 kinderen', 'Persoonlijke uitleg', 'Ruimte voor vragen', '3 uur samen oefenen', 'Twee boekjes mee naar huis', 'Handige ezelsbruggetjes', 'Inclusief hapje en drankje'].map((benefit) => (
