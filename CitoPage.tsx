@@ -167,7 +167,7 @@ const CitoPage: React.FC = () => {
         <p className="mt-5 inline-flex items-center gap-3 rounded-xl bg-indigo-50 border border-indigo-100 px-5 py-3 text-primary font-bold text-lg"><Users size={24} className="shrink-0" /> Maximaal 6 kinderen per klas</p>
         <p className="mt-2 text-gray-600">Een kleine klas, met tijd voor persoonlijke uitleg en vragen van uw kind.</p>
 
-        <p className="mt-4 text-sm sm:text-base font-semibold text-primary">Groep 5–8 · OBA Mosveld of Antonius Huis, Amsterdam Noord · {CITO_PRICE}</p>
+        <p className="mt-4 text-sm sm:text-base font-semibold text-primary">Groep 5–8 · Antoniushuis Noord, Amsterdam Noord · {CITO_PRICE}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <span className="text-gray-500"><span className="sr-only">Oorspronkelijke prijs: </span><del>€200</del></span>
           <span className="text-3xl font-extrabold text-primary"><span className="sr-only">Nu: </span>{CITO_PRICE}</span>
@@ -380,7 +380,7 @@ const CitoPage: React.FC = () => {
             <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
               <CalendarCheck className="text-primary" size={22} /> Beschikbare trainingsmomenten
             </h3>
-            <p className="mt-2 text-gray-600">Kies één training van 3 uur. Locatie: OBA Mosveld of Antonius Huis in Amsterdam Noord.</p>
+            <p className="mt-2 text-gray-600">Kies één training van 3 uur. Locatie: Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam.</p>
             <ul className="mt-5 grid sm:grid-cols-2 gap-3">
               {CITO_TRAINING_SLOTS.map((s) => (
                 <li key={s.id} className="bg-white rounded-xl border border-indigo-100 px-4 py-3 flex items-start gap-3">
@@ -399,7 +399,7 @@ const CitoPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-gray-700"><strong>Locaties in Amsterdam Noord:</strong> OBA Mosveld (OBA Van der Pek), Mosveld 82, of Antonius Huis, Kamperfoelieweg 207, Amsterdam. <a href="https://www.google.com/maps/search/?api=1&query=OBA+Van+der+Pek+Mosveld+82+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Route naar OBA Mosveld</a> · <a href="https://www.google.com/maps/search/?api=1&query=Kamperfoelieweg+207+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Route naar Antonius Huis</a></p>
+            <p className="mt-5 text-sm text-gray-700"><strong>Locatie:</strong> Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam. <a href="https://www.google.com/maps/search/?api=1&query=Kamperfoelieweg+207+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Bekijk de route naar Antoniushuis Noord</a></p>
             {CITO_TRAINING_SLOTS.length === 0 && (
               <p className="mt-4 text-gray-600">Nieuwe momenten worden binnenkort geplaatst. Neem gerust contact op voor de mogelijkheden.</p>
             )}
