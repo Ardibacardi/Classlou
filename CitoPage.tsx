@@ -158,53 +158,41 @@ const CitoPage: React.FC = () => {
     >
       {/* ------------------------------------------------ hero */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <span className="inline-flex items-center gap-2 rounded-full bg-indigo-50 border border-indigo-100 text-primary text-sm font-semibold px-4 py-2">
-          <Sparkles size={16} /> {CITO_DURATION} training · inclusief twee boekjes
-        </span>
-        <h1 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 leading-tight">{HERO_TITLE}</h1>
-        <p className="mt-5 text-lg text-gray-600 leading-relaxed max-w-3xl">{HERO_INTRO}</p>
-        <p className="mt-3 text-base font-semibold text-primary">Ook ter voorbereiding op de doorstroomtoets.</p>
-        <p className="mt-5 inline-flex items-center gap-3 rounded-xl bg-indigo-50 border border-indigo-100 px-5 py-3 text-primary font-bold text-lg"><Users size={24} className="shrink-0" /> Maximaal 6 kinderen per klas</p>
-        <p className="mt-2 text-gray-600">Een kleine klas, met tijd voor persoonlijke uitleg en vragen van uw kind.</p>
-
-        <p className="mt-4 text-sm sm:text-base font-semibold text-primary">Groep 5–8 · Antoniushuis Noord, Amsterdam Noord · {CITO_PRICE}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <span className="text-gray-500"><span className="sr-only">Oorspronkelijke prijs: </span><del>€200</del></span>
-          <span className="text-3xl font-extrabold text-primary"><span className="sr-only">Nu: </span>{CITO_PRICE}</span>
-          <span className="rounded-full bg-orange-50 px-3 py-1 text-sm font-bold text-orange-800">€50 voordeel</span>
-        </div>
-        <p className="mt-2 text-sm text-gray-600">Per training van 3 uur, inclusief beide boekjes, een hapje en een drankje.</p>
-        <p className="mt-2 text-sm text-gray-600">13 of 20 december 2026 · 13:45–16:45</p>
-        <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-4">
-          <button
-            type="button"
-            onClick={goToDates}
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg transition-all"
-          >
-            Bekijk de trainingsdata <ArrowRight size={20} />
-          </button>
-          <a
-            href="#leren"
-            className="inline-flex items-center justify-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-primary bg-white border border-indigo-100 hover:border-primary/40 shadow-sm transition-all"
-          >
-            Wat uw kind leert
-          </a>
-        </div>
-
-        <p className="mt-4 flex items-start gap-2 text-sm text-gray-600"><CheckCircle2 size={18} className="shrink-0 text-primary" />{CITO_CANCEL}</p>
-        <div className="mt-8 grid sm:grid-cols-3 gap-4">
-          {[
-            { icon: <Clock size={22} />, title: `${CITO_DURATION} training`, text: 'Samen oefenen: de vraag lezen, een aanpak kiezen en het antwoord controleren.' },
-            { icon: <BookOpenCheck size={22} />, title: 'Twee boekjes', text: 'Een opgavenboekje en een ezelsbruggetjesboekje, van uw kind.' },
-            { icon: <Users size={22} />, title: 'Maximaal 6 kinderen', text: 'Een kleine klas met ruimte voor vragen en persoonlijke uitleg bij de stappenplannen.' },
-          ].map((card) => (
-            <div key={card.title} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-              <div className="w-11 h-11 rounded-xl bg-indigo-50 text-primary flex items-center justify-center mb-4">{card.icon}</div>
-              <p className="font-bold text-gray-900">{card.title}</p>
-              <p className="mt-1 text-gray-600 leading-relaxed text-[15px]">{card.text}</p>
+        <div className="rounded-3xl border border-indigo-100 bg-white overflow-hidden shadow-sm">
+          <div className="grid lg:grid-cols-2">
+            <div className="p-6 sm:p-8 lg:p-10">
+              <p className="text-sm font-bold text-primary">Cito- & doorstroomtoetstraining · groep 5–8</p>
+              <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">{HERO_TITLE}</h1>
+              <p className="mt-4 text-base text-gray-600 leading-relaxed">{HERO_INTRO}</p>
+              <div className="mt-5 flex items-start gap-3 rounded-xl bg-indigo-50 p-4">
+                <Users size={22} className="text-primary shrink-0 mt-0.5" />
+                <div><p className="font-bold text-primary">Maximaal 6 kinderen per klas</p><p className="mt-1 text-sm text-gray-600">Tijd voor persoonlijke uitleg en vragen van uw kind.</p></div>
+              </div>
+              <button type="button" onClick={goToDates} className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-bold rounded-xl text-white bg-primary hover:bg-primaryHover transition-colors">Bekijk data & beschikbaarheid <ArrowRight size={18} /></button>
+              <a href="#leren" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">Wat uw kind leert</a>
             </div>
-          ))}
+            <figure className="bg-indigo-50 flex flex-col justify-center p-5 sm:p-8 lg:p-6">
+              <img src={boekjesFoto} width="1536" height="1024" alt="Het opgavenboekje en ezelbruggetjesboekje van The Classlou, voorbeeld groep 7" fetchPriority="high" className="w-full h-auto rounded-2xl" />
+              <figcaption className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-primary"><BookOpenCheck size={18} /> Beide boekjes zijn voor uw kind</figcaption>
+            </figure>
+          </div>
+          <div className="grid sm:grid-cols-3 gap-5 border-t border-indigo-100 bg-gray-50 p-6 sm:px-8">
+            <div className="flex gap-3"><CalendarCheck size={20} className="text-primary shrink-0 mt-1" /><div><p className="text-xs font-bold uppercase tracking-wide text-gray-500">Wanneer</p><p className="mt-1 font-bold text-gray-900">13 december 2026</p><p className="text-sm text-gray-600">13:45–16:45 · 3 uur</p><p className="mt-1 text-xs text-gray-500">20 december: vol · wachtlijst mogelijk</p></div></div>
+            <div className="flex gap-3"><MapPin size={20} className="text-primary shrink-0 mt-1" /><div><p className="text-xs font-bold uppercase tracking-wide text-gray-500">Waar</p><p className="mt-1 font-bold text-gray-900">Antoniushuis Noord</p><p className="text-sm text-gray-600">Kamperfoelieweg 207<br />Amsterdam Noord</p></div></div>
+            <div className="flex gap-3"><Euro size={20} className="text-primary shrink-0 mt-1" /><div><p className="text-xs font-bold uppercase tracking-wide text-gray-500">Alles inbegrepen</p><p className="mt-1"><del className="mr-2 text-sm text-gray-400">€200</del><strong className="text-2xl text-primary">{CITO_PRICE}</strong><span className="ml-2 text-xs font-semibold text-orange-800">€50 voordeel</span></p><p className="text-sm text-gray-600">Training, beide boekjes,<br />een hapje en een drankje</p></div></div>
+          </div>
         </div>
+        <p className="mt-4 flex items-start gap-2 text-xs sm:text-sm text-gray-500"><CheckCircle2 size={16} className="shrink-0 text-primary mt-0.5" />{CITO_CANCEL}</p>
+        <details className="mt-5 rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
+          <summary className="cursor-pointer text-sm font-semibold text-gray-700">De training in het kort</summary>
+          <div className="mt-4 grid sm:grid-cols-3 gap-5">
+            {[
+              { title: '3 uur training', text: 'Samen oefenen: de vraag lezen, een aanpak kiezen en het antwoord controleren.' },
+              { title: 'Twee boekjes', text: 'Een opgavenboekje en een ezelsbruggetjesboekje, van uw kind.' },
+              { title: 'Persoonlijke aandacht', text: 'Een klas van maximaal 6 kinderen met ruimte voor vragen en persoonlijke uitleg bij de stappenplannen.' },
+            ].map((card) => <div key={card.title}><p className="text-sm font-bold text-primary">{card.title}</p><p className="mt-1 text-sm text-gray-600 leading-relaxed">{card.text}</p></div>)}
+          </div>
+        </details>
       </section>
 
       <section aria-label="Inbegrepen bij de training" className="mt-10 border-y border-indigo-100 bg-white py-5">
