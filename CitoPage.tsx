@@ -2,6 +2,8 @@ import loainaFoto from './assets/loainafoto.jpeg';
 import boekjesFoto from './assets/classlou-boekjes-3d.png';
 import ezelVoorbeeld from './assets/ezelbruggetjes-begrijpend-lezen.jpg';
 import opgavenVoorbeeld from './assets/cito-opgaven-voorbeeld.jpg';
+import bijlesSfeer from './assets/the-classlou-bijles-vertrouwen.jpg';
+import './CitoPage.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
@@ -16,8 +18,8 @@ import {
   Lightbulb,
   Mail,
   MapPin,
-  Phone,
-  Sparkles,
+  MessageCircle,
+  Search,
   Users,
 } from 'lucide-react';
 import {
@@ -41,7 +43,7 @@ import { EMPTY_FORM, FIELDS, PAY_PAGE, fieldInputClass, makeReference, saveState
 
 const SectionHeading: React.FC<{ eyebrow?: string; title: string; intro?: string; center?: boolean }> = ({ eyebrow, title, intro, center }) => (
   <div className={center ? 'text-center' : ''}>
-    {eyebrow && <p className="text-sm font-bold uppercase tracking-wider text-secondary mb-2">{eyebrow}</p>}
+    {eyebrow && <p className="cito-eyebrow text-sm font-bold uppercase tracking-wider mb-2">{eyebrow}</p>}
     <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight">{title}</h2>
     {intro && <p className="mt-3 text-base sm:text-lg text-gray-600 leading-relaxed">{intro}</p>}
   </div>
@@ -66,6 +68,7 @@ const CitoPage: React.FC = () => {
 
   const formSectionRef = useRef<HTMLDivElement | null>(null);
 
+  const nextSlot = CITO_TRAINING_SLOTS.find((slot) => !slot.full);
   const hasOnlineSlot = useMemo(() => CITO_TRAINING_SLOTS.some((s) => /online/i.test(s.location)), []);
   const errorList = useMemo(() => Object.entries(errors).map(([k, v]) => ({ field: k as keyof CitoFormState, message: v as string })), [errors]);
 
@@ -126,11 +129,12 @@ const CitoPage: React.FC = () => {
     <CitoShell
       activeStep={0}
       showSteps={false}
+      showSiteMenu
       headerRight={
         <button
           type="button"
           onClick={goToDates}
-          className="inline-flex items-center gap-2 bg-secondary text-white font-bold px-5 py-2.5 rounded-full shadow-md hover:bg-orange-500 transition-colors"
+          className="inline-flex items-center gap-2 bg-primary text-white font-bold px-5 py-2.5 rounded-full shadow-sm hover:bg-primaryHover transition-colors"
         >
           Bekijk data <ArrowRight size={18} />
         </button>
@@ -155,256 +159,52 @@ const CitoPage: React.FC = () => {
         ) : undefined
       }
     >
-      <section aria-label="Inbegrepen bij de training" className="-mt-8 sm:-mt-12 border-y border-indigo-100 bg-white py-3 mb-6">
-        <style>{`
-          @keyframes classlou-benefits { to { transform: translateX(-50%); } }
-          .classlou-benefits-track { display: flex; width: max-content; animation: classlou-benefits 65s linear infinite; }
-          .classlou-benefits-group { display: flex; gap: 12px; padding-right: 12px; }
-          .classlou-benefits-window { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
-          .classlou-benefits-window:hover .classlou-benefits-track { animation-play-state: paused; }
-          @media (prefers-reduced-motion: reduce) {
-            .classlou-benefits-track { animation: none; width: 100%; }
-            .classlou-benefits-group { flex-wrap: wrap; justify-content: center; padding: 0 16px; }
-            .classlou-benefits-group[aria-hidden="true"] { display: none; }
-            .classlou-benefits-window { mask-image: none; }
-            .classlou-benefits-toggle { display: none; }
-          }
-        `}</style>
-        <div className="classlou-benefits-window">
-          <div className="classlou-benefits-track">
+      <div className="classlou-cito">
+      <section className="cito-marquee" aria-label="Inbegrepen bij de training">
+        <div className="cito-marquee-window">
+          <div id="cito-benefits-track" className="cito-marquee-track">
             {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1 ? true : undefined} className="classlou-benefits-group">
-                {['Nu afgeprijsd met 25% korting', 'Maximaal 6 kinderen', 'Persoonlijke uitleg', 'Ruimte voor vragen', '3 uur samen oefenen', 'Twee boekjes mee naar huis', 'Handige ezelsbruggetjes', 'Inclusief hapje en drankje'].map((benefit) => (
-                  <li key={benefit} className="flex shrink-0 items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50 px-5 py-3 text-sm font-semibold text-gray-700"><CheckCircle2 size={16} className="text-primary" aria-hidden="true" />{benefit}</li>
+              <ul key={copy} className="cito-marquee-group" aria-hidden={copy === 1 ? true : undefined}>
+                {['Nu afgeprijsd met 25% korting', 'Maximaal 6 kinderen', 'Persoonlijke uitleg', 'Ruimte voor vragen', `${CITO_DURATION} samen oefenen`, 'Twee boekjes mee naar huis', 'Handige ezelsbruggetjes', 'Inclusief hapje en drankje'].map((benefit) => (
+                  <li key={benefit}><CheckCircle2 size={16} aria-hidden="true" />{benefit}</li>
                 ))}
               </ul>
             ))}
           </div>
         </div>
       </section>
-
       {/* ------------------------------------------------ hero */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-        <div className="rounded-3xl border border-indigo-100 bg-white overflow-hidden shadow-sm">
+        <div className="cito-hero rounded-3xl border bg-white overflow-hidden">
           <div className="grid lg:grid-cols-2">
-            <div className="p-6 sm:p-8 lg:p-10">
+            <div className="p-6 sm:p-8 lg:p-10 self-center">
               <p className="text-sm font-bold text-primary">Cito- & doorstroomtoetstraining · groep 5–8</p>
-              <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">{HERO_TITLE}</h1>
+              <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">{HERO_TITLE}</h1>
               <p className="mt-4 text-base text-gray-600 leading-relaxed">{HERO_INTRO}</p>
-              <div className="mt-5 flex items-start gap-3 rounded-xl bg-indigo-50 p-4">
-                <Users size={22} className="text-primary shrink-0 mt-0.5" />
-                <div><p className="font-bold text-primary">Maximaal 6 kinderen per klas</p><p className="mt-1 text-sm text-gray-600">Tijd voor persoonlijke uitleg en vragen van uw kind.</p></div>
-              </div>
+              <p className="mt-3 text-sm text-gray-500 leading-relaxed">Rustig de vraag lezen, weten waar je begint en zelf verder kunnen. Daar oefenen we samen mee, in een kleine groep met ruimte voor vragen.</p>
               <button type="button" onClick={goToDates} className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 text-base font-bold rounded-xl text-white bg-primary hover:bg-primaryHover transition-colors">Bekijk data & beschikbaarheid <ArrowRight size={18} /></button>
-              <a href="#leren" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">Wat uw kind leert</a>
+              <a href="#aanpak" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">Ontdek hoe we oefenen</a>
             </div>
-            <figure className="bg-indigo-50 flex flex-col justify-center p-5 sm:p-8 lg:p-6">
-              <img src={boekjesFoto} width="1536" height="1024" alt="Het opgavenboekje en ezelbruggetjesboekje van The Classlou, voorbeeld groep 7" fetchPriority="high" className="w-full h-auto rounded-2xl" />
-              <figcaption className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-primary"><BookOpenCheck size={18} /> Beide boekjes zijn voor uw kind</figcaption>
+            <figure className="cito-hero-photo flex flex-col justify-center p-5 sm:p-8 lg:p-6">
+              <img src={bijlesSfeer} width="1536" height="1024" alt="Sfeerbeeld van een begeleider die een leerling rustig helpt bij het oefenen" fetchPriority="high" className="w-full h-auto rounded-2xl" />
+              <figcaption className="cito-hero-caption mt-4 px-2"><p className="font-bold text-gray-900">De ruimte om het te begrijpen.</p><p className="mt-1 text-sm text-gray-600">Persoonlijke uitleg, samen oefenen en vragen durven stellen.</p></figcaption>
             </figure>
           </div>
-          <div className="grid sm:grid-cols-3 gap-5 border-t border-indigo-100 bg-gray-50 p-6 sm:px-8">
-            <div className="flex gap-3"><CalendarCheck size={20} className="text-primary shrink-0 mt-1" /><div><p className="text-xs font-bold uppercase tracking-wide text-gray-500">Wanneer</p><p className="mt-1 font-bold text-gray-900">13 december 2026</p><p className="text-sm text-gray-600">13:45–16:45 · 3 uur</p><p className="mt-1 text-xs text-gray-500">20 december: vol · wachtlijst mogelijk</p></div></div>
-            <div className="flex gap-3"><MapPin size={20} className="text-primary shrink-0 mt-1" /><div><p className="text-xs font-bold uppercase tracking-wide text-gray-500">Waar</p><p className="mt-1 font-bold text-gray-900">Antoniushuis Noord</p><p className="text-sm text-gray-600">Kamperfoelieweg 207<br />Amsterdam Noord</p></div></div>
+          <div className="cito-facts grid sm:grid-cols-3 gap-5 border-t p-6 sm:px-8">
+            <div className="flex gap-3"><CalendarCheck size={20} className="text-primary shrink-0 mt-1" /><div><p className="text-xs font-bold uppercase tracking-wide text-gray-500">Eerstvolgende training</p><p className="mt-1 font-bold text-gray-900">{nextSlot?.day ?? 'Nieuwe data volgen'}</p><p className="text-sm text-gray-600">{nextSlot ? `${nextSlot.time} · ${CITO_DURATION}` : 'Neem contact op voor de mogelijkheden'}</p><a href="#trainingsdata" className="mt-1 inline-block text-xs font-semibold text-primary underline underline-offset-2">Alle momenten & wachtlijst</a></div></div>
+            <div className="flex gap-3"><MapPin size={20} className="text-primary shrink-0 mt-1" /><div><p className="text-xs font-bold uppercase tracking-wide text-gray-500">Waar</p><p className="mt-1 font-bold text-gray-900">{nextSlot?.location.split(',')[0] ?? 'Amsterdam Noord'}</p><p className="text-sm text-gray-600">{nextSlot?.location.split(',').slice(1).join(',').trim() || 'Bekijk de mogelijkheden bij de trainingsmomenten'}</p></div></div>
             <div className="flex gap-3"><Euro size={20} className="text-primary shrink-0 mt-1" /><div><p className="text-xs font-bold uppercase tracking-wide text-gray-500">Alles inbegrepen</p><p className="mt-1"><del className="mr-2 text-sm text-gray-400">€200</del><strong className="text-2xl text-primary">{CITO_PRICE}</strong><span className="ml-2 text-xs font-semibold text-orange-800">€50 voordeel</span></p><p className="text-sm text-gray-600">Training, beide boekjes,<br />een hapje en een drankje</p></div></div>
           </div>
         </div>
         <p className="mt-4 flex items-start gap-2 text-xs sm:text-sm text-gray-500"><CheckCircle2 size={16} className="shrink-0 text-primary mt-0.5" />{CITO_CANCEL}</p>
-        <details className="mt-5 rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
-          <summary className="cursor-pointer text-sm font-semibold text-gray-700">De training in het kort</summary>
-          <div className="mt-4 grid sm:grid-cols-3 gap-5">
-            {[
-              { title: '3 uur training', text: 'Samen oefenen: de vraag lezen, een aanpak kiezen en het antwoord controleren.' },
-              { title: 'Twee boekjes', text: 'Een opgavenboekje en een ezelsbruggetjesboekje, van uw kind.' },
-              { title: 'Persoonlijke aandacht', text: 'Een klas van maximaal 6 kinderen met ruimte voor vragen en persoonlijke uitleg bij de stappenplannen.' },
-            ].map((card) => <div key={card.title}><p className="text-sm font-bold text-primary">{card.title}</p><p className="mt-1 text-sm text-gray-600 leading-relaxed">{card.text}</p></div>)}
-          </div>
-        </details>
-      </section>
-
-      <section aria-labelledby="begeleider" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
-        <div className="grid sm:grid-cols-5 gap-6 sm:gap-8 lg:gap-12 items-center rounded-3xl bg-white border border-indigo-100 p-6 sm:p-8 shadow-sm">
-          <img src={loainaFoto} alt="Loaina van The Classlou" width="955" height="1188" loading="lazy" className="sm:col-span-2 w-full max-w-sm h-auto rounded-2xl" />
-          <div className="sm:col-span-3 min-w-0">
-            <p className="text-sm font-bold uppercase tracking-wider text-secondary">Maak kennis met The Classlou</p>
-            <h2 id="begeleider" className="mt-2 text-2xl sm:text-3xl font-extrabold text-gray-900">Hoi, ik ben Loaina</h2>
-            <p className="mt-3 text-gray-600 leading-relaxed">Ik heb een vwo-achtergrond met een bèta-dubbelprofiel en geef sinds de derde klas bijles. Bij The Classlou staat begrijpelijke uitleg centraal: stap voor stap oefenen en ruimte om vragen te stellen.</p>
-            <p className="mt-3 text-gray-600 leading-relaxed">Twijfelt u of deze training past bij uw kind? Vertel ons in welke groep uw kind zit en waar het tegenaan loopt.</p>
-            <a href={`mailto:${CONTACT_EMAIL}?subject=Past%20de%20Cito-training%20bij%20mijn%20kind%3F`} className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4"><Mail size={18} /> Stel je vraag over de training</a>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ materialen */}
-      <section id="materiaal" className="py-16 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="De materialen"
-            title="Twee boekjes die uw kind mag houden"
-            intro="Uw kind oefent tijdens de training én gaat verder met materiaal waarmee het thuis zelfstandig aan de slag kan."
-          />
-          <figure className="mt-8 max-w-4xl mx-auto">
-            <img src={boekjesFoto} width="1536" height="1024" alt="3D-impressie van het The Classlou opgavenboekje en ezelbruggetjesboekje met de originele covers voor groep 7" loading="lazy" className="w-full h-auto rounded-2xl border border-indigo-100 shadow-md" />
-            <figcaption className="mt-3 text-sm text-center text-gray-600">Het opgavenboekje en het ezelbruggetjesboekje · impressie groep 7 · beide inbegrepen</figcaption>
-          </figure>
-          <div className="mt-6 max-w-4xl mx-auto grid md:grid-cols-2 gap-4 items-start">
-            <details className="rounded-xl bg-white border border-indigo-100 p-5">
-              <summary className="cursor-pointer font-semibold text-primary">Bekijk het ezelsbruggetjesboekje van binnen</summary>
-              <p className="mt-3 text-sm text-gray-600">Begrijpend lezen: een geheugensteuntje, uitleg, voorbeeld, valkuil en een oefening om zelf te proberen. Voorbeeld uit groep 7.</p>
-              <a href={ezelVoorbeeld} target="_blank" rel="noreferrer" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">
-                <img src={ezelVoorbeeld} width="1273" height="1800" alt="Voorbeeldpagina Begrijpend lezen: bewijs woont in de tekst, met aanpak, voorbeeld en oefening" loading="lazy" className="mb-3 w-full h-auto rounded-lg border border-gray-100" />
-                Open de pagina op groot formaat
-              </a>
-            </details>
-            <details className="rounded-xl bg-white border border-indigo-100 p-5">
-              <summary className="cursor-pointer font-semibold text-primary">Bekijk een pagina met Cito-opgaven</summary>
-              <p className="mt-3 text-sm text-gray-600">Vijf meerkeuzevragen over spelling uit het opgavenboekje voor groep 7. Zo ziet het oefenen er in het boekje uit.</p>
-              <a href={opgavenVoorbeeld} target="_blank" rel="noreferrer" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">
-                <img src={opgavenVoorbeeld} width="1308" height="1800" alt="Voorbeeld Cito-opgaven groep 7: vijf spellingvragen met antwoordmogelijkheden A tot en met D" loading="lazy" className="mb-3 w-full h-auto rounded-lg border border-gray-100" />
-                Open de pagina op groot formaat
-              </a>
-            </details>
-          </div>
-          <div className="mt-10 grid md:grid-cols-2 gap-6">
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-7">
-              <div className="w-12 h-12 rounded-xl bg-indigo-50 text-primary flex items-center justify-center mb-4">
-                <BookOpenCheck size={24} />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Het opgavenboekje</h3>
-              <ul className="mt-4 space-y-3">
-                <Bullet>Cito-opgaven waarmee uw kind de strategieën stap voor stap oefent.</Bullet>
-                <Bullet>Per onderdeel duidelijk welke aanpak hoort bij welk type vraag.</Bullet>
-                <Bullet>Zo ziet uw kind zelf dat iedere vraag een aanpak heeft.</Bullet>
-              </ul>
-            </div>
-            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-7">
-              <div className="w-12 h-12 rounded-xl bg-orange-50 text-secondary flex items-center justify-center mb-4">
-                <Lightbulb size={24} />
-              </div>
-              <h3 className="text-xl font-bold text-gray-900">Het ezelsbruggetjesboekje</h3>
-              <ul className="mt-4 space-y-3">
-                <Bullet>Korte geheugensteuntjes bij de stappenplannen.</Bullet>
-                <Bullet>De ezelsbruggetjes helpen om de aanpak te onthouden.</Bullet>
-                <Bullet>Handig om nog eens na te kijken vlak voor de toets.</Bullet>
-              </ul>
-            </div>
-          </div>
-          <p className="mt-6 text-center text-gray-600">Beide boekjes, een hapje en een drankje zitten bij de prijs in. Uw kind neemt de boekjes na de training mee naar huis.</p>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ wat uw kind leert */}
-      <section id="leren" className="mt-20 py-16 bg-white scroll-mt-20">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Wat uw kind leert"
-            title="Van een lastige vraag naar een duidelijk stappenplan"
-            intro={`In ${CITO_DURATION} oefenen we een vaste aanpak: begrijpen, oplossen en controleren. Uw kind past de uitleg direct toe op Cito-opgaven.`}
-          />
-
-          <div className="mt-10 grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: 'De vraag begrijpen',
-                text: 'Wat wordt er gevraagd? Uw kind oefent met rustig lezen en het herkennen van de informatie die nodig is om de vraag op te lossen.',
-              },
-              {
-                title: 'Een aanpak kiezen en oefenen',
-                text: 'Met uitleg, oefenopgaven en geheugensteuntjes past uw kind de stappen meteen toe. De aanpak wordt afgestemd op de groep en het niveau van uw kind.',
-              },
-              {
-                title: 'Het antwoord controleren',
-                text: 'Uw kind oefent met terugkijken: past het antwoord bij de vraag en zijn alle stappen gevolgd? Zo wordt controleren onderdeel van de aanpak.',
-              },
-            ].map((item, i) => (
-              <div key={item.title} className="bg-gray-50 rounded-2xl border border-gray-100 p-6">
-                <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-primary text-white font-bold mb-4">{i + 1}</span>
-                <p className="font-bold text-gray-900">{item.title}</p>
-                <p className="mt-2 text-gray-600 leading-relaxed text-[15px]">{item.text}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex justify-center">
-            <button
-              type="button"
-              onClick={goToForm}
-              className="inline-flex items-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-lg transition-all"
-            >
-              Kies je training <ArrowRight size={20} />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ praktisch */}
-      <section id="praktisch" className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Praktische informatie" title="Alles wat u vooraf wilt weten" />
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              { icon: <Clock size={20} />, label: 'Duur', value: CITO_DURATION },
-              { icon: <Euro size={20} />, label: 'Investering', value: <><del className="mr-2 text-gray-500">€200</del><strong>Nu {CITO_PRICE}</strong> {CITO_PRICE_NOTE} · €50 voordeel</> },
-              { icon: <Users size={20} />, label: 'Vorm', value: CITO_FORMAT },
-              { icon: <BookOpenCheck size={20} />, label: 'Doelgroep', value: CITO_TARGET_GROUP },
-              { icon: <MapPin size={20} />, label: 'Locatie', value: CITO_LOCATIONS },
-              { icon: <CalendarCheck size={20} />, label: 'Verzetten of annuleren', value: CITO_CANCEL },
-            ].map((item) => (
-              <div key={item.label} className="bg-gray-50 rounded-2xl border border-gray-100 p-5">
-                <div className="flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wide">
-                  {item.icon} {item.label}
-                </div>
-                <p className="mt-2 text-gray-800 leading-relaxed">{item.value}</p>
-              </div>
-            ))}
-          </div>
-
-          <div id="trainingsdata" className="mt-12 bg-indigo-50 rounded-2xl border border-indigo-100 p-5 sm:p-7 scroll-mt-24">
-            <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
-              <CalendarCheck className="text-primary" size={22} /> Beschikbare trainingsmomenten
-            </h3>
-            <p className="mt-2 text-gray-600">Kies één training van 3 uur. Locatie: Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam.</p>
-            <ul className="mt-5 grid sm:grid-cols-2 gap-3">
-              {CITO_TRAINING_SLOTS.map((s) => (
-                <li key={s.id} className="bg-white rounded-xl border border-indigo-100 px-4 py-3 flex items-start gap-3">
-                  <CalendarCheck size={18} className="mt-0.5 text-primary shrink-0" />
-                  <span className="text-gray-800 text-[15px]">
-                    <strong className="block">{s.day}</strong>
-                    {s.time} · {s.location}
-                    {s.full ? (
-                      <>
-                        <span className="mt-2 block text-sm font-bold text-orange-800">Vol · wachtlijst geopend</span>
-                        <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Wachtlijst Cito-training ${s.day}`)}&body=${encodeURIComponent('Beste The Classlou,\n\nMeld me wanneer er een plek vrijkomt voor de Cito-training op ' + s.day + '.\n\nNaam ouder/verzorger: \nGroep van mijn kind: \nTelefoonnummer (optioneel): ')}`} className="mt-3 block rounded-lg border border-indigo-200 bg-indigo-50 text-primary font-semibold px-4 py-2.5 hover:bg-indigo-100">Meld me wanneer er een plek vrijkomt</a>
-                        <span className="mt-2 block text-xs text-gray-500">Opent uw e-mail. Verstuur het bericht om een plek op de wachtlijst te vragen.</span>
-                      </>
-                    ) : <button type="button" onClick={() => chooseSlot(s.id)} className="mt-3 block rounded-lg bg-primary text-white font-bold px-4 py-2.5 hover:bg-primaryHover">Kies deze datum <span className="sr-only">{s.day}</span></button>}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-5 text-sm text-gray-700"><strong>Locatie:</strong> Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam. <a href="https://www.google.com/maps/search/?api=1&query=Kamperfoelieweg+207+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Bekijk de route naar Antoniushuis Noord</a></p>
-            {CITO_TRAINING_SLOTS.length === 0 && (
-              <p className="mt-4 text-gray-600">Nieuwe momenten worden binnenkort geplaatst. Neem gerust contact op voor de mogelijkheden.</p>
-            )}
-            {!hasOnlineSlot && (
-              <p className="mt-4 text-gray-600">
-                Online training nodig? Er staan nu alleen fysieke momenten in de lijst. Mail ons op{' '}
-                <a className="font-semibold text-primary underline" href={`mailto:${CONTACT_EMAIL}`}>
-                  {CONTACT_EMAIL}
-                </a>{' '}
-                en we plannen een online moment in overleg.
-              </p>
-            )}
-          </div>
-        </div>
       </section>
 
       {/* ------------------------------------------------ inschrijven */}
-      <section id="inschrijven" className="py-16 bg-gray-50 scroll-mt-20" ref={formSectionRef}>
+      <section id="inschrijven" className="cito-section cito-soft-section py-16 sm:py-20 scroll-mt-20" ref={formSectionRef}>
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <CitoSteps activeStep={0} />
 
-          <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sm:p-10">
+          <div className="cito-booking rounded-3xl border p-6 sm:p-10">
             <div className="text-center mb-8">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">Boek een plek voor de Cito-training</h2>
               <p className="mt-2 text-gray-600">
@@ -525,8 +325,200 @@ const CitoPage: React.FC = () => {
         </div>
       </section>
 
+      <section aria-label="De training in het kort" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <div aria-label="Inbegrepen bij de training" className="mt-7 grid sm:grid-cols-3 gap-4">
+            {[
+              { icon: Users, title: 'Maximaal 6 kinderen', text: 'Een kleine klas met tijd voor persoonlijke uitleg en vragen.' },
+              { icon: Clock, title: `${CITO_DURATION} samen oefenen`, text: 'De uitleg direct toepassen en de stappen zelf proberen.' },
+              { icon: BookOpenCheck, title: 'Twee boekjes voor thuis', text: 'Een opgavenboekje en ezelsbruggetjes om op terug te vallen.' },
+            ].map((card) => <div key={card.title} className="cito-benefit-card rounded-2xl border bg-white p-5"><card.icon size={22} className="text-primary mb-3" aria-hidden="true" /><h2 className="text-base font-bold text-gray-900">{card.title}</h2><p className="mt-2 text-sm text-gray-600 leading-relaxed">{card.text}</p></div>)}
+        </div>
+        <nav aria-label="Op deze pagina" className="cito-section-nav mt-7 flex flex-wrap gap-x-6 gap-y-3 rounded-xl border px-5 py-4 text-sm font-semibold text-gray-600">
+          <a href="#voor-wie">Voor wie?</a><a href="#aanpak">Onze aanpak</a><a href="#materiaal">De boekjes</a><a href="#trainingsdata">Data & locatie</a><a href="#faq">Vragen van ouders</a>
+        </nav>
+      </section>
+
+      <section id="voor-wie" className="cito-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="grid lg:grid-cols-5 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-2">
+            <SectionHeading eyebrow="Herkenbaar?" title="Uw kind kan de stof, maar loopt vast op de vraag" intro="Soms zit de moeilijkheid in het kiezen van een eerste stap. Tijdens de training maken we die aanpak samen zichtbaar." />
+            <p className="mt-4 text-sm text-gray-500 leading-relaxed">Voor {CITO_TARGET_GROUP.toLowerCase()}. Geef bij het aanmelden aan in welke groep uw kind zit en wat het lastig vindt.</p>
+            <a href={`mailto:${CONTACT_EMAIL}?subject=Past%20de%20Cito-training%20bij%20mijn%20kind%3F`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4">Bespreek wat uw kind nodig heeft <ArrowRight size={16} /></a>
+          </div>
+          <div className="lg:col-span-3 space-y-4">
+            {[
+              { icon: Search, title: '“Wat moet ik hier precies doen?”', text: 'We oefenen met de vraag rustig lezen en de belangrijke informatie herkennen. Uw kind leert eerst te bepalen wat het moet uitzoeken.' },
+              { icon: Lightbulb, title: '“Ik weet niet waar ik moet beginnen.”', text: 'Een stappenplan maakt de volgorde duidelijk. We doen een aanpak voor en laten uw kind die daarna zelf toepassen.' },
+              { icon: CheckCircle2, title: '“Ik ben klaar… maar klopt het ook?”', text: 'We nemen het controleren mee in het oefenen. Past het antwoord bij de vraag? En heeft uw kind alle informatie gebruikt?' },
+            ].map((item) => <article key={item.title} className="cito-card flex items-start gap-4 rounded-2xl border bg-white p-5 sm:p-6"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-50 text-primary"><item.icon size={22} aria-hidden="true" /></span><div><h3 className="font-bold text-gray-900">{item.title}</h3><p className="mt-2 text-sm sm:text-base text-gray-600 leading-relaxed">{item.text}</p></div></article>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="aanpak" className="cito-section cito-soft-section py-16 sm:py-20">
+        <div id="leren" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl"><SectionHeading eyebrow="Zo werken we" title="Van samen begrijpen naar zelf proberen" intro="We maken de denkstappen duidelijk en geven uw kind de ruimte om ermee te oefenen. Fouten en vragen laten zien welke uitleg nog nodig is." /></div>
+          <div className="mt-9 grid md:grid-cols-3 gap-5">
+            {[
+              { title: 'Samen begrijpen', text: 'We bekijken de vraag en leggen de aanpak stap voor stap uit. Uw kind kan aangeven waar het de draad kwijtraakt.' },
+              { title: 'Zelf oefenen', text: 'Uw kind probeert de stappen in het opgavenboekje. We kijken mee en geven uitleg wanneer het vastloopt.' },
+              { title: 'Thuis verder', text: 'Beide boekjes gaan mee naar huis. Zo kan uw kind de aanpak nog eens opzoeken en verder oefenen.' },
+            ].map((item, index) => <article key={item.title} className="cito-step rounded-2xl border bg-white p-6 sm:p-7"><span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 font-bold text-primary">0{index + 1}</span><h3 className="mt-5 text-lg font-bold text-gray-900">{item.title}</h3><p className="mt-3 text-gray-600 leading-relaxed">{item.text}</p></article>)}
+          </div>
+          <div className="cito-example mt-8 grid lg:grid-cols-2 gap-6 lg:gap-10 rounded-3xl border p-6 sm:p-8">
+            <div>
+              <p className="cito-eyebrow text-xs font-bold uppercase tracking-wider">Een klein voorbeeld</p>
+              <h3 className="mt-3 text-xl font-bold text-gray-900">Hoe wordt een vraag overzichtelijk?</h3>
+              <p className="mt-3 text-gray-600 leading-relaxed">Bij een verhaalsom halen we eerst de gegevens uit de tekst. Daarna kiezen we een tussenstap en controleren we of het antwoord logisch is.</p>
+              <p className="mt-3 text-sm text-gray-500">Een eenvoudig rekenvoorbeeld ter illustratie van de aanpak.</p>
+            </div>
+            <div className="rounded-2xl border border-gray-200 bg-white p-5 sm:p-6">
+              <p className="font-semibold text-gray-900 leading-relaxed">Drie schriften kosten samen €12. Elk schrift kost evenveel. Wat kosten vijf schriften?</p>
+              <details className="cito-example-answer mt-5 border-t border-gray-100 pt-4">
+                <summary className="cursor-pointer font-semibold text-primary">Bekijk de denkstappen</summary>
+                <ol className="mt-4 space-y-3 text-sm text-gray-600 leading-relaxed list-decimal pl-5">
+                  <li><strong className="text-gray-900">Begrijpen:</strong> we weten de prijs van drie schriften en zoeken de prijs van vijf.</li>
+                  <li><strong className="text-gray-900">Oplossen:</strong> eerst één schrift: €12 ÷ 3 = €4. Daarna vijf: 5 × €4 = €20.</li>
+                  <li><strong className="text-gray-900">Controleren:</strong> vijf schriften kosten meer dan drie; 3 × €4 geeft weer de bekende €12.</li>
+                </ol>
+              </details>
+            </div>
+          </div>
+          <div className="mt-8"><button type="button" onClick={goToDates} className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-bold text-white hover:bg-primaryHover">Bekijk de trainingsmomenten <ArrowRight size={18} /></button></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="begeleider" className="cito-section max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div className="cito-surface grid sm:grid-cols-5 gap-6 sm:gap-8 lg:gap-12 items-center rounded-3xl bg-white border p-6 sm:p-8">
+          <img src={loainaFoto} alt="Loaina van The Classlou" width="955" height="1188" loading="lazy" className="sm:col-span-2 w-full max-w-sm h-auto rounded-2xl" />
+          <div className="sm:col-span-3 min-w-0">
+            <p className="cito-eyebrow text-sm font-bold uppercase tracking-wider">Maak kennis met The Classlou</p>
+            <h2 id="begeleider" className="mt-2 text-2xl sm:text-3xl font-extrabold text-gray-900">Hoi, ik ben Loaina</h2>
+            <p className="mt-3 text-gray-600 leading-relaxed">Ik heb een vwo-achtergrond met een bèta-dubbelprofiel en geef sinds de derde klas bijles. Bij The Classlou staat begrijpelijke uitleg centraal: stap voor stap oefenen en ruimte om vragen te stellen.</p>
+            <p className="mt-3 text-gray-600 leading-relaxed">Twijfelt u of deze training past bij uw kind? Vertel ons in welke groep uw kind zit en waar het tegenaan loopt.</p>
+            <a href={`mailto:${CONTACT_EMAIL}?subject=Past%20de%20Cito-training%20bij%20mijn%20kind%3F`} className="mt-4 inline-flex items-center gap-2 font-semibold text-primary underline underline-offset-4"><Mail size={18} /> Stel je vraag over de training</a>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ materialen */}
+      <section id="materiaal" className="cito-section cito-soft-section py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="De materialen"
+            title="Ook na de training iets om op terug te vallen"
+            intro="Uw kind oefent tijdens de training én gaat verder met materiaal waarmee het thuis zelfstandig aan de slag kan."
+          />
+          <div className="mt-9 grid lg:grid-cols-2 gap-6 lg:gap-9 items-center">
+          <figure>
+            <img src={boekjesFoto} width="1536" height="1024" alt="3D-impressie van het The Classlou opgavenboekje en ezelbruggetjesboekje met de originele covers voor groep 7" loading="lazy" className="w-full h-auto rounded-2xl border border-gray-200 shadow-md" />
+            <figcaption className="mt-3 text-sm text-center text-gray-600">Het opgavenboekje en het ezelbruggetjesboekje · impressie groep 7 · beide inbegrepen</figcaption>
+          </figure>
+          <div className="space-y-5">
+            <article className="cito-surface rounded-2xl border p-6">
+              <div className="flex items-center gap-3"><BookOpenCheck size={23} className="shrink-0 text-primary" aria-hidden="true" /><h3 className="text-xl font-bold text-gray-900">Het opgavenboekje</h3></div>
+              <ul className="mt-4 space-y-3 text-sm">
+                <Bullet>Opgaven om de uitgelegde stappen direct toe te passen.</Bullet>
+                <Bullet>Zelf oefenen met het lezen, oplossen en controleren van een vraag.</Bullet>
+                <Bullet>Na de training thuis verder met hetzelfde materiaal.</Bullet>
+              </ul>
+            </article>
+            <article className="cito-surface rounded-2xl border p-6">
+              <div className="flex items-center gap-3"><Lightbulb size={23} className="shrink-0 text-primary" aria-hidden="true" /><h3 className="text-xl font-bold text-gray-900">Het ezelsbruggetjesboekje</h3></div>
+              <ul className="mt-4 space-y-3 text-sm">
+                <Bullet>Korte geheugensteuntjes bij de stappenplannen.</Bullet>
+                <Bullet>De aanpak opnieuw opzoeken wanneer uw kind even vastloopt.</Bullet>
+                <Bullet>Handig om de uitleg voor een toets nog eens door te nemen.</Bullet>
+              </ul>
+            </article>
+          </div>
+          </div>
+          <div className="mt-8 grid md:grid-cols-2 gap-4 items-start">
+            <details className="cito-surface rounded-2xl border p-5 sm:p-6">
+              <summary className="cursor-pointer font-semibold text-primary">Bekijk het ezelsbruggetjesboekje van binnen</summary>
+              <p className="mt-3 text-sm text-gray-600">Begrijpend lezen: een geheugensteuntje, uitleg, voorbeeld, valkuil en een oefening om zelf te proberen. Voorbeeld uit groep 7.</p>
+              <a href={ezelVoorbeeld} target="_blank" rel="noreferrer" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">
+                <img src={ezelVoorbeeld} width="1273" height="1800" alt="Voorbeeldpagina Begrijpend lezen: bewijs woont in de tekst, met aanpak, voorbeeld en oefening" loading="lazy" className="mb-3 w-full h-auto rounded-lg border border-gray-100" />
+                Open de pagina op groot formaat
+              </a>
+            </details>
+            <details className="cito-surface rounded-2xl border p-5 sm:p-6">
+              <summary className="cursor-pointer font-semibold text-primary">Bekijk een pagina met Cito-opgaven</summary>
+              <p className="mt-3 text-sm text-gray-600">Vijf meerkeuzevragen over spelling uit het opgavenboekje voor groep 7. Zo ziet het oefenen er in het boekje uit.</p>
+              <a href={opgavenVoorbeeld} target="_blank" rel="noreferrer" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">
+                <img src={opgavenVoorbeeld} width="1308" height="1800" alt="Voorbeeld Cito-opgaven groep 7: vijf spellingvragen met antwoordmogelijkheden A tot en met D" loading="lazy" className="mb-3 w-full h-auto rounded-lg border border-gray-100" />
+                Open de pagina op groot formaat
+              </a>
+            </details>
+          </div>
+          <p className="mt-6 text-center text-gray-600">Beide boekjes, een hapje en een drankje zitten bij de prijs in. Uw kind neemt de boekjes na de training mee naar huis.</p>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ praktisch */}
+      <section id="praktisch" className="cito-section py-16 sm:py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHeading eyebrow="Praktische informatie" title="Alles wat u vooraf wilt weten" />
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { icon: <Clock size={20} />, label: 'Duur', value: CITO_DURATION },
+              { icon: <Euro size={20} />, label: 'Investering', value: <><del className="mr-2 text-gray-500">€200</del><strong>Nu {CITO_PRICE}</strong> {CITO_PRICE_NOTE} · €50 voordeel</> },
+              { icon: <Users size={20} />, label: 'Vorm', value: CITO_FORMAT },
+              { icon: <BookOpenCheck size={20} />, label: 'Doelgroep', value: CITO_TARGET_GROUP },
+              { icon: <MapPin size={20} />, label: 'Locatie', value: CITO_LOCATIONS },
+              { icon: <CalendarCheck size={20} />, label: 'Verzetten of annuleren', value: CITO_CANCEL },
+            ].map((item) => (
+              <div key={item.label} className="cito-card rounded-2xl border p-5 sm:p-6">
+                <div className="flex items-center gap-2 text-primary font-semibold text-sm uppercase tracking-wide">
+                  {item.icon} {item.label}
+                </div>
+                <p className="mt-2 text-gray-800 leading-relaxed">{item.value}</p>
+              </div>
+            ))}
+          </div>
+
+          <div id="trainingsdata" className="cito-dates mt-12 rounded-3xl border p-5 sm:p-8 scroll-mt-24">
+            <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+              <CalendarCheck className="text-primary" size={22} /> Beschikbare trainingsmomenten
+            </h3>
+            <p className="mt-2 text-gray-600">Kies één training van 3 uur. Locatie: Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam.</p>
+            <ul className="mt-5 grid sm:grid-cols-2 gap-3">
+              {CITO_TRAINING_SLOTS.map((s) => (
+                <li key={s.id} className="cito-date-card rounded-2xl border p-4 sm:p-5 flex items-start gap-3">
+                  <CalendarCheck size={18} className="mt-0.5 text-primary shrink-0" />
+                  <span className="text-gray-800 text-[15px]">
+                    <strong className="block">{s.day}</strong>
+                    {s.time} · {s.location}
+                    {s.full ? (
+                      <>
+                        <span className="mt-2 block text-sm font-bold text-orange-800">Vol · wachtlijst geopend</span>
+                        <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Wachtlijst Cito-training ${s.day}`)}&body=${encodeURIComponent('Beste The Classlou,\n\nMeld me wanneer er een plek vrijkomt voor de Cito-training op ' + s.day + '.\n\nNaam ouder/verzorger: \nGroep van mijn kind: \nTelefoonnummer (optioneel): ')}`} className="mt-3 block rounded-lg border border-indigo-200 bg-indigo-50 text-primary font-semibold px-4 py-2.5 hover:bg-indigo-100">Meld me wanneer er een plek vrijkomt</a>
+                        <span className="mt-2 block text-xs text-gray-500">Opent uw e-mail. Verstuur het bericht om een plek op de wachtlijst te vragen.</span>
+                      </>
+                    ) : <button type="button" onClick={() => chooseSlot(s.id)} className="mt-3 block rounded-lg bg-primary text-white font-bold px-4 py-2.5 hover:bg-primaryHover">Kies deze datum <span className="sr-only">{s.day}</span></button>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-gray-700"><strong>Locatie:</strong> Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam. <a href="https://www.google.com/maps/search/?api=1&query=Kamperfoelieweg+207+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Bekijk de route naar Antoniushuis Noord</a></p>
+            {CITO_TRAINING_SLOTS.length === 0 && (
+              <p className="mt-4 text-gray-600">Nieuwe momenten worden binnenkort geplaatst. Neem gerust contact op voor de mogelijkheden.</p>
+            )}
+            {!hasOnlineSlot && (
+              <p className="mt-4 text-gray-600">
+                Online training nodig? Er staan nu alleen fysieke momenten in de lijst. Mail ons op{' '}
+                <a className="font-semibold text-primary underline" href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
+                </a>{' '}
+                en we plannen een online moment in overleg.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
       {/* ------------------------------------------------ faq */}
-      <section id="faq" className="py-16 bg-white">
+      <section id="faq" className="cito-section py-16 sm:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading center eyebrow="Veelgestelde vragen" title="Vragen van ouders" />
           <div className="mt-8 space-y-3">
@@ -572,16 +564,19 @@ const CitoPage: React.FC = () => {
                 a: 'Na het betalen keert u terug naar de website. Daar ziet u de betaalstatus. Zodra Mollie de betaling bevestigt, wordt uw aanmelding automatisch doorgestuurd. Heeft u betaald maar blijft de status onduidelijk? Mail ons met uw referentie.',
               },
             ].map((faq, i) => (
-              <div key={faq.q} className="border border-gray-200 rounded-xl overflow-hidden">
+              <div key={faq.q} className="cito-faq-item border rounded-2xl overflow-hidden">
                 <button
                   type="button"
+                  id={`faq-question-${i}`}
+                  aria-expanded={openFaq === i}
+                  aria-controls={`faq-answer-${i}`}
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full px-5 py-4 text-left flex justify-between items-center gap-4 bg-gray-50 hover:bg-white transition-colors"
                 >
                   <span className="font-semibold text-gray-900">{faq.q}</span>
                   {openFaq === i ? <ChevronUp size={20} className="text-primary shrink-0" /> : <ChevronDown size={20} className="text-gray-500 shrink-0" />}
                 </button>
-                {openFaq === i && <div className="px-5 py-4 bg-white text-gray-600 leading-relaxed border-t border-gray-100">{faq.a}</div>}
+                <div id={`faq-answer-${i}`} aria-labelledby={`faq-question-${i}`} hidden={openFaq !== i} className="px-5 py-4 bg-white text-gray-600 leading-relaxed border-t border-gray-100">{faq.a}</div>
               </div>
             ))}
           </div>
@@ -589,30 +584,31 @@ const CitoPage: React.FC = () => {
       </section>
 
       {/* ------------------------------------------------ afsluitende cta */}
-      <section className="py-16 bg-gradient-to-br from-indigo-900 to-primary text-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl sm:text-3xl font-extrabold">Klaar om de Cito-toets met vertrouwen tegemoet te gaan?</h2>
-          <p className="mt-3 text-indigo-100 text-lg">
+      <section className="cito-section px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="cito-surface max-w-6xl mx-auto rounded-3xl border p-7 sm:p-12 text-center">
+          <p className="cito-eyebrow text-sm font-bold uppercase tracking-wider mb-3">Samen een volgende stap</p>
+          <h2 className="max-w-2xl mx-auto text-2xl sm:text-3xl font-extrabold">Geef uw kind de ruimte om met vertrouwen te oefenen</h2>
+          <p className="mt-4 max-w-xl mx-auto text-gray-600 text-lg leading-relaxed">
             Boek een plek voor de training van {CITO_DURATION}. Uw kind leert de stappenplannen en krijgt beide boekjes mee.
           </p>
           <button
             type="button"
             onClick={goToForm}
-            className="mt-8 inline-flex items-center gap-2 px-8 py-4 text-lg font-bold rounded-xl text-primary bg-white hover:bg-indigo-50 shadow-lg"
+            className="mt-7 inline-flex items-center gap-2 px-7 py-3.5 font-bold rounded-xl text-white bg-primary hover:bg-primaryHover shadow-md"
           >
             Kies je training <ArrowRight size={20} />
           </button>
-          <p className="mt-6 text-indigo-100 text-sm">
+          <p className="mt-6 text-gray-600 text-sm leading-relaxed">
             Vragen? Mail ons op{' '}
-            <a className="underline font-semibold" href={`mailto:${CONTACT_EMAIL}`}>
+            <a className="underline font-semibold text-primary" href={`mailto:${CONTACT_EMAIL}`}>
               {CONTACT_EMAIL}
             </a>
             {WHATSAPP_LINK && (
               <>
                 {' '}
                 of stuur een bericht via{' '}
-                <a className="underline font-semibold" href={WHATSAPP_LINK}>
-                  WhatsApp
+                <a className="inline-flex items-center gap-1 underline font-semibold text-primary" href={WHATSAPP_LINK}>
+                  <MessageCircle size={14} aria-hidden="true" /> WhatsApp
                 </a>
               </>
             )}
@@ -629,9 +625,9 @@ const CitoPage: React.FC = () => {
           Naar boven
         </button>
       )}
+      </div>
     </CitoShell>
   );
 };
 
 export default CitoPage;
-

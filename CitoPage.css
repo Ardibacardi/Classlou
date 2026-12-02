@@ -1,0 +1,363 @@
+.classlou-cito {
+  display: flow-root;
+  --cito-ink: #29263d;
+  --cito-muted: #626271;
+  --cito-line: #e7e4ed;
+  --cito-shadow: 0 16px 42px -30px rgb(52 41 82 / 28%), 0 2px 6px rgb(52 41 82 / 3%);
+  color: var(--cito-ink);
+  background:
+    radial-gradient(ellipse at 10% 3%, #e9e5ff 0, transparent 30%),
+    radial-gradient(ellipse at 95% 10%, #fff0df 0, transparent 25%),
+    #f8f9fd;
+}
+
+.classlou-cito .cito-marquee {
+  display: block;
+  width: 100%;
+  margin-top: -2rem;
+  margin-bottom: 2rem;
+  padding: 12px 0;
+  border-block: 1px solid #e4ddf7;
+  background: linear-gradient(110deg, #f1edff, #fff8f0);
+}
+
+.classlou-cito .cito-marquee-window {
+  overflow: hidden;
+  container-type: inline-size;
+  mask-image: linear-gradient(to right, transparent, black 2%, black 98%, transparent);
+}
+
+.classlou-cito .cito-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cito-benefits-scroll 65s linear infinite;
+}
+
+.classlou-cito .cito-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+  min-width: 100cqw;
+  margin: 0;
+  padding: 0 12px 0 0;
+  list-style: none;
+}
+
+.classlou-cito .cito-marquee-group li {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid #e3dcf4;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 85%);
+  color: #474057;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.classlou-cito .cito-marquee-group svg {
+  flex-shrink: 0;
+  color: #4f46e5;
+}
+
+@keyframes cito-benefits-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (min-width: 640px) {
+  .classlou-cito .cito-marquee {
+    margin-top: -3rem;
+    margin-bottom: 3rem;
+  }
+}
+
+.classlou-cito [id] {
+  scroll-margin-top: 92px;
+}
+
+.classlou-cito h1,
+.classlou-cito h2,
+.classlou-cito h3 {
+  color: var(--cito-ink);
+  text-wrap: balance;
+}
+
+.classlou-cito p {
+  text-wrap: pretty;
+}
+
+.classlou-cito .text-gray-500 {
+  color: var(--cito-muted);
+}
+
+.classlou-cito .cito-eyebrow {
+  color: #655585;
+  letter-spacing: 0.1em;
+}
+
+.classlou-cito .cito-hero {
+  position: relative;
+  isolation: isolate;
+  border-color: #ddd6fe;
+  background: #fff;
+  box-shadow: 0 24px 70px -35px #4c1d9560, 0 2px 8px #312e8108;
+}
+
+.classlou-cito .cito-hero h1 {
+  letter-spacing: -0.035em;
+  color: #242046;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .classlou-cito .cito-hero h1 {
+    background: linear-gradient(110deg, #3730a3, #7c3aed 65%, #a855f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.classlou-cito .cito-hero-photo {
+  background: linear-gradient(135deg, #ddd6fe, #eeeaff 52%, #ffedd5);
+}
+
+.classlou-cito .cito-hero-photo img {
+  border: 1px solid rgb(255 255 255 / 90%);
+  box-shadow: 0 14px 35px -23px rgb(42 35 58 / 45%);
+}
+
+.classlou-cito .cito-hero-caption {
+  color: #554961;
+  line-height: 1.65;
+}
+
+.classlou-cito .cito-facts {
+  background: linear-gradient(110deg, #fff, #faf7ff);
+  border-color: var(--cito-line);
+}
+
+.classlou-cito .cito-benefit-card {
+  position: relative;
+  border-color: var(--cito-line);
+  background: #fff;
+  box-shadow: var(--cito-shadow);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.classlou-cito .cito-benefit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 3px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(90deg, #4f46e5, #a78bfa);
+}
+
+.classlou-cito .cito-benefit-card:nth-child(2) {
+  background: linear-gradient(150deg, #fff, #fff7ed);
+  border-color: #fed7aa;
+}
+
+.classlou-cito .cito-benefit-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #fb923c, #fdba74);
+}
+
+.classlou-cito .cito-benefit-card:nth-child(3) {
+  background: linear-gradient(150deg, #eeeaff, #faf5ff);
+}
+
+.classlou-cito .cito-section {
+  position: relative;
+}
+
+.classlou-cito .cito-soft-section {
+  background: linear-gradient(135deg, #fff 25%, #f0edff);
+  border-block: 1px solid #eeebf1;
+}
+
+.classlou-cito #inschrijven {
+  background: linear-gradient(180deg, #f8f9fd, #eeebff);
+}
+
+.classlou-cito #materiaal {
+  background: linear-gradient(135deg, #fff, #fff7ed);
+}
+
+.classlou-cito #praktisch {
+  background: linear-gradient(135deg, #fff, #faf7ff);
+}
+
+.classlou-cito .cito-surface {
+  border-color: var(--cito-line);
+  background: #fff;
+  box-shadow: var(--cito-shadow);
+}
+
+.classlou-cito section[aria-labelledby='begeleider'] .cito-surface {
+  background: linear-gradient(135deg, #fff 25%, #f0edff);
+}
+
+.classlou-cito > section:last-of-type > .cito-surface {
+  background: linear-gradient(135deg, #fff, #fff7ed);
+}
+
+.classlou-cito .cito-card {
+  border-color: var(--cito-line);
+  background: #fff;
+  box-shadow: 0 9px 24px -22px rgb(52 41 82 / 40%);
+}
+
+.classlou-cito .cito-step {
+  border-color: var(--cito-line);
+  border-top: 3px solid #dcd5ec;
+  background: #fff;
+  box-shadow: var(--cito-shadow);
+}
+
+.classlou-cito .cito-example {
+  border-color: #e8dfd2;
+  background: linear-gradient(135deg, #fffdfa, #faf6ef);
+  box-shadow: 0 12px 30px -27px rgb(100 76 41 / 28%);
+}
+
+.classlou-cito .cito-example-answer {
+  border-color: #e6ddce;
+  background: rgb(255 255 255 / 75%);
+}
+
+.classlou-cito .cito-example-answer[open] {
+  background: #fff;
+}
+
+.classlou-cito .cito-example-answer summary {
+  color: #514166;
+  line-height: 1.6;
+}
+
+.classlou-cito .cito-dates {
+  border-color: #e0dbe9;
+  background: linear-gradient(135deg, #eeeaff, #faf5ff);
+}
+
+.classlou-cito .cito-date-card {
+  border-color: #e3deeb;
+  background: #fff;
+  box-shadow: 0 6px 16px -16px rgb(52 41 82 / 35%);
+}
+
+.classlou-cito .cito-booking {
+  border-color: #dfd9e9;
+  background: #fff;
+  box-shadow: 0 28px 65px -38px rgb(61 43 94 / 35%), 0 3px 10px rgb(52 41 82 / 4%);
+}
+
+.classlou-cito .cito-faq-item {
+  border-color: var(--cito-line);
+  background: #fff;
+  box-shadow: 0 4px 14px -13px rgb(52 41 82 / 28%);
+}
+
+.classlou-cito .cito-section-nav {
+  border-color: var(--cito-line);
+  background: rgb(255 255 255 / 85%);
+  box-shadow: 0 4px 14px -14px rgb(52 41 82 / 24%);
+}
+
+.classlou-cito .cito-section-nav a {
+  color: #5a4b70;
+  border-radius: 0.5rem;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.classlou-cito a,
+.classlou-cito button,
+.classlou-cito summary {
+  -webkit-tap-highlight-color: rgb(104 79 151 / 12%);
+}
+
+.classlou-cito :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 3px solid #8a6bb8;
+  outline-offset: 4px;
+}
+
+.classlou-cito .cito-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (forced-colors: active) {
+  .classlou-cito .cito-hero h1 {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+@media (hover: hover) {
+  .classlou-cito .cito-benefit-card:hover {
+    transform: translateY(-3px);
+    border-color: #d3cadf;
+    box-shadow: 0 20px 40px -29px rgb(52 41 82 / 36%);
+  }
+
+  .classlou-cito .cito-section-nav a:hover {
+    color: #4f3781;
+    background: #f2eef8;
+  }
+
+  .classlou-cito .cito-example-answer summary:hover {
+    color: #68479a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .classlou-cito .cito-marquee {
+    display: block;
+    padding: 12px 16px;
+  }
+
+  .classlou-cito .cito-marquee-window {
+    mask-image: none;
+    container-type: normal;
+  }
+
+  .classlou-cito .cito-marquee-track {
+    width: 100%;
+  }
+
+  .classlou-cito .cito-marquee-group {
+    min-width: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .classlou-cito .cito-marquee-group li {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .classlou-cito .cito-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .classlou-cito *,
+  .classlou-cito *::before,
+  .classlou-cito *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .classlou-cito .cito-benefit-card:hover {
+    transform: none;
+  }
+}

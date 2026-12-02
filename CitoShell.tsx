@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, Mail, Phone, MessageCircle } from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { ArrowRight, ChevronDown, Home, Mail, Menu, Phone, MessageCircle } from 'lucide-react';
 import { CONTACT_EMAIL, WHATSAPP_LINK } from './citoConfig';
 import { CONFIRM_PAGE, LANDING_PAGE, PAY_PAGE } from './citoStore';
 
@@ -8,6 +8,42 @@ const STEPS = [
   { label: 'Betalen', href: PAY_PAGE },
   { label: 'Bevestiging', href: CONFIRM_PAGE },
 ];
+
+const CitoSiteMenu: React.FC = () => {
+  const menuRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const closeOutside = (event: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        menuRef.current.open = false;
+      }
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    return () => document.removeEventListener('pointerdown', closeOutside);
+  }, []);
+
+  return (
+    <details
+      ref={menuRef}
+      className="group relative"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector('summary')?.focus();
+        }
+      }}
+    >
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-indigo-100 bg-white px-4 py-2.5 text-sm font-bold text-primary hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+        <Menu size={18} aria-hidden="true" /> Menu
+        <ChevronDown size={16} aria-hidden="true" className="group-open:rotate-180" />
+      </summary>
+      <nav aria-label="Hoofdnavigatie" className="absolute right-0 top-full z-50 mt-3 w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-indigo-100 bg-white p-2 shadow-xl">
+        <a href="/" className="flex items-center gap-3 rounded-xl px-4 py-3 font-semibold text-gray-800 hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><Home size={18} aria-hidden="true" className="text-primary" /> Naar de homepage</a>
+        <a href={LANDING_PAGE} aria-current="page" className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-primary hover:bg-indigo-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"><ArrowRight size={18} aria-hidden="true" /> Cito-training</a>
+      </nav>
+    </details>
+  );
+};
 
 /* Vaste kop, stappenbalk en voettekst voor alle drie de Cito-pagina's. */
 export const CitoSteps: React.FC<{ activeStep: 0 | 1 | 2 }> = ({ activeStep }) => (
@@ -45,19 +81,23 @@ export const CitoSteps: React.FC<{ activeStep: 0 | 1 | 2 }> = ({ activeStep }) =
 const CitoShell: React.FC<{
   activeStep: 0 | 1 | 2;
   showSteps?: boolean;
+  showSiteMenu?: boolean;
   headerRight?: React.ReactNode;
   stickyBar?: React.ReactNode;
   children: React.ReactNode;
-}> = ({ activeStep, showSteps = true, headerRight, stickyBar, children }) => (
+}> = ({ activeStep, showSteps = true, showSiteMenu = false, headerRight, stickyBar, children }) => (
   <div className="min-h-screen bg-background text-gray-800 font-sans pb-24 md:pb-0">
     <header className="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16 items-center">
-          <a href={LANDING_PAGE} className="flex flex-col leading-none">
+        <div className="flex justify-between h-16 items-center gap-4">
+          <a href={LANDING_PAGE} className="flex shrink-0 flex-col leading-none">
             <span className="text-xl font-bold text-primary">The Classlou</span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-secondary">Cito-training</span>
           </a>
-          {headerRight}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {headerRight && <div className={showSiteMenu ? 'hidden sm:block' : undefined}>{headerRight}</div>}
+            {showSiteMenu && <CitoSiteMenu />}
+          </div>
         </div>
       </div>
     </header>
