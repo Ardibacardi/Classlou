@@ -67,7 +67,7 @@ export const CITO_CANCEL = "Kosteloos verzetten of annuleren tot 72 uur voor de 
 // ---------------------------------------------------------------------------
 export const CONTACT_EMAIL = "theclasslou@gmail.com";
 export const FORM_ENDPOINT = "https://formsubmit.co/ajax/theclasslou@gmail.com";
-export const WHATSAPP_LINK = ""; // optioneel: vul een wa.me-link in voor een WhatsApp-knop
+export const WHATSAPP_LINK = "https://wa.me/31628209298?text=Hallo%20The%20Classlou%2C%20ik%20heb%20een%20vraag%20over%20de%20begeleiding."; // optioneel: vul een wa.me-link in voor een WhatsApp-knop
 
 // ---------------------------------------------------------------------------
 // 6. TEKSTEN DIE U SNEL WILT KUNNEN WIJZIGEN

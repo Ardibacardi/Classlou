@@ -15,11 +15,13 @@ import {
   Phone,
   Instagram,
   Send,
-  ArrowRight
+  ArrowRight,
+  MessageCircle
 } from 'lucide-react';
 import { NAV_LINKS, REVIEWS, FAQS, SUBJECTS, LEVELS_INFO, FEATURES } from './constants';
 import { FormData } from './types';
 import loainaFoto from "./assets/loainafoto.jpeg";
+import { WHATSAPP_LINK } from './citoConfig';
 import boekjesFoto from "./assets/classlou-boekjes-3d.png";
 import bijlesSfeer from "./assets/bijles-sfeerbeeld.png";
 
@@ -992,6 +994,7 @@ function App() {
           &copy; {new Date().getFullYear()} The Classlou. Alle rechten voorbehouden.
         </div>
       </footer>
+      <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" aria-label="Stel je vraag via WhatsApp aan The Classlou" className="fixed bottom-5 right-4 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-green-700 hover:bg-green-800 px-5 py-3 text-white font-semibold shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700"><MessageCircle size={22} aria-hidden="true" />WhatsApp</a>
     </div>
   );
 } 

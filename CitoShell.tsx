@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowRight, Mail, Phone } from 'lucide-react';
-import { CONTACT_EMAIL } from './citoConfig';
+import { ArrowRight, Mail, Phone, MessageCircle } from 'lucide-react';
+import { CONTACT_EMAIL, WHATSAPP_LINK } from './citoConfig';
 import { CONFIRM_PAGE, LANDING_PAGE, PAY_PAGE } from './citoStore';
 
 const STEPS = [
@@ -95,6 +95,7 @@ const CitoShell: React.FC<{
     </footer>
 
     {stickyBar}
+    <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" aria-label="Stel je vraag via WhatsApp aan The Classlou" className="fixed bottom-24 md:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-green-700 hover:bg-green-800 px-5 py-3 text-white font-semibold shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700"><MessageCircle size={22} aria-hidden="true" />WhatsApp</a>
   </div>
 );
 
