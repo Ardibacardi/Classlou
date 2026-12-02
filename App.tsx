@@ -14,11 +14,13 @@ import {
   Mail,
   Phone,
   Instagram,
-  Send
+  Send,
+  ArrowRight
 } from 'lucide-react';
 import { NAV_LINKS, REVIEWS, FAQS, SUBJECTS, LEVELS_INFO, FEATURES } from './constants';
 import { FormData } from './types';
 import loainaFoto from "./assets/loainafoto.jpeg";
+import boekjesFoto from "./assets/classlou-boekjes-3d.png";
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -144,7 +146,7 @@ function App() {
             </div>
             
             {/* Desktop Menu */}
-            <div className="hidden md:flex space-x-8">
+            <div className="hidden lg:flex space-x-6">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.href;
                 const isButton = link.label === 'Inschrijven';
@@ -168,8 +170,10 @@ function App() {
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="md:hidden flex items-center">
+            <div className="lg:hidden flex items-center">
               <button
+                aria-label={isMenuOpen ? 'Menu sluiten' : 'Menu openen'}
+                aria-expanded={isMenuOpen}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 className="text-gray-600 hover:text-primary focus:outline-none p-2"
               >
@@ -181,7 +185,7 @@ function App() {
 
         {/* Mobile Menu */}
         {isMenuOpen && (
-          <div className="md:hidden bg-white shadow-lg border-t animate-fade-in">
+          <div className="lg:hidden bg-white shadow-lg border-t animate-fade-in">
             <div className="px-4 pt-2 pb-6 space-y-2">
               {NAV_LINKS.map((link) => (
                 <a
@@ -203,49 +207,64 @@ function App() {
       </nav>
 
       {/* Hero Section */}
-      <section id="home" className="pt-32 pb-16 md:pt-40 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-gray-900 tracking-tight mb-6 leading-tight">
-            Bijles met <span className="text-primary">aandacht</span> en <span className="text-secondary">resultaat</span>.
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-            Professionele begeleiding voor VMBO, HAVO en VWO. Herwin je zelfvertrouwen en verbeter je cijfers in een rustige omgeving.
-          </p>
-          
-          <div className="flex flex-wrap justify-center gap-3 md:gap-4 mb-12">
-            {FEATURES.map((feature, idx) => (
-              <span key={idx} className="inline-flex items-center px-4 py-2 rounded-full bg-indigo-50 text-primary text-sm font-semibold shadow-sm border border-indigo-100">
-                <CheckCircle2 size={16} className="mr-2" />
-                {feature}
-              </span>
-            ))}
+      <section id="home" className="pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+        <div className="grid lg:grid-cols-2 overflow-hidden rounded-3xl bg-white border border-indigo-100 shadow-sm">
+          <div className="p-6 sm:p-10 lg:p-12 self-center">
+            <p className="text-sm font-bold text-primary mb-4">The Classlou · bijles met aandacht</p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight">Meer begrijpen.<br /><span className="text-primary">Met vertrouwen verder.</span></h1>
+            <p className="mt-5 text-base sm:text-lg text-gray-600 leading-relaxed">Loopt je kind vast op school? Samen maken we de lesstof overzichtelijk, oefenen we stap voor stap en bouwen we aan meer zelfvertrouwen.</p>
+            <p className="mt-3 text-sm text-gray-500">Bijles voor vmbo, havo en vwo · Cito- en doorstroomtoetstraining voor groep 5–8</p>
+            <div className="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="#aanbod" className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primaryHover text-white font-bold px-6 py-3.5 transition-colors">Vind passende begeleiding <ArrowRight size={18} /></a>
+              <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-100 text-primary font-semibold px-5 py-3.5 hover:bg-indigo-50 transition-colors">Stel je vraag <Mail size={18} /></a>
+            </div>
           </div>
-
-          <div className="flex justify-center">
-            <a 
-              href="#register" 
-              className="inline-flex items-center px-8 py-4 border border-transparent text-lg font-bold rounded-full shadow-lg text-white bg-primary hover:bg-primaryHover focus:outline-none focus:ring-4 focus:ring-indigo-300 transition-all transform hover:-translate-y-1"
-            >
-              Meld je aan voor bijles
-              <BookOpen className="ml-2 -mr-1" size={20} />
-            </a>
-          </div>
+          <figure className="bg-indigo-50 p-6 sm:p-8 flex flex-col items-center justify-center">
+            <img src={loainaFoto} alt="Loaina, de bijlesbegeleider achter The Classlou" width="955" height="1188" fetchPriority="high" className="w-full max-w-sm h-auto rounded-2xl" />
+            <figcaption className="mt-4 text-center"><p className="font-bold text-primary">Hoi, ik ben Loaina</p><p className="mt-1 text-sm text-gray-600">Duidelijke uitleg, geduld en ruimte voor vragen.</p></figcaption>
+          </figure>
         </div>
+        <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
+          {FEATURES.map((feature, idx) => <li key={idx} className="inline-flex items-center gap-2 text-sm text-gray-600"><CheckCircle2 size={16} className="text-primary shrink-0" />{feature}</li>)}
+        </ul>
+      </section>
+
+      <section id="aanbod" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-24">
+        <div className="mb-6"><p className="text-sm font-bold text-secondary uppercase tracking-wide">Wat past bij jouw kind?</p><h2 className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900">Kies de begeleiding die nodig is</h2></div>
+        <div className="grid md:grid-cols-3 gap-5">
+          <article className="rounded-2xl border border-indigo-100 bg-white p-6 flex flex-col">
+            <BookOpen size={28} className="text-primary mb-5" /><h3 className="text-xl font-bold text-gray-900">Bijles op maat</h3>
+            <p className="mt-3 text-gray-600 leading-relaxed">Extra uitleg bij een lastig vak, overzicht in de lesstof en oefenen in het tempo van de leerling.</p>
+            <p className="mt-4 text-sm font-semibold text-primary">Vmbo · havo · vwo</p>
+            <a href="#services" className="mt-auto pt-6 inline-flex items-center gap-2 text-primary font-bold underline underline-offset-4">Bekijk de bijlessen <ArrowRight size={16} /></a>
+          </article>
+          <article className="rounded-2xl border border-indigo-100 bg-white p-6 flex flex-col">
+            <GraduationCap size={28} className="text-primary mb-5" /><h3 className="text-xl font-bold text-gray-900">Toets- & examenvoorbereiding</h3>
+            <p className="mt-3 text-gray-600 leading-relaxed">Gericht aan de slag met samenvattingen, oefenopgaven en oude examens. Met aandacht voor wat nog lastig is.</p>
+            <p className="mt-4 text-sm font-semibold text-primary">Structuur, uitleg en samen oefenen</p>
+            <a href="#contact" className="mt-auto pt-6 inline-flex items-center gap-2 text-primary font-bold underline underline-offset-4">Bespreek de mogelijkheden <ArrowRight size={16} /></a>
+          </article>
+          <article className="rounded-2xl border border-indigo-200 bg-indigo-50 overflow-hidden flex flex-col">
+            <img src={boekjesFoto} alt="De twee Classlou-boekjes voor de Cito-training" width="1536" height="1024" loading="lazy" className="w-full h-40 object-cover" />
+            <div className="p-6 flex flex-col flex-1"><h3 className="text-xl font-bold text-gray-900">Cito- & doorstroomtoets</h3><p className="mt-3 text-gray-600 leading-relaxed">Een training van 3 uur, met maximaal 6 kinderen en twee boekjes om thuis verder te oefenen.</p><p className="mt-4 text-sm font-semibold text-primary">Groep 5–8 · Amsterdam Noord</p><a href="/cito.html" className="mt-auto pt-6 inline-flex items-center gap-2 text-primary font-bold underline underline-offset-4">Bekijk de training <ArrowRight size={16} /></a></div>
+          </article>
+        </div>
+        <p className="mt-5 text-sm text-gray-500">Twijfel je over de juiste keuze? <a href="#contact" className="text-primary font-semibold underline underline-offset-4">Vertel waar je kind tegenaan loopt.</a></p>
       </section>
 
       {/* About Section */}
       <section id="about" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900">Over Ons</h2>
-            <p className="mt-4 text-lg text-gray-600">Maak kennis met het team achter The Classlou.</p>
+            <h2 className="text-3xl font-bold text-gray-900">Het gezicht achter The Classlou</h2>
+            <p className="mt-4 text-lg text-gray-600">Persoonlijke begeleiding begint met weten bij wie je terechtkomt.</p>
           </div>
 
           <div className="space-y-24">
       {/* Person 1: Loaina */}
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <div className="relative group">
-          <div className="aspect-[4/5] md:aspect-[2/3] rounded-2xl overflow-hidden shadow-2xl border-4 border-white group-hover:shadow-primary/20 transition-shadow duration-500">
+          <div className="max-w-sm mx-auto aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-white group-hover:shadow-primary/20 transition-shadow duration-500">
             <img
               src={loainaFoto}
               alt="Loaina"
