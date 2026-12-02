@@ -23,7 +23,6 @@ import { FormData } from './types';
 import loainaFoto from "./assets/loainafoto.jpeg";
 import { WHATSAPP_LINK } from './citoConfig';
 import boekjesFoto from "./assets/classlou-boekjes-3d.png";
-import bijlesSfeer from "./assets/bijles-pexels-andrea.jpg";
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -162,11 +161,6 @@ function App() {
         .classlou-home #home > div:first-child { border-color: #ddd6fe; box-shadow: 0 24px 70px -35px #4c1d9560, 0 2px 8px #312e8108; }
         .classlou-home #home h1 { color: #242046; }
         .classlou-home #home h1 span { background: linear-gradient(110deg, #3730a3, #7c3aed 65%, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .home-portrait { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #ddd6fe, #eeeaff 52%, #ffedd5); }
-        .home-portrait::before, .home-portrait::after { content: ''; position: absolute; z-index: -1; width: 280px; height: 280px; border-radius: 50%; pointer-events: none; }
-        .home-portrait::before { top: -100px; right: -80px; background: #8b5cf62b; box-shadow: 0 0 80px #8b5cf625; animation: classlou-glow 14s ease-in-out infinite alternate; }
-        .home-portrait::after { bottom: -150px; left: -100px; width: 380px; height: 380px; border: 1px solid #ffffffa6; box-shadow: 0 0 0 38px #ffffff35, 0 0 0 76px #ffffff20; }
-        .home-portrait img { box-shadow: 0 18px 45px -22px #312e8180; border: 1px solid #ffffffb3; }
         .classlou-home #home a:first-child, .classlou-home #home a[href='#aanbod'] { box-shadow: 0 8px 22px -10px #4f46e5a0; }
         .classlou-home a, .classlou-home button { transition: background-color .25s, box-shadow .25s, transform .25s; }
         .home-offer { position: relative; box-shadow: 0 10px 28px -20px #312e8170; transition: transform .3s ease, box-shadow .3s ease; }
@@ -181,9 +175,8 @@ function App() {
         .classlou-home [id] { scroll-margin-top: 88px; }
         .home-motion [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
         .home-motion [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
-        @keyframes classlou-glow { to { transform: translate(-35px, 30px) scale(1.12); } }
         @media (hover: hover) { .home-offer:hover { transform: translateY(-5px); box-shadow: 0 20px 38px -22px #4c1d9580; } }
-        @media (prefers-reduced-motion: reduce) { .home-portrait::before { animation: none; } .classlou-home *, .classlou-home *::before { transition: none !important; scroll-behavior: auto !important; } .home-motion [data-reveal] { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .classlou-home *, .classlou-home *::before { transition: none !important; scroll-behavior: auto !important; } .home-motion [data-reveal] { opacity: 1; transform: none; } }
       `}</style>
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
@@ -256,21 +249,17 @@ function App() {
 
       {/* Hero Section */}
       <section id="home" className="pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
-        <div className="grid lg:grid-cols-2 overflow-hidden rounded-3xl bg-white border border-indigo-100 shadow-sm">
-          <div className="p-6 sm:p-10 lg:p-12 self-center">
+        <div className="overflow-hidden rounded-3xl bg-white border border-indigo-100 shadow-sm">
+          <div className="max-w-3xl mx-auto p-6 sm:p-10 lg:p-12 text-center">
             <p className="text-sm font-bold text-primary mb-4">The Classlou · bijles met aandacht</p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight">Meer begrijpen.<br /><span className="text-primary">Met vertrouwen verder.</span></h1>
             <p className="mt-5 text-base sm:text-lg text-gray-600 leading-relaxed">Loopt je kind vast op school? Samen maken we de lesstof overzichtelijk, oefenen we stap voor stap en bouwen we aan meer zelfvertrouwen.</p>
             <p className="mt-3 text-sm text-gray-500">Bijles voor vmbo, havo en vwo · Cito- en doorstroomtoetstraining voor groep 5–8</p>
-            <div className="mt-7 flex flex-col sm:flex-row gap-3">
+            <div className="mt-7 flex flex-col sm:flex-row justify-center gap-3">
               <a href="#aanbod" className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary hover:bg-primaryHover text-white font-bold px-6 py-3.5 transition-colors">Vind passende begeleiding <ArrowRight size={18} /></a>
               <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-100 text-primary font-semibold px-5 py-3.5 hover:bg-indigo-50 transition-colors">Stel je vraag <Mail size={18} /></a>
             </div>
           </div>
-          <figure className="home-portrait bg-indigo-50 p-6 sm:p-8 flex flex-col items-center justify-center">
-            <img src={bijlesSfeer} alt="Sfeerbeeld van een kind dat met persoonlijke uitleg samen met een begeleider oefent" width="1125" height="750" fetchPriority="high" className="w-full h-auto rounded-2xl" />
-            <figcaption className="mt-4 text-center"><p className="font-bold text-primary">Samen oefenen. Stap voor stap verder.</p><p className="mt-1 text-sm text-gray-600">Duidelijke uitleg, geduld en ruimte voor vragen.</p><a href="https://www.pexels.com/photo/focused-students-doing-homework-at-home-3769995/" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs text-gray-500 underline underline-offset-2">Sfeerfoto: Andrea Piacquadio / Pexels</a></figcaption>
-          </figure>
         </div>
         <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
           {FEATURES.map((feature, idx) => <li key={idx} className="inline-flex items-center gap-2 text-sm text-gray-600"><CheckCircle2 size={16} className="text-primary shrink-0" />{feature}</li>)}

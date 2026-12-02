@@ -2,7 +2,7 @@ import loainaFoto from './assets/loainafoto.jpeg';
 import boekjesFoto from './assets/classlou-boekjes-3d.png';
 import ezelVoorbeeld from './assets/ezelbruggetjes-begrijpend-lezen.jpg';
 import opgavenVoorbeeld from './assets/cito-opgaven-voorbeeld.jpg';
-import bijlesSfeer from './assets/the-classlou-bijles-vertrouwen.jpg';
+import bijlesSfeer from './assets/bijles-sfeerbeeld.png';
 import './CitoPage.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -186,7 +186,7 @@ const CitoPage: React.FC = () => {
               <a href="#aanpak" className="mt-4 block text-sm font-semibold text-primary underline underline-offset-4">Ontdek hoe we oefenen</a>
             </div>
             <figure className="cito-hero-photo flex flex-col justify-center p-5 sm:p-8 lg:p-6">
-              <img src={bijlesSfeer} width="1536" height="1024" alt="Sfeerbeeld van een begeleider die een leerling rustig helpt bij het oefenen" fetchPriority="high" className="w-full h-auto rounded-2xl" />
+              <img src={bijlesSfeer} width="1536" height="1024" alt="Sfeerbeeld van een begeleider in een lila trui die een leerling rustig helpt bij het oefenen" fetchPriority="high" className="w-full h-auto rounded-2xl" />
               <figcaption className="cito-hero-caption mt-4 px-2"><p className="font-bold text-gray-900">De ruimte om het te begrijpen.</p><p className="mt-1 text-sm text-gray-600">Persoonlijke uitleg, samen oefenen en vragen durven stellen.</p></figcaption>
             </figure>
           </div>
