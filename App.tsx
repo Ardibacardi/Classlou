@@ -21,6 +21,7 @@ import { NAV_LINKS, REVIEWS, FAQS, SUBJECTS, LEVELS_INFO, FEATURES } from './con
 import { FormData } from './types';
 import loainaFoto from "./assets/loainafoto.jpeg";
 import boekjesFoto from "./assets/classlou-boekjes-3d.png";
+import bijlesSfeer from "./assets/bijles-sfeerbeeld.png";
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -265,8 +266,8 @@ function App() {
             </div>
           </div>
           <figure className="home-portrait bg-indigo-50 p-6 sm:p-8 flex flex-col items-center justify-center">
-            <img src={loainaFoto} alt="Loaina, de bijlesbegeleider achter The Classlou" width="955" height="1188" fetchPriority="high" className="w-full max-w-sm h-auto rounded-2xl" />
-            <figcaption className="mt-4 text-center"><p className="font-bold text-primary">Hoi, ik ben Loaina</p><p className="mt-1 text-sm text-gray-600">Duidelijke uitleg, geduld en ruimte voor vragen.</p></figcaption>
+            <img src={bijlesSfeer} alt="Sfeerbeeld van een kind dat met persoonlijke uitleg samen met een begeleider oefent" width="1536" height="1024" fetchPriority="high" className="w-full h-auto rounded-2xl" />
+            <figcaption className="mt-4 text-center"><p className="font-bold text-primary">Samen oefenen. Stap voor stap verder.</p><p className="mt-1 text-sm text-gray-600">Duidelijke uitleg, geduld en ruimte voor vragen.</p></figcaption>
           </figure>
         </div>
         <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-3">
