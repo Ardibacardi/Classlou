@@ -94,6 +94,23 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [activeSection]);
 
+  useEffect(() => {
+    const root = document.querySelector('.classlou-home');
+    if (!root || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const elements = root.querySelectorAll('[data-reveal]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    root.classList.add('home-motion');
+    elements.forEach((element) => observer.observe(element));
+    return () => { observer.disconnect(); root.classList.remove('home-motion'); };
+  }, []);
+
   const toggleFAQ = (index: number) => {
     setOpenFAQ(openFAQ === index ? null : index);
   };
@@ -136,7 +153,35 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-gray-800 font-sans">
+    <div className="classlou-home min-h-screen bg-background text-gray-800 font-sans">
+      <style>{`
+        .classlou-home { background: radial-gradient(ellipse at 10% 3%, #e9e5ff 0, transparent 30%), radial-gradient(ellipse at 95% 10%, #fff0df 0, transparent 25%), #f8f9fd; }
+        .classlou-home #home > div:first-child { border-color: #ddd6fe; box-shadow: 0 24px 70px -35px #4c1d9560, 0 2px 8px #312e8108; }
+        .classlou-home #home h1 { color: #242046; }
+        .classlou-home #home h1 span { background: linear-gradient(110deg, #3730a3, #7c3aed 65%, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .home-portrait { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #ddd6fe, #eeeaff 52%, #ffedd5); }
+        .home-portrait::before, .home-portrait::after { content: ''; position: absolute; z-index: -1; width: 280px; height: 280px; border-radius: 50%; pointer-events: none; }
+        .home-portrait::before { top: -100px; right: -80px; background: #8b5cf62b; box-shadow: 0 0 80px #8b5cf625; animation: classlou-glow 14s ease-in-out infinite alternate; }
+        .home-portrait::after { bottom: -150px; left: -100px; width: 380px; height: 380px; border: 1px solid #ffffffa6; box-shadow: 0 0 0 38px #ffffff35, 0 0 0 76px #ffffff20; }
+        .home-portrait img { box-shadow: 0 18px 45px -22px #312e8180; border: 1px solid #ffffffb3; }
+        .classlou-home #home a:first-child, .classlou-home #home a[href='#aanbod'] { box-shadow: 0 8px 22px -10px #4f46e5a0; }
+        .classlou-home a, .classlou-home button { transition: background-color .25s, box-shadow .25s, transform .25s; }
+        .home-offer { position: relative; box-shadow: 0 10px 28px -20px #312e8170; transition: transform .3s ease, box-shadow .3s ease; }
+        .home-offer::before { content: ''; height: 3px; position: absolute; top: 0; left: 24px; right: 24px; border-radius: 0 0 10px 10px; background: linear-gradient(90deg, #4f46e5, #a78bfa); }
+        .home-offer:nth-child(2) { background: linear-gradient(150deg, #fff, #fff7ed); border-color: #fed7aa; }
+        .home-offer:nth-child(2)::before { background: linear-gradient(90deg, #fb923c, #fdba74); }
+        .home-offer:nth-child(3) { background: linear-gradient(150deg, #eeeaff, #faf5ff); }
+        .classlou-home #about { background: linear-gradient(135deg, #fff 25%, #f0edff); }
+        .classlou-home #services { background: linear-gradient(180deg, #f8f9fd, #eeebff); }
+        .classlou-home #rates { background: linear-gradient(135deg, #fff, #faf7ff); }
+        .classlou-home #contact { background: linear-gradient(135deg, #fff, #fff7ed); }
+        .classlou-home [id] { scroll-margin-top: 88px; }
+        .home-motion [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+        .home-motion [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+        @keyframes classlou-glow { to { transform: translate(-35px, 30px) scale(1.12); } }
+        @media (hover: hover) { .home-offer:hover { transform: translateY(-5px); box-shadow: 0 20px 38px -22px #4c1d9580; } }
+        @media (prefers-reduced-motion: reduce) { .home-portrait::before { animation: none; } .classlou-home *, .classlou-home *::before { transition: none !important; scroll-behavior: auto !important; } .home-motion [data-reveal] { opacity: 1; transform: none; } }
+      `}</style>
       {/* Navigation */}
       <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -219,7 +264,7 @@ function App() {
               <a href="#contact" className="inline-flex items-center justify-center gap-2 rounded-xl border border-indigo-100 text-primary font-semibold px-5 py-3.5 hover:bg-indigo-50 transition-colors">Stel je vraag <Mail size={18} /></a>
             </div>
           </div>
-          <figure className="bg-indigo-50 p-6 sm:p-8 flex flex-col items-center justify-center">
+          <figure className="home-portrait bg-indigo-50 p-6 sm:p-8 flex flex-col items-center justify-center">
             <img src={loainaFoto} alt="Loaina, de bijlesbegeleider achter The Classlou" width="955" height="1188" fetchPriority="high" className="w-full max-w-sm h-auto rounded-2xl" />
             <figcaption className="mt-4 text-center"><p className="font-bold text-primary">Hoi, ik ben Loaina</p><p className="mt-1 text-sm text-gray-600">Duidelijke uitleg, geduld en ruimte voor vragen.</p></figcaption>
           </figure>
@@ -232,19 +277,19 @@ function App() {
       <section id="aanbod" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-24">
         <div className="mb-6"><p className="text-sm font-bold text-secondary uppercase tracking-wide">Wat past bij jouw kind?</p><h2 className="mt-2 text-2xl sm:text-3xl font-bold text-gray-900">Kies de begeleiding die nodig is</h2></div>
         <div className="grid md:grid-cols-3 gap-5">
-          <article className="rounded-2xl border border-indigo-100 bg-white p-6 flex flex-col">
+          <article data-reveal className="home-offer rounded-2xl border border-indigo-100 bg-white p-6 flex flex-col">
             <BookOpen size={28} className="text-primary mb-5" /><h3 className="text-xl font-bold text-gray-900">Bijles op maat</h3>
             <p className="mt-3 text-gray-600 leading-relaxed">Extra uitleg bij een lastig vak, overzicht in de lesstof en oefenen in het tempo van de leerling.</p>
             <p className="mt-4 text-sm font-semibold text-primary">Vmbo · havo · vwo</p>
             <a href="#services" className="mt-auto pt-6 inline-flex items-center gap-2 text-primary font-bold underline underline-offset-4">Bekijk de bijlessen <ArrowRight size={16} /></a>
           </article>
-          <article className="rounded-2xl border border-indigo-100 bg-white p-6 flex flex-col">
+          <article data-reveal className="home-offer rounded-2xl border border-indigo-100 bg-white p-6 flex flex-col">
             <GraduationCap size={28} className="text-primary mb-5" /><h3 className="text-xl font-bold text-gray-900">Toets- & examenvoorbereiding</h3>
             <p className="mt-3 text-gray-600 leading-relaxed">Gericht aan de slag met samenvattingen, oefenopgaven en oude examens. Met aandacht voor wat nog lastig is.</p>
             <p className="mt-4 text-sm font-semibold text-primary">Structuur, uitleg en samen oefenen</p>
             <a href="#contact" className="mt-auto pt-6 inline-flex items-center gap-2 text-primary font-bold underline underline-offset-4">Bespreek de mogelijkheden <ArrowRight size={16} /></a>
           </article>
-          <article className="rounded-2xl border border-indigo-200 bg-indigo-50 overflow-hidden flex flex-col">
+          <article data-reveal className="home-offer rounded-2xl border border-indigo-200 bg-indigo-50 overflow-hidden flex flex-col">
             <img src={boekjesFoto} alt="De twee Classlou-boekjes voor de Cito-training" width="1536" height="1024" loading="lazy" className="w-full h-40 object-cover" />
             <div className="p-6 flex flex-col flex-1"><h3 className="text-xl font-bold text-gray-900">Cito- & doorstroomtoets</h3><p className="mt-3 text-gray-600 leading-relaxed">Een training van 3 uur, met maximaal 6 kinderen en twee boekjes om thuis verder te oefenen.</p><p className="mt-4 text-sm font-semibold text-primary">Groep 5–8 · Amsterdam Noord</p><a href="/cito.html" className="mt-auto pt-6 inline-flex items-center gap-2 text-primary font-bold underline underline-offset-4">Bekijk de training <ArrowRight size={16} /></a></div>
           </article>
@@ -255,14 +300,14 @@ function App() {
       {/* About Section */}
       <section id="about" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div data-reveal className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900">Het gezicht achter The Classlou</h2>
             <p className="mt-4 text-lg text-gray-600">Persoonlijke begeleiding begint met weten bij wie je terechtkomt.</p>
           </div>
 
           <div className="space-y-24">
       {/* Person 1: Loaina */}
-      <div className="grid md:grid-cols-2 gap-12 items-center">
+      <div data-reveal className="grid md:grid-cols-2 gap-12 items-center">
         <div className="relative group">
           <div className="max-w-sm mx-auto aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border-4 border-white group-hover:shadow-primary/20 transition-shadow duration-500">
             <img
@@ -305,7 +350,7 @@ function App() {
       {/* Services Section */}
       <section id="services" className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div data-reveal className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900">Diensten & Bijlessen</h2>
             <p className="mt-4 text-lg text-gray-600">Voor elk niveau en elk doel een passende oplossing.</p>
           </div>
@@ -392,7 +437,7 @@ function App() {
       {/* Rates Section */}
       <section id="rates" className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
+          <div data-reveal className="text-center mb-16">
             <h2 className="text-3xl font-bold text-gray-900">Tarieven</h2>
             <p className="mt-4 text-lg text-gray-600">Heldere prijzen, geen verrassingen.</p>
           </div>
