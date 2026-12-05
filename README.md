@@ -24,7 +24,8 @@ View your app in AI Studio: https://ai.studio/apps/drive/1X00ey0Q-jhtC8Xr_k_l5Os
 | Pagina | Bestand | URL |
 | --- | --- | --- |
 | Hoofdsite | `index.html` + `App.tsx` | `/` |
-| Cito-training (landingspagina voor Instagram) | `cito.html` + `CitoPage.tsx` | `/cito.html` |
+| Cito-aanmelding (landingspagina voor Instagram) | `cito.html` + `CitoPage.tsx` | `/cito.html` |
+| Informatie over de Cito-training | `cito-info.html` + `CitoInfoPage.tsx` | `/cito-info.html` |
 | Cito-betalen (overzicht + betaling via ING) | `cito-betalen.html` + `CitoPayPage.tsx` | `/cito-betalen.html` |
 | Cito-bevestiging (status van de aanmelding) | `cito-bevestiging.html` + `CitoConfirmPage.tsx` | `/cito-bevestiging.html` |
 

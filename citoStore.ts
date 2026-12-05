@@ -8,6 +8,7 @@ import { CITO_DURATION, CITO_PRICE, CITO_TRAINING_SLOTS, CONTACT_EMAIL, FORM_END
 /* ------------------------------------------------------------------ paden */
 
 export const LANDING_PAGE = '/cito.html';
+export const INFO_PAGE = '/cito-info.html';
 export const PAY_PAGE = '/cito-betalen.html';
 export const CONFIRM_PAGE = '/cito-bevestiging.html';
 export const STATE_KEY = 'cito_state';
@@ -18,6 +19,10 @@ export interface CitoFormState {
   parentName: string;
   email: string;
   phone: string;
+  street: string;
+  houseNumber: string;
+  postalCode: string;
+  city: string;
   childFirstName: string;
   childGroup: string;
   slotId: string;
@@ -38,6 +43,10 @@ export const EMPTY_FORM: CitoFormState = {
   parentName: '',
   email: '',
   phone: '',
+  street: '',
+  houseNumber: '',
+  postalCode: '',
+  city: '',
   childFirstName: '',
   childGroup: '',
   slotId: '',
@@ -49,16 +58,23 @@ export const FIELDS: Array<{
   name: keyof CitoFormState;
   type: 'text' | 'email' | 'tel' | 'select';
   required: boolean;
+  group: 'contact' | 'address' | 'child';
+  autoComplete?: string;
   placeholder?: string;
   options?: string[];
 }> = [
-  { label: 'Naam ouder/verzorger', name: 'parentName', type: 'text', required: true, placeholder: 'Bijv. Sanne de Vries' },
-  { label: 'E-mailadres', name: 'email', type: 'email', required: true, placeholder: 'Bijv. naam@voorbeeld.nl' },
-  { label: 'Telefoonnummer', name: 'phone', type: 'tel', required: true, placeholder: 'Bijv. 06 12345678' },
-  { label: 'Voornaam kind', name: 'childFirstName', type: 'text', required: true, placeholder: 'Bijv. Emma' },
+  { label: 'Naam ouder/verzorger', name: 'parentName', group: 'contact', autoComplete: 'name', type: 'text', required: true, placeholder: 'Bijv. Sanne de Vries' },
+  { label: 'E-mailadres', name: 'email', group: 'contact', autoComplete: 'email', type: 'email', required: true, placeholder: 'Bijv. naam@voorbeeld.nl' },
+  { label: 'Telefoonnummer', name: 'phone', group: 'contact', autoComplete: 'tel', type: 'tel', required: true, placeholder: 'Bijv. 06 12345678' },
+  { label: 'Straat', name: 'street', group: 'address', type: 'text', required: true, placeholder: 'Bijv. Dorpsstraat' },
+  { label: 'Huisnummer en toevoeging', name: 'houseNumber', group: 'address', type: 'text', required: true, placeholder: 'Bijv. 12 A' },
+  { label: 'Postcode', name: 'postalCode', group: 'address', autoComplete: 'postal-code', type: 'text', required: true, placeholder: 'Bijv. 1234 AB' },
+  { label: 'Woonplaats', name: 'city', group: 'address', autoComplete: 'address-level2', type: 'text', required: true, placeholder: 'Bijv. Amsterdam' },
+  { label: 'Voornaam kind', name: 'childFirstName', group: 'child', type: 'text', required: true, placeholder: 'Bijv. Emma' },
   {
     label: 'Groep van het kind',
     name: 'childGroup',
+    group: 'child',
     type: 'select',
     required: true,
     options: ['Groep 5', 'Groep 6', 'Groep 7', 'Groep 8', 'Anders, namelijk'],
@@ -101,6 +117,15 @@ export const validateForm = (form: CitoFormState): CitoErrors => {
   if (!form.phone.trim()) e.phone = 'Vul uw telefoonnummer in.';
   else if (digits.length < 9 || digits.length > 15) e.phone = 'Dit telefoonnummer lijkt niet te kloppen. Voorbeeld: 06 12345678';
 
+  if (!form.street?.trim()) e.street = 'Vul uw straatnaam in.';
+  if (!form.houseNumber?.trim()) e.houseNumber = 'Vul uw huisnummer in, inclusief een eventuele toevoeging.';
+  else if (!/\d/.test(form.houseNumber)) e.houseNumber = 'Vul een huisnummer in, bijvoorbeeld 12 A.';
+
+  if (!form.postalCode?.trim()) e.postalCode = 'Vul uw postcode in.';
+  else if (!/^[1-9][0-9]{3}\s?[A-Za-z]{2}$/.test(form.postalCode.trim())) e.postalCode = 'Vul een Nederlandse postcode in, bijvoorbeeld 1234 AB.';
+
+  if (!form.city?.trim()) e.city = 'Vul uw woonplaats in.';
+
   if (!form.childFirstName.trim()) e.childFirstName = 'Vul de voornaam van uw kind in.';
   else if (!/^[A-Za-zÀ-ÿ' -]{2,}$/.test(form.childFirstName.trim())) e.childFirstName = 'Vul alleen de voornaam van uw kind in, zonder cijfers.';
 
@@ -123,7 +148,7 @@ export const buildMailto = (state: CitoState) => {
   const { form } = state;
   const slot = findSlot(form.slotId);
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`Cito-aanmelding ${state.reference}`)}&body=${encodeURIComponent(
-    `Ik wil mijn kind graag aanmelden voor de Cito-training.\n\nReferentie: ${state.reference}\nNaam ouder/verzorger: ${form.parentName}\nE-mail: ${form.email}\nTelefoon: ${form.phone}\nVoornaam kind: ${form.childFirstName}\nGroep: ${form.childGroup}\nTrainingsmoment: ${
+    `Ik wil mijn kind graag aanmelden voor de Cito-training.\n\nReferentie: ${state.reference}\nNaam ouder/verzorger: ${form.parentName}\nE-mail: ${form.email}\nTelefoon: ${form.phone}\nStraat: ${form.street || '-'}\nHuisnummer: ${form.houseNumber || '-'}\nPostcode: ${form.postalCode || '-'}\nWoonplaats: ${form.city || '-'}\nVoornaam kind: ${form.childFirstName}\nGroep: ${form.childGroup}\nTrainingsmoment: ${
       slot ? `${slot.day}, ${slot.time} (${slot.location})` : ''
     }\nInvestering: ${CITO_PRICE}\nOpmerkingen: ${form.comments}`,
   )}`;
@@ -151,8 +176,20 @@ export const createMolliePayment = async (state: CitoState, method: string): Pro
       body: JSON.stringify({
         reference: state.reference,
         method,
-        form: state.form,
+        form: {
+          ...state.form,
+          // Oudere betaalservices bewaren alleen de bestaande formuliervelden.
+          // Neem het adres ook als tekst mee, zodat het in de aanmeldingsmail
+          // blijft staan zolang de service nog niet is bijgewerkt.
+          comments: [
+            state.form.street && state.form.houseNumber && state.form.postalCode && state.form.city
+              ? `Adres ouder/verzorger: ${state.form.street.trim()} ${state.form.houseNumber.trim()}, ${state.form.postalCode.trim()} ${state.form.city.trim()}`
+              : '',
+            state.form.comments.trim(),
+          ].filter(Boolean).join('\n\n'),
+        },
         slotText: slot ? `${slot.day}, ${slot.time}` : '',
+
         slotLocation: slot ? slot.location : '',
       }),
     });
@@ -177,6 +214,26 @@ export const fetchPaymentStatus = async (reference: string): Promise<PaymentStat
 };
 
 /* ------------------------------------------------------- opslag (sessie) */
+
+const FORM_DRAFT_KEY = 'cito_form_draft';
+
+/** Bewaar een onafgemaakt formulier alleen tijdens dit bezoek aan Meer info. */
+export const saveFormDraft = (form: CitoFormState) => {
+  try { sessionStorage.setItem(FORM_DRAFT_KEY, JSON.stringify(form)); } catch { /* opslag kan geblokkeerd zijn */ }
+};
+
+export const loadFormDraft = (): CitoFormState | null => {
+  try {
+    const raw = sessionStorage.getItem(FORM_DRAFT_KEY);
+    if (!raw) return null;
+    const form = JSON.parse(raw);
+    return form && typeof form === 'object' && !Array.isArray(form) ? { ...EMPTY_FORM, ...form } : null;
+  } catch { return null; }
+};
+
+export const clearFormDraft = () => {
+  try { sessionStorage.removeItem(FORM_DRAFT_KEY); } catch { /* opslag kan geblokkeerd zijn */ }
+};
 
 export const saveState = (state: CitoState) => {
   try {
@@ -227,6 +284,10 @@ const buildPayload = (state: CitoState, extra: Record<string, string>) => {
     Ouder: form.parentName.trim(),
     Email: form.email.trim(),
     Telefoon: form.phone.trim(),
+    Straat: form.street?.trim() || '-',
+    Huisnummer: form.houseNumber?.trim() || '-',
+    Postcode: form.postalCode?.trim() || '-',
+    Woonplaats: form.city?.trim() || '-',
     Kind: form.childFirstName.trim(),
     Groep: form.childGroup,
     Trainingsmoment: slot ? `${slot.day}, ${slot.time}` : '',

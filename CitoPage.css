@@ -109,13 +109,13 @@
   box-shadow: 0 24px 70px -35px #4c1d9560, 0 2px 8px #312e8108;
 }
 
-.classlou-cito .cito-hero h1 {
+.classlou-cito .cito-hero :is(h1, h2) {
   letter-spacing: -0.035em;
   color: #242046;
 }
 
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  .classlou-cito .cito-hero h1 {
+  .classlou-cito .cito-hero :is(h1, h2) {
     background: linear-gradient(110deg, #3730a3, #7c3aed 65%, #a855f7);
     -webkit-background-clip: text;
     background-clip: text;
@@ -199,10 +199,6 @@
   border-color: var(--cito-line);
   background: #fff;
   box-shadow: var(--cito-shadow);
-}
-
-.classlou-cito section[aria-labelledby='begeleider'] .cito-surface {
-  background: linear-gradient(135deg, #fff 25%, #f0edff);
 }
 
 .classlou-cito > section:last-of-type > .cito-surface {
@@ -294,7 +290,7 @@
 }
 
 @media (forced-colors: active) {
-  .classlou-cito .cito-hero h1 {
+  .classlou-cito .cito-hero :is(h1, h2) {
     background: none;
     color: CanvasText;
   }
@@ -360,4 +356,13 @@
   .classlou-cito .cito-benefit-card:hover {
     transform: none;
   }
+}
+
+.classlou-cito #inschrijven.cito-registration-first {
+  background: transparent;
+}
+
+.classlou-cito .cito-registration-summary {
+  border: 1px solid #e6dff5;
+  background: linear-gradient(110deg, #f1edff, #fff8f0);
 }

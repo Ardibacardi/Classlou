@@ -81,12 +81,13 @@ export const CitoSteps: React.FC<{ activeStep: 0 | 1 | 2 }> = ({ activeStep }) =
 const CitoShell: React.FC<{
   activeStep: 0 | 1 | 2;
   showSteps?: boolean;
+  minimal?: boolean;
   showSiteMenu?: boolean;
   headerRight?: React.ReactNode;
   stickyBar?: React.ReactNode;
   children: React.ReactNode;
-}> = ({ activeStep, showSteps = true, showSiteMenu = false, headerRight, stickyBar, children }) => (
-  <div className="min-h-screen bg-background text-gray-800 font-sans pb-24 md:pb-0">
+}> = ({ activeStep, showSteps = true, minimal = false, showSiteMenu = false, headerRight, stickyBar, children }) => (
+  <div className={`min-h-screen bg-background text-gray-800 font-sans ${minimal ? '' : 'pb-24 md:pb-0'}`}>
     <header className="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center gap-4">
@@ -111,7 +112,7 @@ const CitoShell: React.FC<{
       {children}
     </main>
 
-    <footer className="bg-gray-900 text-gray-400 py-10 mt-4">
+    {!minimal && <footer className="bg-gray-900 text-gray-400 py-10 mt-4">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
         <span className="text-white font-bold text-lg">The Classlou</span>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
@@ -132,10 +133,10 @@ const CitoShell: React.FC<{
           </a>
         </span>
       </div>
-    </footer>
+    </footer>}
 
     {stickyBar}
-    <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" aria-label="Stel je vraag via WhatsApp aan The Classlou" className="fixed bottom-24 md:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-green-700 hover:bg-green-800 px-5 py-3 text-white font-semibold shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700"><MessageCircle size={22} aria-hidden="true" />WhatsApp</a>
+    {!minimal && <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" aria-label="Stel je vraag via WhatsApp aan The Classlou" className="fixed bottom-24 md:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-green-700 hover:bg-green-800 px-5 py-3 text-white font-semibold shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700"><MessageCircle size={22} aria-hidden="true" />WhatsApp</a>}
   </div>
 );
 

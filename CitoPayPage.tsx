@@ -314,6 +314,15 @@ const CitoPayPage: React.FC = () => {
                   {state.form.childFirstName} · {state.form.childGroup}
                 </dd>
               </div>
+              {(state.form.street || state.form.city) && (
+                <div className="flex justify-between gap-4">
+                  <dt className="text-gray-600">Uw adres</dt>
+                  <dd className="font-semibold text-gray-900 text-right">
+                    {state.form.street} {state.form.houseNumber}<br />
+                    {state.form.postalCode} {state.form.city}
+                  </dd>
+                </div>
+              )}
               <div className="flex justify-between gap-4 border-t border-gray-200 pt-3">
                 <dt className="font-bold text-gray-900">Te betalen</dt>
                 <dd className="font-extrabold text-gray-900 text-right">{CITO_PRICE}</dd>
