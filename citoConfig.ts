@@ -2,7 +2,7 @@
 //  CITO-LANDINGSPAGINA  -  INSTELLINGEN
 //  Alles wat hieronder staat, kunt u zelf aanpassen. De pagina neemt het
 //  meteen over: sla op, de site wordt automatisch opnieuw gebouwd en geplaatst.
-//  Laatst bijgewerkt: 24 november 2026
+//  Laatst bijgewerkt: 9 december 2026
 // ============================================================================
 
 // ---------------------------------------------------------------------------
@@ -52,6 +52,7 @@ export interface TrainingSlot {
 export const CITO_TRAINING_SLOTS: TrainingSlot[] = [
   { id: "zo-13dec-1315", day: "Zondag 13 december 2026", time: "13:45 - 16:45", location: "Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam" },
   { id: "zo-20dec-1315", full: true, day: "Zondag 20 december 2026", time: "13:45 - 16:45", location: "Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam" },
+  { id: "zo-3jan-2027-1315", day: "Zondag 3 januari 2027", time: "13:15 - 16:15", location: "OBA Mosveld (OBA Van der Pek), Mosveld 82, Amsterdam" },
 ];
 
 // ---------------------------------------------------------------------------
@@ -59,7 +60,8 @@ export const CITO_TRAINING_SLOTS: TrainingSlot[] = [
 // ---------------------------------------------------------------------------
 export const CITO_TARGET_GROUP = "Groep 5, 6, 7 en 8 van de basisschool";
 export const CITO_FORMAT = "Een kleine klas van maximaal 6 kinderen";
-export const CITO_LOCATIONS = "Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam. Online op afspraak via Teams of Zoom";
+export const CITO_PHYSICAL_LOCATIONS = [...new Set(CITO_TRAINING_SLOTS.filter((slot) => !/online/i.test(slot.location)).map((slot) => slot.location))];
+export const CITO_LOCATIONS = `${CITO_PHYSICAL_LOCATIONS.join('; ')}. Online op afspraak via Teams of Zoom`;
 export const CITO_CANCEL = "Kosteloos verzetten of annuleren tot 72 uur voor de training";
 
 // ---------------------------------------------------------------------------

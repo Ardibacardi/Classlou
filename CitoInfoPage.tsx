@@ -8,7 +8,7 @@ import ezelVoorbeeld from './assets/ezelbruggetjes-begrijpend-lezen.jpg';
 import opgavenVoorbeeld from './assets/cito-opgaven-voorbeeld.jpg';
 import bijlesSfeer from './assets/bijles-sfeerbeeld.png';
 import {
-  CITO_CANCEL, CITO_DURATION, CITO_FORMAT, CITO_LOCATIONS, CITO_PRICE,
+  CITO_CANCEL, CITO_DURATION, CITO_FORMAT, CITO_LOCATIONS, CITO_PHYSICAL_LOCATIONS, CITO_PRICE,
   CITO_PRICE_NOTE, CITO_TARGET_GROUP, CITO_TRAINING_SLOTS, CONTACT_EMAIL,
   HERO_INTRO, HERO_TITLE, WHATSAPP_LINK,
 } from './citoConfig';
@@ -226,7 +226,7 @@ const CitoInfoPage: React.FC = () => {
             <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
               <CalendarCheck className="text-primary" size={22} /> Beschikbare trainingsmomenten
             </h3>
-            <p className="mt-2 text-gray-600">Kies één training van 3 uur. Locatie: Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam.</p>
+            <p className="mt-2 text-gray-600">Kies één training van {CITO_DURATION}. De locatie staat bij ieder trainingsmoment.</p>
             <ul className="mt-5 grid sm:grid-cols-2 gap-3">
               {CITO_TRAINING_SLOTS.map((s) => (
                 <li key={s.id} className="cito-date-card rounded-2xl border p-4 sm:p-5 flex items-start gap-3">
@@ -245,7 +245,14 @@ const CitoInfoPage: React.FC = () => {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm text-gray-700"><strong>Locatie:</strong> Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam. <a href="https://www.google.com/maps/search/?api=1&query=Kamperfoelieweg+207+Amsterdam" target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Bekijk de route naar Antoniushuis Noord</a></p>
+            <div className="mt-5 space-y-3 text-sm text-gray-700">
+              {CITO_PHYSICAL_LOCATIONS.map((location) => (
+                <p key={location}>
+                  <strong>Locatie:</strong> {location}.{' '}
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}`} target="_blank" rel="noreferrer" className="text-primary font-semibold underline">Bekijk de route naar {location.split(',')[0]}</a>
+                </p>
+              ))}
+            </div>
             {CITO_TRAINING_SLOTS.length === 0 && (
               <p className="mt-4 text-gray-600">Nieuwe momenten worden binnenkort geplaatst. Neem gerust contact op voor de mogelijkheden.</p>
             )}
