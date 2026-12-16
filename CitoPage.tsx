@@ -1,5 +1,6 @@
 import './CitoPage.css';
 import React, { useMemo, useState } from 'react';
+import { BUSINESS } from './BusinessDetails';
 import { AlertCircle, ArrowRight } from 'lucide-react';
 import { CITO_PRICE, CITO_TRAINING_SLOTS } from './citoConfig';
 import CitoShell from './CitoShell';
@@ -101,6 +102,7 @@ const CitoPage: React.FC = () => {
                   <strong className="shrink-0 text-xl text-primary">{CITO_PRICE}</strong>
                 </div>
                 <p className="mt-2 text-xs text-gray-600">Maximaal 6 kinderen · 2 boekjes voor thuis inbegrepen</p>
+                <p className="mt-1 text-xs text-gray-600">Totaalprijs in EUR. {BUSINESS.taxNote}</p>
               </div>
               <p className="mt-4 text-sm text-gray-600">Vul uw gegevens in. Daarna controleert u uw aanmelding en betaalt u veilig via Mollie.</p>
             </div>
@@ -233,8 +235,9 @@ const CitoPage: React.FC = () => {
                 Veilig betalen met iDEAL, creditcard of Bancontact via Mollie. Uw aanmelding wordt automatisch doorgestuurd zodra Mollie uw betaling bevestigt.
               </p>
               <p className="text-center text-xs text-gray-500">
+                Bekijk vooraf de <a href="/voorwaarden.html" onClick={() => saveFormDraft(form)} className="underline underline-offset-2">algemene voorwaarden</a>, inclusief <a href="/voorwaarden.html#annuleren" onClick={() => saveFormDraft(form)} className="underline underline-offset-2">annuleren en bedenktijd</a>.{' '}
                 Lees hoe we met uw gegevens omgaan in onze{' '}
-                <a href="/privacy.html" className="underline underline-offset-2">privacyverklaring</a>.
+                <a href="/privacy.html" onClick={() => saveFormDraft(form)} className="underline underline-offset-2">privacyverklaring</a>.
               </p>
             </form>
           </div>

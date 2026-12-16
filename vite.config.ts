@@ -19,6 +19,8 @@ export default defineConfig(({ mode }) => {
             citoInfo: path.resolve(__dirname, 'cito-info.html'),
             citoBetalen: path.resolve(__dirname, 'cito-betalen.html'),
             citoBevestiging: path.resolve(__dirname, 'cito-bevestiging.html'),
+            voorwaarden: path.resolve(__dirname, 'voorwaarden.html'),
+            herroepen: path.resolve(__dirname, 'herroepen.html'),
           },
         },
       },

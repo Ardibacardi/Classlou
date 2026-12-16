@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowRight, ChevronDown, Home, Mail, Menu, Phone, MessageCircle } from 'lucide-react';
-import { CONTACT_EMAIL, WHATSAPP_LINK } from './citoConfig';
+import { ArrowRight, ChevronDown, Home, Menu, MessageCircle } from 'lucide-react';
+import { WHATSAPP_LINK } from './citoConfig';
+import BusinessDetails from './BusinessDetails';
 import { CONFIRM_PAGE, LANDING_PAGE, PAY_PAGE } from './citoStore';
 
 const STEPS = [
@@ -112,28 +113,11 @@ const CitoShell: React.FC<{
       {children}
     </main>
 
-    {!minimal && <footer className="bg-gray-900 text-gray-400 py-10 mt-4">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-        <span className="text-white font-bold text-lg">The Classlou</span>
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <a href="/" className="hover:text-white transition-colors">
-            Hele website
-          </a>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white transition-colors flex items-center gap-1">
-            <Mail size={14} /> {CONTACT_EMAIL}
-          </a>
-          <span className="flex items-center gap-1">
-            <Phone size={14} /> Via het contactformulier
-          </span>
-        </div>
-        <span>
-          &copy; {new Date().getFullYear()} The Classlou ·{' '}
-          <a href="/privacy.html" className="hover:text-white transition-colors">
-            Privacyverklaring
-          </a>
-        </span>
+    <footer className={minimal ? 'border-t border-indigo-100 bg-white px-4 py-6 text-gray-600' : 'bg-gray-900 px-4 py-10 mt-4 text-gray-300'}>
+      <div className="max-w-6xl mx-auto sm:px-2 lg:px-4">
+        <BusinessDetails compact={minimal} />
       </div>
-    </footer>}
+    </footer>
 
     {stickyBar}
     {!minimal && <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" aria-label="Stel je vraag via WhatsApp aan The Classlou" className="fixed bottom-24 md:bottom-6 right-4 sm:right-6 z-40 inline-flex items-center gap-2 rounded-full bg-green-700 hover:bg-green-800 px-5 py-3 text-white font-semibold shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-700"><MessageCircle size={22} aria-hidden="true" />WhatsApp</a>}

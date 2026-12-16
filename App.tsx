@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import BusinessDetails from './BusinessDetails';
 import { 
   BookOpen, 
   GraduationCap, 
@@ -961,6 +962,7 @@ function App() {
             <p className="mt-4 text-sm leading-relaxed">
               Professionele bijles met persoonlijke aandacht voor VMBO, HAVO en VWO.
             </p>
+            <div className="mt-5"><BusinessDetails compact /></div>
           </div>
           <div>
             <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Snelle Links</h4>
@@ -974,8 +976,10 @@ function App() {
           <div>
             <h4 className="text-white font-bold mb-4 uppercase tracking-wider text-sm">Juridisch</h4>
             <ul className="space-y-2 text-sm">
-              <li><a href="#" className="hover:text-white transition-colors">Privacyverklaring</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Algemene Voorwaarden</a></li>
+              <li><a href="/privacy.html" className="hover:text-white transition-colors">Privacyverklaring</a></li>
+              <li><a href="/voorwaarden.html" className="hover:text-white transition-colors">Algemene voorwaarden</a></li>
+              <li><a href="/voorwaarden.html#bedrijfsgegevens" className="hover:text-white transition-colors">Bedrijfsgegevens & contact</a></li>
+              <li><a href="/herroepen.html" className="hover:text-white transition-colors">Overeenkomst herroepen</a></li>
             </ul>
           </div>
         </div>

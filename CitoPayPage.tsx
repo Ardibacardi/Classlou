@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { BUSINESS } from './BusinessDetails';
 import { AlertCircle, ArrowRight, CheckCircle2, Clock, CreditCard, Loader2, Mail, ShieldCheck } from 'lucide-react';
 import { CITO_DURATION, CITO_PRICE, ING_PAYMENT_LINK, CONTACT_EMAIL, PAY_API_BASE, MOLLIE_METHODS } from './citoConfig';
 import CitoShell, { StickyBar } from './CitoShell';
@@ -324,7 +325,7 @@ const CitoPayPage: React.FC = () => {
                 </div>
               )}
               <div className="flex justify-between gap-4 border-t border-gray-200 pt-3">
-                <dt className="font-bold text-gray-900">Te betalen</dt>
+                <dt className="font-bold text-gray-900">Totaal te betalen (EUR)</dt>
                 <dd className="font-extrabold text-gray-900 text-right">{CITO_PRICE}</dd>
               </div>
               <div className="flex justify-between gap-4">
@@ -332,6 +333,7 @@ const CitoPayPage: React.FC = () => {
                 <dd className="font-semibold text-gray-900 text-right">{state.reference}</dd>
               </div>
             </dl>
+            <p className="mt-3 text-xs text-gray-600">{BUSINESS.taxNote} Inclusief twee boekjes, een hapje en een drankje; geen extra boekingskosten.</p>
           </div>
 
           {/* ---------------------------------------- betalen */}
@@ -344,6 +346,9 @@ const CitoPayPage: React.FC = () => {
 
           <div id="betalen" className="mt-6 rounded-2xl border border-gray-200 bg-white p-5 scroll-mt-24">
             <p className="font-semibold text-gray-900">Betaal {CITO_PRICE}</p>
+            <p className="mt-2 mb-4 text-sm text-gray-600">
+              U betaalt vooraf voor één training. Door een betaling te starten gaat u akkoord met de <a href="/voorwaarden.html" className="text-primary underline underline-offset-2">algemene voorwaarden</a>. Lees ook de <a href="/voorwaarden.html#annuleren" className="text-primary underline underline-offset-2">afspraken over annuleren en uw wettelijke bedenktijd</a>.
+            </p>
             {PAY_API_BASE && payAvailable !== false ? (
               <>
                 <p className="mt-1 text-gray-600 text-sm">
