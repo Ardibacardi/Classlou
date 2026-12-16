@@ -92,7 +92,7 @@ const CitoShell: React.FC<{
     <header className="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-40">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16 items-center gap-4">
-          <a href={LANDING_PAGE} className="flex shrink-0 flex-col leading-none">
+          <a href="/" className="flex shrink-0 flex-col leading-none">
             <span className="text-xl font-bold text-primary">The Classlou</span>
             <span className="text-[11px] font-semibold uppercase tracking-wider text-secondary">Cito-training</span>
           </a>
