@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { BUSINESS } from './BusinessDetails';
 import { AlertCircle, ArrowRight, CheckCircle2, Clock, CreditCard, Loader2, Mail, ShieldCheck } from 'lucide-react';
 import { CITO_DURATION, CITO_PRICE, ING_PAYMENT_LINK, CONTACT_EMAIL, PAY_API_BASE, MOLLIE_METHODS } from './citoConfig';
 import CitoShell, { StickyBar } from './CitoShell';
@@ -333,7 +332,7 @@ const CitoPayPage: React.FC = () => {
                 <dd className="font-semibold text-gray-900 text-right">{state.reference}</dd>
               </div>
             </dl>
-            <p className="mt-3 text-xs text-gray-600">{BUSINESS.taxNote} Inclusief twee boekjes, een hapje en een drankje; geen extra boekingskosten.</p>
+            <p className="mt-3 text-xs text-gray-600">Inclusief twee boekjes, een hapje en een drankje; geen extra boekingskosten.</p>
           </div>
 
           {/* ---------------------------------------- betalen */}

@@ -1,6 +1,5 @@
 import './CitoPage.css';
 import React, { useMemo, useState } from 'react';
-import { BUSINESS } from './BusinessDetails';
 import { AlertCircle, ArrowRight } from 'lucide-react';
 import { CITO_PRICE, CITO_TRAINING_SLOTS } from './citoConfig';
 import CitoShell from './CitoShell';
@@ -102,7 +101,7 @@ const CitoPage: React.FC = () => {
                   <strong className="shrink-0 text-xl text-primary">{CITO_PRICE}</strong>
                 </div>
                 <p className="mt-2 text-xs text-gray-600">Maximaal 6 kinderen · 2 boekjes voor thuis inbegrepen</p>
-                <p className="mt-1 text-xs text-gray-600">Totaalprijs in EUR. {BUSINESS.taxNote}</p>
+                <p className="mt-1 text-xs text-gray-600">Totaalprijs in EUR.</p>
               </div>
               <p className="mt-4 text-sm text-gray-600">Vul uw gegevens in. Daarna controleert u uw aanmelding en betaalt u veilig via Mollie.</p>
             </div>

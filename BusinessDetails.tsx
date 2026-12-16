@@ -10,7 +10,6 @@ export const BUSINESS = {
   city: 'Amsterdam',
   phone: '+31628209298',
   phoneLabel: '+31 6 28209298',
-  taxNote: 'The Classlou past de kleineondernemersregeling (KOR) toe en brengt geen btw in rekening.',
 } as const;
 
 const BusinessDetails: React.FC<{ compact?: boolean }> = ({ compact = false }) => (
@@ -23,7 +22,6 @@ const BusinessDetails: React.FC<{ compact?: boolean }> = ({ compact = false }) =
         </address>
         <p className="mt-1">KvK {BUSINESS.kvk}</p>
         <p className="mt-1 break-words">Btw-id {BUSINESS.vatId}</p>
-        <p className="mt-1 leading-relaxed">{BUSINESS.taxNote}</p>
       </div>
       <div>
         <p className="font-bold">Contact</p>

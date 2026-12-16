@@ -36,7 +36,6 @@ const VoorwaardenPage: React.FC = () => (
             <dt className="font-semibold">Bedrijfsadres</dt><dd>{BUSINESS.street}, {BUSINESS.postalCode} {BUSINESS.city}, Nederland</dd>
             <dt className="font-semibold">E-mail</dt><dd><a className={linkClass} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
             <dt className="font-semibold">Telefoon</dt><dd><a className={linkClass} href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneLabel}</a></dd>
-            <dt className="font-semibold">Btw-regeling</dt><dd>{BUSINESS.taxNote}</dd>
           </dl>
           <p className="mt-4 text-sm text-gray-600">Het bedrijfsadres is niet automatisch de leslocatie. De locatie van uw training staat bij het trainingsmoment in het aanmeldformulier en in uw boekingsgegevens.</p>
         </section>
@@ -51,7 +50,7 @@ const VoorwaardenPage: React.FC = () => (
 
         <section id="betalen" className={sectionClass}>
           <h2 className={headingClass}>3. Prijs, betaling en uitvoering</h2>
-          <p>De totaalprijs van één Cito-training is <strong>{CITO_PRICE} in euro (EUR)</strong>, inclusief de twee boekjes, een hapje en een drankje. {BUSINESS.taxNote} Er worden voor de beschreven training geen extra boekings- of betaalkosten berekend.</p>
+          <p>De totaalprijs van één Cito-training is <strong>{CITO_PRICE} in euro (EUR)</strong>, inclusief de twee boekjes, een hapje en een drankje. Er worden voor de beschreven training geen extra boekings- of betaalkosten berekend.</p>
           <p className="mt-3">U betaalt vooraf via de beveiligde betaalpagina van Mollie. De betaalpagina toont de beschikbare betaalmethoden. Als deze betaalroute niet beschikbaar is, kan The Classlou een ING-betaalverzoek aanbieden. Een melding dat u heeft betaald via ING is nog geen betaalbevestiging: The Classlou controleert eerst de ontvangst.</p>
           <p className="mt-3">De training wordt uitgevoerd op het gekozen moment en de daarbij vermelde locatie. De boekjes worden bij de fysieke training uitgereikt om mee naar huis te nemen; daarvoor zijn geen verzendkosten van toepassing. Er worden via deze aanmeldroute geen losse producten verkocht of verzonden. Voor online begeleiding worden de uitvoering en de verstrekking van het materiaal vooraf met u afgestemd.</p>
           <p className="mt-3">Kan The Classlou de geboekte training niet uitvoeren, dan nemen we contact met u op. U kunt akkoord gaan met een alternatief moment of kiezen voor terugbetaling van de niet uitgevoerde training.</p>
