@@ -4,6 +4,7 @@ import { CONTACT_EMAIL, WHATSAPP_LINK } from './citoConfig';
 export const BUSINESS = {
   name: 'The Classlou',
   kvk: '99543494',
+  vatId: 'NL005396183B95',
   street: 'Buiksloterweg 243',
   postalCode: '1031 DB',
   city: 'Amsterdam',
@@ -21,6 +22,7 @@ const BusinessDetails: React.FC<{ compact?: boolean }> = ({ compact = false }) =
           {BUSINESS.street}<br />{BUSINESS.postalCode} {BUSINESS.city}, Nederland
         </address>
         <p className="mt-1">KvK {BUSINESS.kvk}</p>
+        <p className="mt-1 break-words">Btw-id {BUSINESS.vatId}</p>
         <p className="mt-1 leading-relaxed">{BUSINESS.taxNote}</p>
       </div>
       <div>

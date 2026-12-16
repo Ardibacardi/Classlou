@@ -32,10 +32,11 @@ const VoorwaardenPage: React.FC = () => (
           <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-[auto_1fr]">
             <dt className="font-semibold">Handelsnaam</dt><dd>{BUSINESS.name}</dd>
             <dt className="font-semibold">KvK-nummer</dt><dd>{BUSINESS.kvk}</dd>
+            <dt className="font-semibold">Btw-id</dt><dd>{BUSINESS.vatId}</dd>
             <dt className="font-semibold">Bedrijfsadres</dt><dd>{BUSINESS.street}, {BUSINESS.postalCode} {BUSINESS.city}, Nederland</dd>
             <dt className="font-semibold">E-mail</dt><dd><a className={linkClass} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd>
             <dt className="font-semibold">Telefoon</dt><dd><a className={linkClass} href={`tel:${BUSINESS.phone}`}>{BUSINESS.phoneLabel}</a></dd>
-            <dt className="font-semibold">Btw</dt><dd>{BUSINESS.taxNote}</dd>
+            <dt className="font-semibold">Btw-regeling</dt><dd>{BUSINESS.taxNote}</dd>
           </dl>
           <p className="mt-4 text-sm text-gray-600">Het bedrijfsadres is niet automatisch de leslocatie. De locatie van uw training staat bij het trainingsmoment in het aanmeldformulier en in uw boekingsgegevens.</p>
         </section>
