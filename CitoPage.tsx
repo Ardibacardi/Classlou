@@ -15,7 +15,9 @@ const CitoPage: React.FC = () => {
     const requestedSlot = new URLSearchParams(window.location.search).get('moment');
     const slotId = availableSlots.some((slot) => slot.id === requestedSlot)
       ? requestedSlot!
-      : savedForm.slotId || (availableSlots.length === 1 ? availableSlots[0].id : '');
+      : availableSlots.some((slot) => slot.id === savedForm.slotId)
+        ? savedForm.slotId
+        : (availableSlots.length === 1 ? availableSlots[0].id : '');
     return { ...savedForm, slotId };
   });
   const [errors, setErrors] = useState<CitoErrors>({});

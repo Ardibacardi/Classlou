@@ -2,7 +2,7 @@
 //  CITO-LANDINGSPAGINA  -  INSTELLINGEN
 //  Alles wat hieronder staat, kunt u zelf aanpassen. De pagina neemt het
 //  meteen over: sla op, de site wordt automatisch opnieuw gebouwd en geplaatst.
-//  Laatst bijgewerkt: 9 december 2026
+//  Laatst bijgewerkt: 19 december 2026
 // ============================================================================
 
 // ---------------------------------------------------------------------------
@@ -50,7 +50,6 @@ export interface TrainingSlot {
 }
 
 export const CITO_TRAINING_SLOTS: TrainingSlot[] = [
-  { id: "zo-13dec-1315", day: "Zondag 13 december 2026", time: "13:45 - 16:45", location: "Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam" },
   { id: "zo-20dec-1315", full: true, day: "Zondag 20 december 2026", time: "13:45 - 16:45", location: "Antoniushuis Noord, Kamperfoelieweg 207, Amsterdam" },
   { id: "zo-3jan-2027-1315", day: "Zondag 3 januari 2027", time: "13:15 - 16:15", location: "OBA Mosveld (OBA Van der Pek), Mosveld 82, Amsterdam" },
 ];
