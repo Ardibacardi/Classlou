@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import BusinessDetails from './BusinessDetails';
+import CitoBenefitsBar from './CitoBenefitsBar';
+import './CitoPage.css';
 import { 
   BookOpen, 
   GraduationCap, 
@@ -159,6 +161,7 @@ function App() {
     <div className="classlou-home min-h-screen bg-background text-gray-800 font-sans">
       <style>{`
         .classlou-home { background: radial-gradient(ellipse at 10% 3%, #e9e5ff 0, transparent 30%), radial-gradient(ellipse at 95% 10%, #fff0df 0, transparent 25%), #f8f9fd; }
+        .classlou-home .cito-marquee { margin: 0; }
         .classlou-home #home > div:first-child { border-color: #ddd6fe; box-shadow: 0 24px 70px -35px #4c1d9560, 0 2px 8px #312e8108; }
         .classlou-home #home h1 { color: #242046; }
         .classlou-home #home h1 span { background: linear-gradient(110deg, #3730a3, #7c3aed 65%, #a855f7); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -248,8 +251,12 @@ function App() {
         )}
       </nav>
 
+      <div className="classlou-cito pt-16">
+        <CitoBenefitsBar />
+      </div>
+
       {/* Hero Section */}
-      <section id="home" className="pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
+      <section id="home" className="pt-8 sm:pt-12 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-20">
         <div className="overflow-hidden rounded-3xl bg-white border border-indigo-100 shadow-sm">
           <div className="max-w-3xl mx-auto p-6 sm:p-10 lg:p-12 text-center">
             <p className="text-sm font-bold text-primary mb-4">The Classlou · bijles met aandacht</p>
